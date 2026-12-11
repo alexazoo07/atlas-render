@@ -10,10 +10,15 @@ B = json.load(open(R + 'batches_rus.json'))
 os.makedirs(R + 'voice/rus', exist_ok=True)
 NARR = 'w495jEjc73YEWOkc3VLu'
 out = {}
-def rmsw(x, a, b):
+def rmsw(x, a, b, mid=None):
+    # punto más silencioso; si hay silencio de verdad (<3 %), el más cercano al centro de la pausa
     a = max(0, int(a * SR)); b = min(len(x), int(b * SR)); hop = int(0.01 * SR)
     if b - a < hop * 2: return (a + b) / 2 / SR
     seg = x[a:b]; n = len(seg) // hop; e = np.sqrt((seg[:n * hop].reshape(n, hop) ** 2).mean(1))
+    pk = np.percentile(np.sqrt((x[:len(x) // hop * hop].reshape(-1, hop) ** 2).mean(1)), 95) + 1e-9
+    q = np.where(e / pk < 0.03)[0]
+    if len(q) and mid is not None:
+        tq = (a + (q + 0.5) * hop) / SR; return float(tq[np.abs(tq - mid).argmin()])
     return (a + (int(e.argmin()) + 0.5) * hop) / SR
 def trim(y, thr_db=-42, pad=0.06):
     hop = int(0.01 * SR); n = len(y) // hop
@@ -34,7 +39,7 @@ for b in B:
         spans.append((st[i0], en[i1])); pos += len(line) + 1
     cuts = [max(0, spans[0][0] - 0.08)]
     for k in range(len(spans) - 1):
-        cuts.append(rmsw(x, spans[k][1] - 0.03, spans[k + 1][0] + 0.03))
+        cuts.append(rmsw(x, spans[k][1] - 0.15, spans[k + 1][0] + 0.15, (spans[k][1] + spans[k + 1][0]) / 2))
     cuts.append(min(len(x) / SR, spans[-1][1] + 0.35))
     for k, sid in enumerate(b['ids']):
         y = trim(x[int(cuts[k] * SR):int(cuts[k + 1] * SR)])
