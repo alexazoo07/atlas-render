@@ -1,7 +1,7 @@
 #!/bin/bash
 # Descarga, descifra, une y verifica el render de GitHub (lee out/ghrun_args.txt)
 set -e
-M=/home/claude/atlas-render; REPO=xmp24/atlas-render
+M=/home/claude/atlas-render; REPO=alexazoo07/atlas-render
 read RUN TOTAL AUDIO OUT JOBS TAG < $M/out/ghrun_args.txt
 D=$M/out/gh_$RUN; rm -rf $D; mkdir -p $D; cd $D
 # las partes cifradas llegan como ramas out-TAG (relay) o out-TAG-i (render)
@@ -18,7 +18,7 @@ done
 tot=0; for f in seg-*.mp4; do n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $f); tot=$((tot+n)); done
 [ $tot = $TOTAL ] || { echo "QA FALLO: $tot fotogramas de $TOTAL"; exit 1; }
 DUR=$(python3 -c "print($TOTAL/30)")
-ffmpeg -v error -y -f concat -safe 0 -i list.txt -i $M/$AUDIO -map 0:v -map 1:a -c:v libx264 -preset veryfast ${VBR:+-b:v $VBR -maxrate 4M -bufsize 8M} $([ -z "$VBR" ] && echo '-crf 21 -maxrate 6M -bufsize 12M') -c:a aac -b:a 192k -t $DUR $M/$OUT
+ffmpeg -v error -y -f concat -safe 0 -i list.txt -i $M/$AUDIO -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 21 -maxrate 6M -bufsize 12M -c:a aac -b:a 256k -t $DUR $M/$OUT
 n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $M/$OUT)
 [ $n = $TOTAL ] || { echo "QA FALLO: final con $n fotogramas"; exit 1; }
 ffmpeg -v error -i $M/$OUT -an -vf "fps=2,scale=64:36,format=gray" -f framemd5 - | grep -v "^#" | awk -F, '{print $6}' > h.txt
