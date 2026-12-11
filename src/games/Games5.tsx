@@ -1,0 +1,552 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame, Easing} from 'remotion';
+import '@fontsource/lilita-one';
+import TL from './timeline5.json';
+import {Ball2, Mood} from '../lava2/Ball2';
+
+const D: any = TL;
+export const GAMES5_FRAMES: number = D.frames;
+const W = 1920, H = 1080, FPS = 30;
+const FONT = '"Lilita One", sans-serif';
+const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (v: number) => Easing.inOut(Easing.cubic)(clamp(v));
+const eout = (v: number) => Easing.out(Easing.cubic)(clamp(v));
+const pop = (v: number) => Easing.out(Easing.back(2.0))(clamp(v));
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const hash = (n: number) => {const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x);};
+const S3 = (p: string) => staticFile('lava3/' + p);
+const S2 = (p: string) => staticFile('lava2/' + p);
+const SG = (p: string) => staticFile('games/' + p);
+const GEO: any = D.geo || {};
+const COLORS = ['#ff4d4d', '#ffd23f', '#3cc8ff', '#5fe06a', '#c86bff', '#ff8c1a', '#ff6bd6'];
+
+const sceneAt = (t: number) => {let r = D.scenes[0]; for (const s of D.scenes) if (t >= s.t0) r = s; return r;};
+const hookMap = (t: number): {tS: number; seg: any} | null => {
+  for (const h of D.hook) if (t >= h[0] && t < h[1]) return {tS: h[2] === null ? -1 : h[2] + (t - h[0]) * h[3], seg: h};
+  return null;
+};
+type BS = {x: number; y: number; r: number; rot: number; air: number; sx: number; sy: number; vis: boolean; ground: number};
+const ballState = (c: string, t: number): BS => {
+  const b = D.balls[c]; const ks = b.kf;
+  let vis = false; for (const v of b.vis) {if (v[0] <= t) vis = !!v[1]; else break;}
+  let i = 0; while (i < ks.length && ks[i][0] <= t) i++;
+  const st: BS = {x: -500, y: H, r: 50, rot: 0, air: 0, sx: 1, sy: 1, vis, ground: H};
+  if (!ks.length) return st;
+  if (i === 0) {const k = ks[0]; return {...st, x: k[1], y: k[2], r: k[3], ground: k[2]};}
+  const p = ks[i - 1];
+  if (i >= ks.length) {
+    // landed: squash right after an arc
+    const land = t - p[0]; let sx = 1, sy = 1;
+    if (p[5] === 'arc' && land < 0.18) {const q = Math.sin(land / 0.18 * Math.PI); sy = 1 - 0.22 * q; sx = 1 + 0.18 * q;}
+    return {...st, x: p[1], y: p[2], r: p[3], rot: p[4], ground: p[2], sx, sy};
+  }
+  const k = ks[i]; const dur = Math.max(1e-6, k[0] - p[0]); const u = clamp((t - p[0]) / dur);
+  let x = 0, y = 0, air = 0, rot = 0, sx = 1, sy = 1;
+  const r = lerp(p[3], k[3], u);
+  if (k[5] === 'cut') return {...st, x: p[1], y: p[2], r: p[3], rot: p[4], ground: p[2]};
+  if (k[5] === 'arc') {
+    x = lerp(p[1], k[1], u); y = lerp(p[2], k[2], u); air = 4 * k[6] * u * (1 - u);
+    rot = lerp(p[4], k[4], u) + (k[4] === 0 ? Math.sin(u * Math.PI) * 18 * Math.sign(k[1] - p[1] || 1) : 0);
+    const st2 = 1 + 0.16 * Math.sin(u * Math.PI); sy = st2; sx = 1 / Math.sqrt(st2);
+    if (u < 0.08) {sy = 0.82; sx = 1.15;}
+  } else if (k[5] === 'hop') {
+    const e = u; x = lerp(p[1], k[1], e); y = lerp(p[2], k[2], e);
+    const n = Math.max(1, k[6]); const ph = (u * n) % 1; air = Math.sin(ph * Math.PI) * (16 + r * 0.25);
+    rot = Math.sign(k[1] - p[1]) * 7; sy = 1 + 0.08 * Math.sin(ph * Math.PI); sx = 1 / sy;
+    if (ph < 0.12 || ph > 0.92) {sy = 0.9; sx = 1.08;}
+  } else if (k[5] === 'steps') {
+    const n = Math.max(1, k[6]); const fu = u * n; const step = Math.floor(fu); const ph = fu - step;
+    const k0 = step / n, k1 = Math.min(1, (step + 1) / n);
+    x = lerp(p[1], k[1], lerp(k0, k1, ph)); y = lerp(p[2], k[2], k1 * 1) ; const yPrev = lerp(p[2], k[2], k0);
+    y = lerp(yPrev, y, clamp(ph * 1.6)); air = Math.sin(ph * Math.PI) * 14; rot = 6;
+  } else if (k[5] === 'lin') {
+    x = lerp(p[1], k[1], u); y = lerp(p[2], k[2], u);
+  } else {
+    const e = ease(u); x = lerp(p[1], k[1], e); y = lerp(p[2], k[2], e); rot = lerp(p[4], k[4], e);
+  }
+  return {x, y, r, rot, air, sx, sy, vis, ground: y};
+};
+const moodAt = (c: string, t: number): string => {let m = 'auto'; for (const v of D.balls[c].mood) {if (v[0] <= t) m = v[1]; else break;} return m;};
+const MOODMAP: Record<string, Mood> = {happy: 'happy', proud: 'smug', scared: 'scared', sad: 'sad', angry: 'angry', neutral: 'neutral', smug: 'smug', confused: 'confused',
+  shy: 'blush', shock: 'shock', dead: 'dead', sleep: 'sleep'};
+
+// camera
+const camAt = (t: number) => {
+  let cx = W / 2, cy = H / 2, s = 1;
+  let prev = {x: W / 2, y: H / 2, s: 1};
+  for (const c of D.cam) {
+    if (c[0] > t) break;
+    const k = ease((t - c[0]) / Math.max(0.01, c[4]));
+    const from = {x: cx, y: cy, s};
+    cx = lerp(from.x, c[1], k); cy = lerp(from.y, c[2], k); s = lerp(from.s, c[3], k);
+    prev = from;
+  }
+  void prev;
+  s = Math.max(1, s);
+  cx = clamp(cx, W / 2 / s, W - W / 2 / s); cy = clamp(cy, H / 2 / s, H - H / 2 / s);
+  return {cx, cy, s};
+};
+
+let _ctx: CanvasRenderingContext2D | null = null;
+const measure = (s: string, fs: number) => {if (typeof document !== 'undefined') {if (!_ctx) _ctx = document.createElement('canvas').getContext('2d'); if (_ctx) {_ctx.font = `${fs}px "Lilita One"`; return _ctx.measureText(s).width;}} return s.length * fs * 0.5;};
+const wrap = (txt: string, fs: number, maxW: number) => {const words = txt.split(' '); const lines: string[][] = [[]]; let w = 0;
+  for (const wd of words) {const ww = measure(wd + ' ', fs); if (w + ww > maxW && lines[lines.length - 1].length) {lines.push([]); w = 0;} lines[lines.length - 1].push(wd); w += ww;} return lines;};
+const Bubble: React.FC<{x: number; y: number; line: any; t: number}> = ({x, y, line, t}) => {
+  const fs = 40; const txt = line.txt.toUpperCase(); const lines = wrap(txt, fs, 600);
+  const bw = Math.max(...lines.map((l) => measure(l.join(' '), fs))) + 56; const bh = lines.length * fs * 1.12 + 30;
+  const u = t - line.t; const nWords = txt.split(' ').length; const shown = Math.ceil(nWords * clamp(u / (line.d * 0.9)));
+  const bx = clamp(x - bw / 2, 24, W - bw - 24); const by = clamp(y - bh - 30, 110, H - bh - 40);
+  const s = pop(u * 6) * (1 - clamp((u - line.d - 0.15) / 0.15)); let k = 0;
+  return (
+    <div style={{position: 'absolute', left: bx, top: by, width: bw, transform: `scale(${s})`, transformOrigin: `${clamp(x - bx, 30, bw - 30)}px ${bh + 20}px`}}>
+      <div style={{background: '#fff', border: '5px solid #111', borderRadius: 26, padding: '13px 26px', fontFamily: FONT, fontSize: fs, color: '#111', lineHeight: 1.12, boxShadow: '0 7px 0 rgba(0,0,0,0.35)'}}>
+        {lines.map((l, i) => <div key={i} style={{whiteSpace: 'nowrap'}}>{l.map((wd, j) => {k++; return <span key={j} style={{color: k <= shown ? '#111' : '#9a9aa2'}}>{wd}{j < l.length - 1 ? ' ' : ''}</span>;})}</div>)}
+      </div>
+      <svg width={46} height={30} style={{position: 'absolute', left: clamp(x - bx - 23, 22, bw - 68), top: '100%', marginTop: -6}}><path d="M0 0 L23 28 L46 0 Z" fill="#fff" stroke="#111" strokeWidth={5} strokeLinejoin="round" /><rect x={3} y={0} width={40} height={6} fill="#fff" /></svg>
+    </div>
+  );
+};
+const Stroke: React.FC<{txt: string; size: number; fill?: string; sw?: number; shadow?: string}> = ({txt, size, fill = '#FFD23F', sw = 10, shadow = '#d62828'}) => (
+  <div style={{fontFamily: FONT, fontSize: size, color: fill, WebkitTextStroke: `${sw}px #111`, paintOrder: 'stroke fill', textShadow: `0 ${size * 0.07}px 0 ${shadow}`, lineHeight: 1.02, whiteSpace: 'nowrap'}}>{txt}</div>
+);
+
+const Smoke: React.FC<{t: number; x: number; y: number; s?: number; light?: boolean}> = ({t, x, y, s = 1, light}) => (
+  <>{Array.from({length: 7}).map((_, i) => {const ph = (t * 0.12 + i / 7) % 1; const w = (120 + ph * 260) * s;
+    return <image key={i} href={S3(`spr/steam_${i % 3 === 0 ? 2 : i % 3 === 1 ? 1 : 4}.png`)} x={x - w / 2 + ph * 80 * s} y={y - ph * 300 * s - w * 0.4} width={w} height={w * 0.75} opacity={(1 - ph) * 0.45} style={{filter: light ? 'none' : 'brightness(0.45) sepia(0.4)'}} />;})}</>
+);
+
+const TINT: Record<string, string> = {warm: 'sepia(0.06) saturate(1.05)', red: 'saturate(1.05)', night: 'brightness(0.86) saturate(1.05)', party: 'saturate(1.08)', none: ''};
+const X: any = D.extra;
+const SVG: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{children}</svg>;
+const Poof: React.FC<{u: number; x: number; y: number; s: number}> = ({u, x, y, s}) => {
+  if (u < 0 || u > 1.1) return null;
+  return <>{[0, 1, 2, 3].map((i) => {const ph = clamp((u - i * 0.06) / 0.9); const w = s * (90 + ph * 150); const a = i * 1.7;
+    return <image key={i} href={S3(`spr/steam_${[2, 1, 4, 0][i]}.png`)} x={x - w / 2 + Math.cos(a) * ph * 60 * s / 60} y={y - w * 0.4 - ph * 70 + Math.sin(a) * 20} width={w} height={w * 0.75} opacity={(1 - ph) * 0.95} />;})}</>;
+};
+const Confetti: React.FC<{t: number; t0: number; x?: number; y?: number; n?: number; spread?: number}> = ({t, t0, x = W / 2, y = 200, n = 70, spread = 1}) => {
+  const u = t - t0; if (u < 0 || u > 4) return null;
+  return <>{Array.from({length: n}).map((_, i) => {const vx = (hash(i) - 0.5) * 1400 * spread, vy = -(400 + hash(i + 1) * 700); const px = x + vx * u * 0.6, py = y + vy * u + 900 * u * u * 0.5;
+    if (py > H + 40) return null; return <rect key={i} x={px} y={py} width={14} height={8} fill={COLORS[i % COLORS.length]} transform={`rotate(${u * 600 * (hash(i + 3) - 0.5) + i * 30} ${px} ${py})`} opacity={1 - clamp((u - 3) / 1)} />;})}</>;
+};
+const PitBalls: React.FC<{t: number; t0: number; x: number; y: number; n?: number; s?: number}> = ({t, t0, x, y, n = 26, s = 1}) => {
+  const u = t - t0; if (u < 0 || u > 1.6) return null;
+  return <>{Array.from({length: n}).map((_, i) => {const vx = (hash(i + 5) - 0.5) * 520 * s, vy = -(380 + hash(i + 7) * 520) * s; const px = x + vx * u, py = y + vy * u + 1500 * u * u;
+    if (py > y + 30) return null; return <circle key={i} cx={px} cy={py} r={9 * s + hash(i) * 6 * s} fill={COLORS[i % COLORS.length]} stroke="#111" strokeWidth={2.5} />;})}</>;
+};
+const Sparks: React.FC<{u: number; x: number; y: number; n?: number; col?: string; s?: number}> = ({u, x, y, n = 18, col = '#ffe14d', s = 1}) => {
+  if (u < 0 || u > 0.8) return null;
+  return <>{Array.from({length: n}).map((_, i) => {const a = hash(i + 11) * Math.PI * 2; const v = (250 + hash(i + 2) * 500) * s; const px = x + Math.cos(a) * v * u, py = y + Math.sin(a) * v * u + 400 * u * u;
+    return <line key={i} x1={px} y1={py} x2={px - Math.cos(a) * 22 * s} y2={py - Math.sin(a) * 22 * s} stroke={col} strokeWidth={5 * s} strokeLinecap="round" opacity={1 - u / 0.8} />;})}</>;
+};
+const Bolt: React.FC<{x1: number; y1: number; x2: number; y2: number; seed: number; w?: number; col?: string}> = ({x1, y1, x2, y2, seed, w = 6, col = '#9ff3ff'}) => {
+  const n = 9; let d = `M${x1} ${y1}`;
+  for (let i = 1; i < n; i++) {const k = i / n; d += ` L${lerp(x1, x2, k) + (hash(seed + i) - 0.5) * 40} ${lerp(y1, y2, k) + (hash(seed + i * 3) - 0.5) * 40}`;}
+  d += ` L${x2} ${y2}`;
+  return <><path d={d} stroke={col} strokeWidth={w * 2.4} fill="none" opacity={0.35} strokeLinejoin="round" /><path d={d} stroke="#fff" strokeWidth={w} fill="none" strokeLinejoin="round" /></>;
+};
+const last = <T,>(arr: T[], f: (a: T) => boolean): T | undefined => {let r: T | undefined; for (const a of arr) if (f(a)) r = a; return r;};
+const outT = (c: string) => {const o = D.outs.find((x: any) => x[0] === c); return o ? o[1] : 1e9;};
+
+// ---------------------------------------------------------------- per-game layers (drawn under the balls)
+const Under: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  const out: React.ReactNode[] = [];
+  // trapdoors
+  for (const f of D.fx) {
+    if (f.si !== sc.i) continue; const u = t - f.t;
+    if (f.k === 'trapdoor' && u >= 0 && u < 2.4) {
+      const k = eout(u / 0.18) * (1 - ease((u - 1.6) / 0.5)); const w = f.r * 2.6, h = f.r * 0.8;
+      out.push(<g key={'td' + f.t}>
+        <ellipse cx={f.x} cy={f.y - 4} rx={w / 2 * k} ry={h / 2 * k} fill="#0b0710" stroke="#111" strokeWidth={4} />
+        <ellipse cx={f.x} cy={f.y - 4} rx={w / 2 * k * 0.8} ry={h / 2 * k * 0.6} fill="url(#pitG)" opacity={0.8} />
+        {k > 0.02 && <><ellipse cx={f.x - w / 2 * k - w * 0.18} cy={f.y - 4} rx={w * 0.2} ry={h * 0.32} fill="#6b4a2b" stroke="#111" strokeWidth={4} />
+          <ellipse cx={f.x + w / 2 * k + w * 0.18} cy={f.y - 4} rx={w * 0.2} ry={h * 0.32} fill="#6b4a2b" stroke="#111" strokeWidth={4} /></>}
+        <PitBalls t={t} t0={f.t + 0.8} x={f.x} y={f.y - 6} s={f.r / 55} />
+      </g>);
+    }
+  }
+  // hopscotch sinking / wobbling tiles
+  if (sc.game === 'g4') for (const s of X.g4.sink) {
+    const u = t - s[0]; if (u < 0) continue; const p = GEO.hopscotch[s[1]];
+    if (s[2] === 'wobble') {if (u < 1.2) out.push(<ellipse key={'wb' + s[0]} cx={p[0] + Math.sin(u * 60) * 5} cy={p[1]} rx={78} ry={30} fill="none" stroke="#ff3030" strokeWidth={6} opacity={1 - u / 1.2} />); continue;}
+    if (u > 3.5) continue; const k = clamp(u / 0.6); const fade = 1 - clamp((u - 3) / 0.5);
+    out.push(<g key={'sk' + s[0]} opacity={fade}>
+      <ellipse cx={p[0]} cy={p[1] + 6} rx={74} ry={26} fill="#0b0710" opacity={0.85} />
+      <rect x={p[0] - 62} y={p[1] - 20 + k * 260} width={124} height={38} rx={6} fill="#5a4a7a" stroke="#111" strokeWidth={4} transform={`rotate(${k * 25} ${p[0]} ${p[1] + k * 260})`} opacity={1 - k * 0.6} />
+      <PitBalls t={t} t0={s[0] + 0.5} x={p[0]} y={p[1] + 40} s={0.9} />
+    </g>);
+  }
+  // final: falling chunks of the platform
+  if (sc.game === 'g6') for (const c of X.g6.chunks) {
+    if (c[4] !== sc.bg) continue; const u = t - c[0]; if (u < 0 || u > 2.2) continue;
+    const y = c[2] + 900 * u * u * 0.5 + 60 * u; const rot = u * 120 * (hash(c[0]) - 0.5); const w = c[3];
+    const pts = Array.from({length: 7}).map((_, i) => {const a = i / 7 * Math.PI * 2; const rr = w * (0.38 + hash(c[0] * 10 + i) * 0.2); return `${c[1] + Math.cos(a) * rr},${y + Math.sin(a) * rr * 0.6}`;}).join(' ');
+    out.push(<g key={'ch' + c[0]} transform={`rotate(${rot} ${c[1]} ${y})`}><polygon points={pts} fill="#6e6258" stroke="#111" strokeWidth={5} /><polygon points={pts} fill="#000" opacity={0.15} transform={`translate(0 ${w * 0.08})`} /></g>);
+    if (u < 0.9) out.push(<g key={'chd' + c[0]}><Poof u={u} x={c[1]} y={c[2]} s={0.7} /></g>);
+  }
+  return <>{out}</>;
+};
+
+// rope of the final (jump rope). returns [behind, front]
+const ropePhase = (t: number) => {
+  const segs = X.g6.rope; let s: any = null; for (const q of segs) if (t >= q[0] && t <= q[1] + 0.001) s = q;
+  if (!s) return null; return {phi: s[3] + 2 * Math.PI * (t - s[0]) / s[2], ropes: s[4], bg: s[5]};
+};
+const RopeLayer: React.FC<{t: number; sc: any; front: boolean}> = ({t, sc, front}) => {
+  if (sc.game !== 'g6') return null;
+  const A = X.g6.arena[sc.bg]; if (!A) return null;
+  const on = t >= X.g6.on - 0.6 && t < X.g6.off + 0.3;
+  const out: React.ReactNode[] = [];
+  // emitters glow
+  if (!front && on) for (const e of [A.emL, A.emR]) out.push(<circle key={'em' + e[0]} cx={e[0]} cy={e[1]} r={34 + 6 * Math.sin(t * 14)} fill="#ff3355" opacity={0.45} style={{filter: 'blur(8px)'}} />);
+  const ph = ropePhase(t); if (!ph) return <>{out}</>;
+  for (let k = 0; k < ph.ropes; k++) {
+    const phi = ph.phi + k * Math.PI; const z = -Math.sin(phi);
+    if ((z >= 0) !== front) continue;
+    const my = A.rc[1] + A.rr * Math.cos(phi) + z * 18;
+    const base = (s: number) => [lerp(A.emL[0], A.emR[0], s), lerp(A.emL[1], A.emR[1], s)];
+    const mid = base(0.5); const dx = A.rc[0] - mid[0], dy = my - mid[1];
+    let d = '';
+    for (let i = 0; i <= 40; i++) {const s = i / 40; const b = base(s); const w = Math.pow(Math.sin(Math.PI * s), 0.55); d += `${i ? 'L' : 'M'}${b[0] + dx * w} ${b[1] + dy * w} `;}
+    const col = k ? '#ff8a1e' : '#ff2848';
+    out.push(<g key={'rp' + k}><path d={d} stroke={col} strokeWidth={22} fill="none" opacity={0.35} style={{filter: 'blur(6px)'}} /><path d={d} stroke={col} strokeWidth={9} fill="none" strokeLinecap="round" /><path d={d} stroke="#fff" strokeWidth={3} fill="none" strokeLinecap="round" /></g>);
+  }
+  return <>{out}</>;
+};
+
+// ---------------------------------------------------------------- props over the background
+const GameProps: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  const out: React.ReactNode[] = [];
+  // host on the hall screen
+  const scr = GEO.screen?.[sc.bg];
+  if (scr && sc.bg === 'hall') {
+    const [x0, y0, x1, y1] = scr; const w = x1 - x0, h = y1 - y0;
+    const talking = D.lines.some((l: any) => l.who === 'HOST' && t >= l.t && t < l.t + l.d);
+    out.push(<div key="scr" style={{position: 'absolute', left: x0, top: y0, width: w, height: h, overflow: 'hidden', borderRadius: 8, background: 'radial-gradient(#2a1a4a,#0b0818)'}}>
+      <Img src={SG('spr/host.png')} style={{position: 'absolute', left: w * 0.12, top: h * 0.06 + (talking ? Math.sin(t * 18) * 3 : 0), height: h * 0.95}} />
+      <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 5px)'}} /></div>);
+  }
+  // ---- G1
+  if (sc.game === 'g1') {
+    const g = X.g1; const st = (last(g.light, (l: any) => t >= l[0]) as any)?.[1] || 'none';
+    const R = sc.bg === 'field' ? GEO.robot : sc.bg === 'fieldside' ? GEO.robot2 : null;
+    if (R && st !== 'none') {
+      const p = st === 'green' ? R.green : R.red; const col = st === 'green' ? '#3cff7a' : '#ff3030';
+      const dim = ['red', 'yellow', 'green'].filter((k) => k !== st).map((k) => R[k]);
+      out.push(<SVG key="rd">{dim.map((q: number[], i: number) => <circle key={i} cx={q[0]} cy={q[1]} r={R.r * 1.12} fill="#26232c" opacity={0.88} stroke="#111" strokeWidth={3} />)}</SVG>);
+      out.push(<SVG key="rl"><circle cx={p[0]} cy={p[1]} r={R.r * 2.2} fill={col} opacity={0.35 + 0.15 * Math.sin(t * 10)} style={{filter: 'blur(14px)'}} /><circle cx={p[0]} cy={p[1]} r={R.r * 0.8} fill={col} opacity={0.8} />
+        {R.eyes.map((e: number[], i: number) => <circle key={i} cx={e[0]} cy={e[1]} r={R.r * 0.7} fill="#ff2a2a" opacity={st === 'red' ? 0.85 : 0} style={{filter: 'blur(2px)'}} />)}</SVG>);
+    }
+    // turret shot
+    if (sc.bg === 'turret') for (const tu of g.turret) {
+      const u = t - tu.t0; if (u < -0.1 || u > 1.6) continue; const tf = tu.fire - tu.t0;
+      const ch = clamp(u / tf); const L = GEO.turret.lens, M = GEO.turret.muzzle, dir = GEO.turret.dir;
+      const fu = u - tf;
+      out.push(<SVG key={'tu' + tu.t0}>
+        <circle cx={L[0]} cy={L[1]} r={60 + 50 * ch + (fu > 0 && fu < 0.2 ? 60 : 0)} fill="#ff2030" opacity={0.25 + 0.5 * ch} style={{filter: 'blur(16px)'}} />
+        {fu < 0 && <line x1={M[0]} y1={M[1]} x2={M[0] + dir[0] * 2400} y2={M[1] + dir[1] * 2400} stroke="#ff2030" strokeWidth={2 + 2 * ch} opacity={0.7} strokeDasharray="18 10" />}
+        {fu >= 0 && fu < 0.45 && <><line x1={M[0]} y1={M[1]} x2={M[0] + dir[0] * 2600} y2={M[1] + dir[1] * 2600} stroke="#ff2030" strokeWidth={70 * (1 - fu / 0.45)} opacity={0.5} style={{filter: 'blur(8px)'}} />
+          <line x1={M[0]} y1={M[1]} x2={M[0] + dir[0] * 2600} y2={M[1] + dir[1] * 2600} stroke="#fff" strokeWidth={16 * (1 - fu / 0.45)} />
+          <circle cx={M[0]} cy={M[1]} r={90 * (1 - fu / 0.45)} fill="#fff6c8" /></>}
+      </SVG>);
+    }
+  }
+  // ---- G2 disco lights + spotlight
+  if (sc.game === 'g2') {
+    const disco = X.g2.disco.find((d: any) => t >= d[0] && t < (d[1] ?? 1e9));
+    if (disco) out.push(<SVG key="dl">{[0, 1, 2, 3, 4, 5].map((i) => {const sx = 260 + i * 280; const a = Math.sin(t * (1.3 + i * 0.2) + i * 1.7) * 0.6; const ex = sx + Math.sin(a) * 900, ey = 1000;
+      const col = COLORS[(i + Math.floor(t * 2)) % COLORS.length];
+      return <polygon key={i} points={`${sx - 12},40 ${sx + 12},40 ${ex + 150},${ey} ${ex - 150},${ey}`} fill={col} opacity={0.22} style={{mixBlendMode: 'screen'}} />;})}</SVG>);
+    else if (t > X.g2.disco[0][0]) out.push(<AbsoluteFill key="dim" style={{background: 'rgba(0,0,20,0.28)'}} />);
+    for (const s of X.g2.spot) {if (t < s[0] || t > s[1]) continue; const p = ballState(s[2], t); const k = clamp((t - s[0]) / 0.3) * (1 - clamp((t - s[1] + 0.4) / 0.4));
+      out.push(<SVG key={'sp' + s[0]}><polygon points={`${p.x - 40},0 ${p.x + 40},0 ${p.x + 160},${p.y + 20} ${p.x - 160},${p.y + 20}`} fill="#fffbe0" opacity={0.3 * k} style={{mixBlendMode: 'screen'}} /><ellipse cx={p.x} cy={p.y + 6} rx={150} ry={34} fill="#fffbe0" opacity={0.35 * k} /></SVG>);}
+  }
+  // ---- G5 rope between the two teams
+  if (sc.game === 'g5') {
+    const g = X.g5; const a = g.ta.map((c: string) => ballState(c, t)), b = g.tb.map((c: string) => ballState(c, t));
+    const inFall = outT('IN') - 0.85;
+    if (t < inFall) {
+      const pts = [...a.slice().reverse(), ...b].map((s: any) => [s.x, s.y - s.r * 0.9 - s.air]);
+      const pv = (last(g.pull, (p: any) => t >= p[0]) as any); const vib = pv && t - pv[0] < pv[2] ? Math.sin(t * 70) * 3 : 0;
+      const ax = pts[2][0], ay = pts[2][1], bx = pts[3][0], by = pts[3][1];
+      const mx = (ax + bx) / 2, my = (ay + by) / 2 + 26 + vib;
+      const d = `M${pts[0][0] - 40} ${pts[0][1]} L${pts[1][0]} ${pts[1][1]} L${ax} ${ay} Q${mx} ${my} ${bx} ${by} L${pts[4][0]} ${pts[4][1]} L${pts[5][0] + 40} ${pts[5][1]}`;
+      out.push(<SVG key="rope"><path d={d} stroke="#111" strokeWidth={17} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d={d} stroke="#e8b866" strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray="14 7" strokeLinejoin="round" />
+        <rect x={mx - 7} y={(ay + by) / 2 + 10} width={14} height={40} fill="#ff3030" stroke="#111" strokeWidth={4} /></SVG>);
+    }
+  }
+  return <>{out}</>;
+};
+
+// ---------------------------------------------------------------- over the balls
+const Over: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  const out: React.ReactNode[] = [];
+  for (const f of D.fx) {
+    if (f.si !== sc.i) continue; const u = t - f.t;
+    if (f.k === 'jellysplash' && u >= 0 && u < 1.2) {const s = eout(u / 0.3); out.push(<image key={'js' + f.t} href={SG('spr/jellysplash.png')} x={f.x - 220 * s} y={f.y - 300 * s} width={440 * s} height={330 * s} opacity={1 - clamp((u - 0.8) / 0.4)} />);}
+    if (f.k === 'boom' && u >= 0 && u < 2.2) {
+      const p = ballState(f.who, f.t); const k = eout(u / 0.25);
+      out.push(<g key={'bm' + f.t}><circle cx={p.x} cy={p.y - p.r} r={340 * k} fill="#fff6c8" opacity={0.85 * (1 - clamp(u / 0.5))} />
+        <circle cx={p.x} cy={p.y - p.r} r={420 * eout(u / 0.6)} fill="none" stroke="#ffb347" strokeWidth={30 * (1 - clamp(u / 0.6))} opacity={0.8} />
+        <Sparks u={u} x={p.x} y={p.y - p.r} n={26} col="#ff8a1e" s={1.6} /><Poof u={u * 0.9} x={p.x} y={p.y - p.r * 0.5} s={1.4} /><Confetti t={t} t0={f.t} x={p.x} y={p.y - p.r} n={50} spread={0.8} /></g>);
+    }
+    if (f.k === 'poof' && u >= 0 && u < 1.2) out.push(<g key={'pf' + f.t}><Poof u={u} x={f.x} y={f.y} s={f.r / 50} /></g>);
+  }
+  // G1 lasers: lock, scan, hit
+  if (sc.game === 'g1' && sc.bg === 'field') {
+    for (const l of X.g1.lock) {
+      if (t < l.t0 || t > l.hit + 0.6) continue; const p = ballState(l.who, t); const cx = p.x, cy = p.y - p.r - p.air;
+      const src = [-60, -80];
+      if (t < l.hit) {
+        const bl = 0.6 + 0.4 * Math.sin(t * 30);
+        out.push(<g key={'lk' + l.t0}><line x1={src[0]} y1={src[1]} x2={cx} y2={cy} stroke="#ff1f2f" strokeWidth={3} opacity={0.75} />
+          <circle cx={cx} cy={cy} r={22} fill="#ff1f2f" opacity={0.35 * bl} style={{filter: 'blur(6px)'}} /><circle cx={cx} cy={cy} r={7} fill="#fff" stroke="#ff1f2f" strokeWidth={4} />
+          <circle cx={cx} cy={cy} r={p.r * 1.25} fill="none" stroke="#ff1f2f" strokeWidth={4} strokeDasharray="10 8" opacity={bl} transform={`rotate(${t * 200} ${cx} ${cy})`} /></g>);
+      } else {
+        const u = t - l.hit; const k = 1 - clamp(u / 0.35);
+        const h = ballState(l.who, l.hit); const hx = h.x, hy = h.y - h.r;
+        out.push(<g key={'ht' + l.t0}>{k > 0 && <><line x1={src[0]} y1={src[1]} x2={hx} y2={hy} stroke="#ff1f2f" strokeWidth={60 * k} opacity={0.5} style={{filter: 'blur(8px)'}} />
+          <line x1={src[0]} y1={src[1]} x2={hx} y2={hy} stroke="#fff" strokeWidth={14 * k} /><circle cx={hx} cy={hy} r={130 * (1 - k * 0.5)} fill="#fff6c8" opacity={0.8 * k} /></>}
+          <circle cx={hx} cy={hy} r={60 + 260 * eout(u / 0.5)} fill="none" stroke="#ff4d4d" strokeWidth={18 * (1 - clamp(u / 0.5))} opacity={0.9} />
+          <Sparks u={u} x={hx} y={hy} n={22} col="#ff6b4d" s={1.2} /></g>);
+      }
+    }
+    for (const s of X.g1.scan) {
+      if (t < s.t0 || t > s.t1) continue; const p = ballState(s.who, t); const u = (t - s.t0) / (s.t1 - s.t0);
+      const leave = clamp((u - 0.78) / 0.22); const cx = p.x + Math.sin(t * 5) * p.r * 0.6 + leave * 900, cy = p.y - p.r * (1 + 0.5 * Math.sin(t * 3.3)) - leave * 300;
+      out.push(<g key={'sc' + s.t0}><line x1={-60} y1={-80} x2={cx} y2={cy} stroke="#ff1f2f" strokeWidth={3} opacity={0.6} /><circle cx={cx} cy={cy} r={20} fill="#ff1f2f" opacity={0.4} style={{filter: 'blur(5px)'}} /><circle cx={cx} cy={cy} r={6} fill="#fff" stroke="#ff1f2f" strokeWidth={4} /></g>);
+    }
+  }
+  // G6 zaps
+  if (sc.game === 'g6') for (const z of X.g6.zaps) {
+    const u = t - z[0]; if (u < 0 || u > 0.7) continue; const p = ballState(z[1], z[0]); const graze = z[2] === 'graze';
+    out.push(<g key={'zp' + z[0]} opacity={1 - u / 0.7}>{[0, 1, 2].map((i) => <Bolt key={i} x1={p.x - 120 + i * 120} y1={p.y + 10} x2={p.x + (hash(i + z[0]) - 0.5) * 60} y2={p.y - p.r * (graze ? 0.4 : 1.2)} seed={Math.floor(t * 20) + i * 7} />)}
+      <Sparks u={u} x={p.x} y={p.y - 10} n={graze ? 10 : 22} col="#9ff3ff" s={graze ? 0.8 : 1.3} />{!graze && <circle cx={p.x} cy={p.y - p.r} r={200 * eout(u / 0.3)} fill="#c9fbff" opacity={0.5 * (1 - u / 0.7)} />}</g>);
+  }
+  return <>{out}</>;
+};
+
+// ---------------------------------------------------------------- HUD
+const fmt = (s: number) => {const v = Math.max(0, Math.ceil(s)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`;};
+const HUD: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  const outs = D.outs.filter((o: any) => t >= o[1] + 0.5).map((o: any) => o[0]);
+  const box = {background: 'rgba(16,14,20,0.82)', border: '3px solid #2c2a33', borderRadius: 16, color: '#fff', fontFamily: FONT, boxShadow: '0 5px 0 rgba(0,0,0,0.35)'} as const;
+  const extra: React.ReactNode[] = [];
+  if (sc.game === 'g1') {
+    const g = X.g1; const st = (last(g.light, (l: any) => t >= l[0]) as any)?.[1];
+    if (t >= g.go - 0.2) {
+      const rem = g.end - t; const hot = rem < 10;
+      extra.push(<div key="tm" style={{position: 'absolute', left: '50%', top: 84, transform: `translateX(-50%) scale(${hot ? 1 + 0.06 * Math.max(0, Math.sin(t * 12)) : 1})`, ...box, padding: '2px 26px', fontSize: 58, color: hot ? '#ff4d4d' : '#fff', borderColor: hot ? '#ff4d4d' : '#2c2a33'}}>⏱ {fmt(rem)}</div>);
+    }
+    extra.push(<div key="tl" style={{position: 'absolute', right: 34, top: 96, ...box, padding: 10, borderRadius: 22, display: 'flex', flexDirection: 'column', gap: 8}}>
+      {['red', 'green'].map((c) => <div key={c} style={{width: 54, height: 54, borderRadius: 999, border: '4px solid #111', background: st === c ? (c === 'red' ? '#ff3030' : '#3cff7a') : '#3a3640', boxShadow: st === c ? `0 0 26px ${c === 'red' ? '#ff3030' : '#3cff7a'}` : 'none'}} />)}</div>);
+  }
+  if (sc.game === 'g6' && t > X.g6.on - 0.5) {
+    const n = X.g6.bottoms.filter((b: number) => b <= t).length;
+    extra.push(<div key="jc" style={{position: 'absolute', left: '50%', top: 84, transform: 'translateX(-50%)', ...box, padding: '2px 26px', fontSize: 50}}>JUMPS <span style={{color: '#ffd23f'}}>{n}</span></div>);
+  }
+  return (
+    <>
+      <div style={{position: 'absolute', left: 30, top: 26, ...box, padding: '6px 22px', textAlign: 'center'}}>
+        <div style={{fontSize: 22, color: '#cfd3dc'}}>💰 PRIZE</div><div style={{fontSize: 46, lineHeight: 1, color: '#ffd23f'}}>$1,000,000,000</div></div>
+      <div style={{position: 'absolute', right: 30, top: 26, ...box, padding: '8px 22px', fontSize: 40}}>PLAYERS <span style={{color: '#ffd23f'}}>{16 - outs.length}</span>/16</div>
+      <div style={{position: 'absolute', left: '50%', top: 22, transform: 'translateX(-50%)', ...box, padding: '5px 12px', display: 'flex', gap: 6, borderRadius: 999}}>
+        {D.all.map((c: string) => {const o = D.outs.find((x: any) => x[0] === c); const k = o ? clamp((t - o[1] - 0.4) / 0.5) : 0;
+          return <div key={c} style={{position: 'relative', width: 40, height: 40}}>
+            <Img src={S2('balls/' + c.toLowerCase() + '.png')} style={{width: 40, height: 40, position: 'absolute', filter: k > 0 ? `grayscale(${k}) brightness(${1 - 0.4 * k})` : undefined}} />
+            {k > 0 && <svg width={40} height={40} style={{position: 'absolute', left: 0, top: 0}}><path d="M8 8 L32 32 M32 8 L8 32" stroke="#ff3030" strokeWidth={6} strokeLinecap="round" opacity={k} /></svg>}
+          </div>;})}
+      </div>
+      {extra}
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- overlays
+const Overlays: React.FC<{t: number; inHook: boolean}> = ({t, inHook}) => {
+  const out: React.ReactNode[] = [];
+  for (const e of D.ov) {
+    const u = t - e.t; if (u < 0) continue;
+    if (inHook !== (e.k === 'hooktext' || e.k === 'title')) continue;
+    const fade = (dur: number) => (u > dur - 0.3 ? 1 - (u - dur + 0.3) / 0.3 : 1);
+    if (e.k === 'game' && u < e.dur) out.push(<AbsoluteFill key={'g' + e.t} style={{alignItems: 'center', justifyContent: 'center', background: `rgba(10,8,20,${0.55 * fade(e.dur) * clamp(u / 0.2)})`}}>
+      <div style={{transform: `scale(${pop(u / 0.35)})`, opacity: fade(e.dur), textAlign: 'center'}}>
+        <div style={{display: 'inline-block', background: e.final ? '#ffd23f' : '#ff3d7a', color: e.final ? '#111' : '#fff', fontFamily: FONT, fontSize: 48, padding: '6px 30px', borderRadius: 999, border: '5px solid #111', transform: 'rotate(-3deg)'}}>{e.final ? 'FINAL GAME' : `GAME ${e.n}`}</div>
+        <Stroke txt={e.txt} size={e.txt.length > 18 ? 112 : 140} fill={e.final ? '#ff4d4d' : '#FFD23F'} shadow={e.final ? '#5a1a8a' : '#d62828'} />
+        <div style={{marginTop: 14, display: 'inline-block', background: '#111', color: '#ffd23f', fontFamily: FONT, fontSize: 46, padding: '6px 30px', borderRadius: 14, border: '4px solid #ffd23f', opacity: clamp((u - 0.5) / 0.3)}}>TWIST: {e.twist}</div>
+      </div></AbsoluteFill>);
+    if (e.k === 'floor' && u < e.dur) {
+      const y = u < 0.3 ? -150 + 150 * pop(u / 0.3) : u > e.dur - 0.3 ? -150 * ease((u - e.dur + 0.3) / 0.3) : 0;
+      out.push(<div key={'f' + e.t} style={{position: 'absolute', left: '50%', top: 92 + y, transform: 'translateX(-50%)'}}>
+        <div style={{background: 'repeating-linear-gradient(-45deg,#3cc8ff 0 24px,#111 24px 48px)', padding: 7, borderRadius: 14}}>
+          <div style={{background: '#111', color: '#3cc8ff', fontFamily: FONT, fontSize: 44, padding: '4px 34px', borderRadius: 8, whiteSpace: 'nowrap'}}>🌙 {e.txt}</div></div></div>);
+    }
+    if (e.k === 'stamp' && u < e.dur) out.push(<div key={'st' + e.t} style={{position: 'absolute', left: '50%', top: 150, transform: `translateX(-50%) scale(${lerp(2.2, 0.82, eout(u / 0.18))}) rotate(-4deg)`, opacity: fade(e.dur) * clamp(u / 0.1), textAlign: 'center'}}>
+      <div style={{display: 'inline-flex', alignItems: 'center', gap: 16, border: '8px solid #ff2a2a', borderRadius: 16, padding: '6px 28px', background: 'rgba(255,255,255,0.92)'}}>
+        <Img src={S2('balls/' + e.who.toLowerCase() + '.png')} style={{width: 70, filter: 'grayscale(1)'}} />
+        <div style={{fontFamily: FONT, color: '#ff2a2a', fontSize: 72, letterSpacing: 4}}>ELIMINATED</div></div>
+      {e.sub && <div style={{marginTop: 6, fontFamily: FONT, fontSize: 34, color: '#fff', WebkitTextStroke: '5px #111', paintOrder: 'stroke fill'}}>{e.sub}</div>}</div>);
+    if (e.k === 'stamp3' && u < e.dur) out.push(<div key={'s3' + e.t} style={{position: 'absolute', left: '50%', top: 150, transform: `translateX(-50%) scale(${lerp(2.2, 0.85, eout(u / 0.18))}) rotate(-4deg)`, opacity: fade(e.dur)}}>
+      <div style={{display: 'inline-flex', alignItems: 'center', gap: 12, border: '8px solid #ff2a2a', borderRadius: 16, padding: '6px 26px', background: 'rgba(255,255,255,0.92)'}}>
+        {e.who.map((c: string) => <Img key={c} src={S2('balls/' + c.toLowerCase() + '.png')} style={{width: 64, filter: 'grayscale(1)'}} />)}
+        <div style={{fontFamily: FONT, color: '#ff2a2a', fontSize: 70, letterSpacing: 4, marginLeft: 8}}>ELIMINATED</div></div></div>);
+    if (e.k === 'count' && u < e.dur) out.push(<div key={'ct' + e.t} style={{position: 'absolute', left: '50%', top: '40%', transform: `translate(-50%,-50%) scale(${pop(u / 0.3)})`, opacity: fade(e.dur), textAlign: 'center'}}>
+      <div style={{background: '#111', border: '6px solid #ffd23f', borderRadius: 26, padding: '10px 40px'}}><Stroke txt={`${e.n} LEFT`} size={120} /></div></div>);
+    if (e.k === 'musicstop' && u < e.dur + 0.4) out.push(<div key={'ms' + e.t} style={{position: 'absolute', left: '50%', top: 200, transform: `translateX(-50%) scale(${pop(u / 0.2)})`, opacity: 1 - clamp((u - e.dur) / 0.4)}}><Stroke txt="🎵 MUSIC STOPS! JUMP!" size={96} /></div>);
+    if (e.k === 'big' && u < 1.2) out.push(<div key={'b' + e.t} style={{position: 'absolute', left: '50%', top: '42%', transform: `translate(-50%,-50%) scale(${pop(u / 0.22) * (1 + 0.05 * u)}) rotate(-5deg)`, opacity: u > 0.9 ? 1 - (u - 0.9) / 0.3 : 1}}><Stroke txt={e.txt} size={e.txt.length > 14 ? 100 : 130} /></div>);
+    if (e.k === 'confetti' && u < e.dur) out.push(<svg key="cf" width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}><Confetti t={t} t0={e.t} x={W / 2} y={150} n={160} spread={1.4} /></svg>);
+    if (e.k === 'hooktext' && u < e.dur) out.push(<div key={'h' + e.t} style={{position: 'absolute', left: 0, right: 0, bottom: 120, textAlign: 'center', transform: `scale(${pop(u / 0.2)})`, opacity: fade(e.dur)}}><div style={{display: 'inline-block'}}><Stroke txt={e.txt} size={110} /></div></div>);
+    if (e.k === 'title') out.push(<AbsoluteFill key="title" style={{alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{transform: `scale(${pop(u / 0.3) * (1 + u * 0.03)})`, textAlign: 'center'}}><Stroke txt="CHILDREN'S GAMES" size={170} sw={14} fill="#ff6bd6" shadow="#5a1a8a" />
+        <div style={{marginTop: 14, display: 'inline-block', background: '#111', color: '#fff', fontFamily: FONT, fontSize: 52, padding: '8px 30px', borderRadius: 999, border: '4px solid #ffd23f', opacity: clamp((u - 0.2) / 0.2)}}>16 COUNTRIES · 1 BILLION $</div></div></AbsoluteFill>);
+    if (e.k === 'end') out.push(<AbsoluteFill key="end" style={{background: `rgba(10,8,14,${0.62 * clamp(u / 0.3)})`, alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{transform: `scale(${pop(u / 0.3)})`, textAlign: 'center'}}><Stroke txt="WHO SHOULD" size={100} /><Stroke txt="HAVE WON?" size={124} fill="#fff" />
+        <div style={{marginTop: 18, display: 'inline-block', background: '#ffd23f', border: '5px solid #111', borderRadius: 999, padding: '8px 40px', fontFamily: FONT, fontSize: 50}}>💬 COMMENT NOW!</div></div></AbsoluteFill>);
+  }
+  return <>{out}</>;
+};
+
+// ---------------------------------------------------------------- world
+const SILH = 'drop-shadow(4px 0 0 #ff1f2f) drop-shadow(-4px 0 0 #ff1f2f) drop-shadow(0 4px 0 #ff1f2f) drop-shadow(0 -4px 0 #ff1f2f) drop-shadow(0 0 14px #ff1f2f)';
+const World: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  const cur = D.lines.filter((l: any) => t >= l.t && t < l.t + l.d && l.si === sc.i);
+  const speaking: Record<string, any> = {}; for (const l of cur) speaking[l.who] = l;
+  const lead = cur.find((l: any) => l.lead && D.balls[l.who]);
+  const leadPos = lead ? ballState(lead.who, t) : null;
+  type It = {y: number; node: React.ReactNode};
+  const items: It[] = [];
+  if (!sc.noballs) D.all.forEach((c: string, i: number) => {
+    const s = ballState(c, t); if (!s.vis || s.x < -300 || s.x > W + 300) return;
+    let m = moodAt(c, t); if (m === 'auto') m = 'neutral';
+    const line = speaking[c];
+    const fi = line ? Math.floor((t - line.t) * FPS) : -1; const talk = line && fi >= 0 && fi < line.env.length ? line.env[fi] : 0;
+    const look = leadPos && lead.who !== c ? clamp((leadPos.x - s.x) / 300, -1, 1) : (hash(i + Math.floor(t / 3)) - 0.5);
+    const blink = ((t + hash(i) * 4) % 3.7) < 0.11;
+    const breathe = Math.sin(t * 2.6 + i * 1.3) * 0.025;
+    let sx = s.sx * (1 - breathe * 0.6), sy = s.sy * (1 + breathe), dy = -s.air, rot = s.rot, dx = 0;
+    if (line) {dy -= talk * 10; sy *= 1 + talk * 0.05;}
+    if ((m === 'scared' || m === 'shock') && !line && s.air === 0) dx += Math.sin(t * 50 + i) * 1.6;
+    if (m === 'happy' && !line && s.air === 0) dy -= Math.abs(Math.sin(t * 6 + i)) * 6;
+    for (const sp of D.fx) if ((sp.k === 'spin' || sp.k === 'dance') && sp.si === sc.i && sp.who.includes(c) && t >= sp.t && t < sp.t + sp.dur) {const u = (t - sp.t) / sp.dur; rot += sp.k === 'spin' ? u * 360 : Math.sin(u * Math.PI * 8) * 25;}
+    let filter: string | undefined;
+    if (sc.game === 'g1' && sc.bg === 'field') {
+      const lk = X.g1.lock.find((l: any) => l.who === c && t >= l.t0 - 0.05);
+      if (lk && t < lk.hit) filter = SILH;
+      if (lk && t >= lk.hit) {const k = clamp((t - lk.hit - 0.3) / 0.8); filter = `grayscale(${k}) brightness(${1 - 0.3 * k})`;}
+    }
+    const boom = D.fx.find((f: any) => f.k === 'boom' && f.who === c && t >= f.t);
+    if (boom) filter = 'brightness(0.35) saturate(0.4)';
+    // trapdoor: clip under the rim
+    const td = D.fx.find((f: any) => f.k === 'trapdoor' && f.si === sc.i && f.who === c && t >= f.t - 0.05);
+    const R = s.r; let clip: string | undefined;
+    if (td) {const L0 = s.x - R * 1.5, T0 = s.y - R * 2.9; const hx = td.x - L0, hy = td.y - 4 - T0, rx = td.r * 1.3, ry = td.r * 0.4;
+      clip = `path('M -3000 -3000 H 3000 V ${hy} H ${hx + rx} A ${rx} ${ry} 0 0 1 ${hx - rx} ${hy} H -3000 Z')`;}
+    items.push({y: s.y, node: (
+      <div key={c} style={{position: 'absolute', left: s.x - R * 1.5, top: s.y - R * 2.9, width: R * 3, height: R * 3.2, clipPath: clip}}>
+        <div style={{position: 'absolute', left: R * 0.75, top: R * 2.72, width: R * 1.5, height: R * 0.3, borderRadius: '50%', background: 'rgba(0,0,0,0.33)', filter: 'blur(3px)', transform: `scale(${1 - clamp(s.air / 300) * 0.5})`}} />
+        <div style={{position: 'absolute', left: 0, top: 0, width: R * 3, height: R * 3.2, transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sx},${sy})`, transformOrigin: '50% 90%', filter}}>
+          <Ball2 c={c} r={R} t={t} mood={(MOODMAP[m] || 'neutral') as Mood} talk={talk} look={look} blink={blink} stone={0} seed={i} />
+        </div>
+      </div>)});
+  });
+  // musical stools are sorted with the balls
+  if (sc.game === 'g2') {
+    const g = X.g2; const h = g.h, w = h * 395 / 611;
+    for (const r of g.stools) {
+      if (t < r.t0 || (r.t1 && t > r.t1)) continue;
+      r.xs.forEach((x0: number, k: number) => {
+        let x = x0, y = g.sy, rot = 0;
+        if (r.run && k === r.run.i && t > r.run.t) {const u = t - r.run.t; x += u * 950; y -= Math.abs(Math.sin(u * 16)) * 16; rot = Math.sin(u * 16) * 8;}
+        if (x > W + 200) return;
+        items.push({y: g.sy - 60, node: <Img key={'st' + r.t0 + k} src={SG('spr/stool.png')} style={{position: 'absolute', left: x - w / 2, top: y - h, width: w, height: h, transform: `rotate(${rot}deg)`, transformOrigin: '50% 100%'}} />});
+      });
+    }
+  }
+  items.sort((a, b) => a.y - b.y);
+  return (
+    <>
+      <Img src={SG('bg/' + sc.bg + '.jpg')} style={{position: 'absolute', left: 0, top: 0, width: W, height: H}} />
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <defs><radialGradient id="pitG"><stop offset="0" stopColor="#ff6bd6" /><stop offset="0.5" stopColor="#3cc8ff" /><stop offset="1" stopColor="#0b0710" /></radialGradient></defs>
+        <Under t={t} sc={sc} />
+        <RopeLayer t={t} sc={sc} front={false} />
+      </svg>
+      <GameProps t={t} sc={sc} />
+      {items.map((it) => it.node)}
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <RopeLayer t={t} sc={sc} front={true} />
+        <Over t={t} sc={sc} />
+      </svg>
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- potato (screen space inside the world)
+const Potato: React.FC<{t: number; sc: any}> = ({t, sc}) => {
+  if (sc.game !== 'g3') return null;
+  const g = X.g3; const tm = g.timers.find((w: any) => t >= w[0] && t < w[1] + 0.05); if (!tm) return null;
+  const ev = g.pot.filter((p: any) => p[0] >= tm[0] - 0.01 && p[0] <= t); const cur = ev[ev.length - 1]; if (!cur) return null;
+  const hb = ballState(cur[2], t); let x = hb.x, y = hb.y - hb.r * 2.15 - hb.air;
+  const u = (t - cur[0]) / 0.25;
+  if (cur[1] && u < 1) {const pb = ballState(cur[1], cur[0]); x = lerp(pb.x, x, u); y = lerp(pb.y - pb.r * 2.15, y, u) - Math.sin(u * Math.PI) * 90;}
+  const rem = tm[1] - t; const s = 1 + (rem < 3 ? 0.12 * Math.abs(Math.sin(t * 14)) : 0);
+  return <>
+    <Img src={SG('spr/potato.png')} style={{position: 'absolute', left: x - 55, top: y - 70 + Math.sin(t * 9) * 4, width: 110, transform: `scale(${s}) rotate(${Math.sin(t * 7) * 10}deg)`}} />
+    <div style={{position: 'absolute', left: x - 60, top: y - 140, width: 120, textAlign: 'center', fontFamily: FONT, fontSize: 52, color: rem < 3 ? '#ff3030' : '#fff', WebkitTextStroke: '7px #111', paintOrder: 'stroke fill'}}>{Math.max(0, rem).toFixed(1)}</div>
+  </>;
+};
+
+// ---------------------------------------------------------------- main
+export const ChildrensGames5: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / FPS;
+  const hm = hookMap(t);
+  const inHook = !!hm;
+  const tS = hm ? hm.tS : t;
+  const titleShot = hm && hm.tS < 0;
+  const sc = titleShot ? D.scenes.find((s: any) => s.id === 'hook') : sceneAt(tS);
+  let {cx, cy, s} = camAt(tS);
+  if (hm && !titleShot) s *= 1.08 + 0.05 * (t - hm.seg[0]);
+  const st = tS - sc.t0; const tin = clamp(st / 0.35); const tout = sc.t1 ? clamp((sc.t1 - tS) / 0.3) : 1;
+  let trX = 0, trBlur = 0;
+  if (!inHook && sc.trans === 'whip') {trX = (1 - eout(tin)) * 560; trBlur = (1 - tin) * 16;}
+  const nx = D.scenes[D.scenes.indexOf(sc) + 1];
+  if (!inHook && nx && nx.trans === 'whip') {trX -= (1 - tout) * 560; trBlur += (1 - tout) * 16;}
+  const flash = (!inHook && sc.trans === 'flash' ? 1 - tin : 0) + (hm ? 1 - clamp((t - hm.seg[0]) / 0.15) : 0);
+  const fadeIn = sc.trans === 'fade' ? 1 - tin : 0;
+  const elim = D.outs.find((o: any) => tS > o[1] - 0.2 && tS < o[1] + 0.45);
+  const boom = D.fx.find((q: any) => (q.k === 'boom' || (q.k === 'trapdoor')) && tS > q.t && tS < q.t + 0.4);
+  const zap = sc.game === 'g6' ? X.g6.zaps.find((z: any) => tS > z[0] && tS < z[0] + 0.35) : null;
+  const hit = sc.game === 'g1' ? X.g1.lock.find((l: any) => tS > l.hit && tS < l.hit + 0.4) : null;
+  const quake = sc.game === 'g6' ? X.g6.chunks.find((c: any) => tS > c[0] - 0.1 && tS < c[0] + 0.5) : null;
+  const amp = hit || boom ? 12 : zap ? 9 : elim ? 6 : quake ? 5 : 0;
+  const shx = amp ? Math.sin(tS * 90) * amp : 0, shy = amp ? Math.cos(tS * 77) * amp * 0.7 : 0;
+  const world = `translate(${W / 2 - cx * s + shx + trX}px, ${H / 2 - cy * s + shy}px) scale(${s})`;
+  const lines = D.lines.filter((l: any) => t >= l.t && t < l.t + l.d + 0.15);
+  const narr = lines.find((l: any) => l.who === 'NARR');
+  const hostL = lines.find((l: any) => l.who === 'HOST');
+  const speech = inHook ? [] : lines.filter((l: any) => l.lead && D.balls[l.who] && l.si === sc.i && !sc.noballs).slice(-1);
+  const g1red = sc.game === 'g1' && ((last(X.g1.light, (l: any) => tS >= l[0]) as any)?.[1] === 'red') && tS >= X.g1.go;
+  const red2 = sc.bg === 'arena2';
+  return (
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden', fontFamily: FONT}}>
+      <AbsoluteFill style={{transform: world, transformOrigin: '0 0', filter: `${TINT[sc.tint] || ''} ${trBlur > 0.5 ? `blur(${trBlur}px)` : ''}`}}>
+        {titleShot ? <Img src={SG('bg/exterior.jpg')} style={{position: 'absolute', width: W, height: H, transform: `scale(${1.05 + 0.04 * (t - 4.4)})`}} /> : <><World t={tS} sc={sc} /><Potato t={tS} sc={sc} /></>}
+      </AbsoluteFill>
+      {g1red && <AbsoluteFill style={{boxShadow: 'inset 0 0 160px rgba(255,0,0,0.5)'}} />}
+      {red2 && <AbsoluteFill style={{boxShadow: `inset 0 0 ${150 + 40 * Math.sin(tS * 5)}px rgba(255,0,0,0.45)`}} />}
+      {elim && <AbsoluteFill style={{background: `radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,${0.45 * Math.sin(clamp((tS - elim[1] + 0.2) / 0.65) * Math.PI)}) 100%)`}} />}
+      {inHook && !titleShot && <><div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 70, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 70, background: '#000'}} /></>}
+      {speech.map((l: any) => {const p = ballState(l.who, tS); const sx = (p.x - cx) * s + W / 2 + trX, sy = (p.y - p.r * 2.25 - p.air - cy) * s + H / 2; return <Bubble key={l.t} x={sx} y={sy} line={l} t={t} />;})}
+      {narr && <div style={{position: 'absolute', left: 200, right: 200, top: inHook ? 90 : 150, textAlign: 'center'}}>
+        <div style={{display: 'inline-block', background: 'rgba(15,12,10,0.86)', border: '4px solid #ffb347', borderRadius: 20, padding: '14px 30px', color: '#fff', fontFamily: FONT, fontSize: 42, lineHeight: 1.15}}>{narr.txt.toUpperCase()}</div></div>}
+      {hostL && !inHook && <div style={{position: 'absolute', left: 260, right: 260, top: 168, textAlign: 'center', transform: `scale(${pop((t - hostL.t) * 5)})`}}>
+        <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, background: '#1b1240', border: '5px solid #ff6bd6', borderRadius: 22, padding: '10px 26px', color: '#fff', fontFamily: FONT, fontSize: 40, lineHeight: 1.12, boxShadow: '0 8px 0 rgba(0,0,0,0.4)'}}>
+          <Img src={SG('spr/host.png')} style={{height: 70}} /><span>{hostL.txt.toUpperCase()}</span></div></div>}
+      {!inHook && sc.kind !== 'end' && sc.game !== 'intro' && !sc.noballs && <HUD t={t} sc={sc} />}
+      {sc.noballs && !inHook && <div style={{position: 'absolute', left: 40, top: 40, fontFamily: FONT, fontSize: 44, color: '#ff3030', WebkitTextStroke: '6px #111', paintOrder: 'stroke fill', opacity: 0.6 + 0.4 * Math.sin(t * 20)}}>● TARGET LOCKED</div>}
+      <Overlays t={t} inHook={inHook} />
+      {flash > 0 && <AbsoluteFill style={{background: '#fff', opacity: clamp(flash)}} />}
+      {fadeIn > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeIn}} />}
+    </AbsoluteFill>
+  );
+};

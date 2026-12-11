@@ -1,0 +1,3503 @@
+{
+"fps": 30,
+"dur": 901.224,
+"frames": 27037,
+"scenes": [
+{
+"i": 0,
+"bg": "exterior",
+"t0": 0.0,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"FR",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"AU",
+"IE",
+"NZ"
+],
+"stoned": [],
+"floor": null,
+"victims": [],
+"t1": 16.859
+},
+{
+"i": 1,
+"bg": "lobby",
+"t0": 16.859,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"FR",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"AU",
+"IE",
+"NZ"
+],
+"stoned": [],
+"floor": "LOBBY",
+"victims": [],
+"t1": 138.83
+},
+{
+"i": 2,
+"bg": "buffet",
+"t0": 138.83,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"FR",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"AU",
+"IE",
+"NZ"
+],
+"stoned": [
+"FR"
+],
+"floor": "FLOOR 1 - BUFFET",
+"victims": [
+"FR"
+],
+"t1": 235.79
+},
+{
+"i": 3,
+"bg": "pool",
+"t0": 235.79,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"AU",
+"IE",
+"NZ"
+],
+"stoned": [
+"AU"
+],
+"floor": "FLOOR 2 - POOL DECK",
+"victims": [
+"AU"
+],
+"t1": 321.934
+},
+{
+"i": 4,
+"bg": "gym",
+"t0": 321.934,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"IE",
+"NZ"
+],
+"stoned": [
+"DE"
+],
+"floor": "FLOOR 3 - GYM",
+"victims": [
+"DE"
+],
+"t1": 408.03
+},
+{
+"i": 5,
+"bg": "casino",
+"t0": 408.03,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"ES",
+"IE",
+"NZ"
+],
+"stoned": [
+"AR"
+],
+"floor": "FLOOR 4 - CASINO",
+"victims": [
+"AR"
+],
+"t1": 487.79
+},
+{
+"i": 6,
+"bg": "karaoke",
+"t0": 487.79,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"ES",
+"IE",
+"NZ"
+],
+"stoned": [],
+"floor": "FLOOR 5 - KARAOKE",
+"victims": [],
+"t1": 554.551
+},
+{
+"i": 7,
+"bg": "kitchen",
+"t0": 554.551,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"ES",
+"IE",
+"NZ"
+],
+"stoned": [
+"ES"
+],
+"floor": "FLOOR 6 - KITCHEN",
+"victims": [
+"ES"
+],
+"t1": 628.553
+},
+{
+"i": 8,
+"bg": "corridor",
+"t0": 628.553,
+"alive": [
+"US",
+"GB",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"IE",
+"NZ"
+],
+"stoned": [
+"GB"
+],
+"floor": "FLOOR 7 - CORRIDOR",
+"victims": [
+"GB"
+],
+"t1": 693.161
+},
+{
+"i": 9,
+"bg": "laundry",
+"t0": 693.161,
+"alive": [
+"US",
+"IN",
+"ID",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"IE",
+"NZ"
+],
+"stoned": [
+"CA"
+],
+"floor": "FLOOR 8 - LAUNDRY",
+"victims": [
+"CA"
+],
+"t1": 762.054
+},
+{
+"i": 10,
+"bg": "stairs",
+"t0": 762.054,
+"alive": [
+"US",
+"IN",
+"ID",
+"BR",
+"PT",
+"MX",
+"CL",
+"IE",
+"NZ"
+],
+"stoned": [],
+"floor": "STAIRWELL - FLOOR 9",
+"victims": [],
+"t1": 826.001
+},
+{
+"i": 11,
+"bg": "helipad",
+"t0": 826.001,
+"alive": [
+"US",
+"IN",
+"ID",
+"BR",
+"PT",
+"MX",
+"CL",
+"IE",
+"NZ"
+],
+"stoned": [],
+"floor": "ROOFTOP - HELIPAD",
+"victims": [],
+"t1": 901.224
+}
+],
+"lines": [
+{
+"t": 1.3,
+"d": 4.134,
+"who": "NARR",
+"txt": "Sixteen countries. One luxury hotel... built right next to an active volcano.",
+"f": "00_002_NARR_c0fd63cb.wav",
+"si": 0
+},
+{
+"t": 5.594,
+"d": 3.298,
+"who": "NARR",
+"txt": "And one simple rule: if the lava touches you, you turn to stone.",
+"f": "00_003_NARR_e3bd399f.wav",
+"si": 0
+},
+{
+"t": 10.251,
+"d": 3.808,
+"who": "NARR",
+"txt": "The rescue helicopter lands on the roof in fifteen minutes. Not one second more.",
+"f": "00_005_NARR_e486a36b.wav",
+"si": 0
+},
+{
+"t": 14.22,
+"d": 2.23,
+"who": "NARR",
+"txt": "Who makes it to the top? Let's find out.",
+"f": "00_006_NARR_099e7dc4.wav",
+"si": 0
+},
+{
+"t": 18.159,
+"d": 5.573,
+"who": "US",
+"txt": "Welcome, everybody, to my all-inclusive vacation! Free buffet, free pool, free freedom!",
+"f": "01_002_US_3686e91b.wav",
+"si": 1
+},
+{
+"t": 23.892,
+"d": 3.669,
+"who": "GB",
+"txt": "Lovely hotel. Shame about the giant smoking mountain.",
+"f": "01_003_GB_c2abe9f6.wav",
+"si": 1
+},
+{
+"t": 27.721,
+"d": 7.524,
+"who": "ID",
+"txt": "That is not a mountain. That is a volcano. Trust me, I have more than one hundred and twenty of them.",
+"f": "01_004_ID_859bd054.wav",
+"si": 1
+},
+{
+"t": 35.405,
+"d": 4.041,
+"who": "CL",
+"txt": "Relax. In Chile, a volcano smoking is basically a Tuesday.",
+"f": "01_005_CL_83ac1043.wav",
+"si": 1
+},
+{
+"t": 39.606,
+"d": 3.576,
+"who": "AU",
+"txt": "Mate, where I live even the ducks are dangerous. A volcano is nothing.",
+"f": "01_006_AU_f3211bed.wav",
+"si": 1
+},
+{
+"t": 43.342,
+"d": 4.784,
+"who": "NZ",
+"txt": "Hello? Hi! I'm here too! New Zealand! Nobody ever puts me on the map.",
+"f": "01_007_NZ_017469c2.wav",
+"si": 1
+},
+{
+"t": 48.286,
+"d": 3.994,
+"who": "CA",
+"txt": "Oh, sorry, I didn't see you there. Sorry. Very sorry.",
+"f": "01_008_CA_fbdb50aa.wav",
+"si": 1
+},
+{
+"t": 52.44,
+"d": 3.576,
+"who": "FR",
+"txt": "Where is the buffet? I did not fly here to talk about rocks.",
+"f": "01_009_FR_25dfd22f.wav",
+"si": 1
+},
+{
+"t": 56.176,
+"d": 3.112,
+"who": "ES",
+"txt": "Buffet at what time? Please tell me dinner is at ten p.m.",
+"f": "01_010_ES_5551e9ff.wav",
+"si": 1
+},
+{
+"t": 59.448,
+"d": 5.48,
+"who": "DE",
+"txt": "Dinner is at six. I have already printed the schedule. And the emergency plan.",
+"f": "01_011_DE_e4c6be6b.wav",
+"si": 1
+},
+{
+"t": 65.088,
+"d": 5.62,
+"who": "BR",
+"txt": "Emergency plan? Calma, Germany! We are on vacation! Music, sun, party!",
+"f": "01_012_BR_e715e82e.wav",
+"si": 1
+},
+{
+"t": 70.868,
+"d": 3.994,
+"who": "AR",
+"txt": "Brazil, every time you say party, something bad happens.",
+"f": "01_013_AR_c0827511.wav",
+"si": 1
+},
+{
+"t": 75.022,
+"d": 3.065,
+"who": "PT",
+"txt": "I found this island on the map. Technically, I discovered it.",
+"f": "01_014_PT_c174a25b.wav",
+"si": 1
+},
+{
+"t": 78.248,
+"d": 2.555,
+"who": "ES",
+"txt": "Portugal, you did not discover a hotel with Wi-Fi.",
+"f": "01_015_ES_76256a62.wav",
+"si": 1
+},
+{
+"t": 80.962,
+"d": 3.205,
+"who": "MX",
+"txt": "Amigos, look! Free welcome drinks! With little umbrellas!",
+"f": "01_016_MX_80c3c5f0.wav",
+"si": 1
+},
+{
+"t": 84.327,
+"d": 3.065,
+"who": "IE",
+"txt": "Now that's what I call a proper welcome. Cheers, everyone!",
+"f": "01_017_IE_ca7f25c1.wav",
+"si": 1
+},
+{
+"t": 87.552,
+"d": 2.787,
+"who": "IN",
+"txt": "Wait. Why is the water in my glass shaking?",
+"f": "01_018_IN_592c40c8.wav",
+"si": 1
+},
+{
+"t": 91.799,
+"d": 3.576,
+"who": "US",
+"txt": "That's just the air conditioning. Very powerful. American made.",
+"f": "01_021_US_dd1b2ef3.wav",
+"si": 1
+},
+{
+"t": 97.935,
+"d": 5.991,
+"who": "ID",
+"txt": "Everybody listen to me! Lava moves slow, but it never stops. We go UP. Now!",
+"f": "01_025_ID_724b1232.wav",
+"si": 1
+},
+{
+"t": 104.086,
+"d": 4.459,
+"who": "DE",
+"txt": "Correct. Elevator capacity, eight persons. We are sixteen.",
+"f": "01_026_DE_a6b45836.wav",
+"si": 1
+},
+{
+"t": 109.655,
+"d": 4.412,
+"who": "GB",
+"txt": "And now the elevator is out of order. Brilliant. Absolutely brilliant.",
+"f": "01_028_GB_4d4a7633.wav",
+"si": 1
+},
+{
+"t": 114.227,
+"d": 5.016,
+"who": "CL",
+"txt": "Stairs it is. Everybody stay calm. Earthquake rules: no running, no pushing, no crying.",
+"f": "01_029_CL_828417ac.wav",
+"si": 1
+},
+{
+"t": 119.403,
+"d": 2.415,
+"who": "MX",
+"txt": "Too late, I am already crying!",
+"f": "01_030_MX_a68560a0.wav",
+"si": 1
+},
+{
+"t": 122.228,
+"d": 3.437,
+"who": "NZ",
+"txt": "Guys... the carpet is glowing orange.",
+"f": "01_032_NZ_baf096e6.wav",
+"si": 1
+},
+{
+"t": 126.125,
+"d": 3.019,
+"who": "US",
+"txt": "Follow me! Fifty states of experience!",
+"f": "01_034_US_a162f612.wav",
+"si": 1
+},
+{
+"t": 129.304,
+"d": 1.44,
+"who": "AR",
+"txt": "And who made you the boss, che?",
+"f": "01_035_AR_46e22eef.wav",
+"si": 1
+},
+{
+"t": 130.904,
+"d": 3.483,
+"who": "US",
+"txt": "The hat. The hat made me the boss.",
+"f": "01_036_US_4587c330.wav",
+"si": 1
+},
+{
+"t": 134.798,
+"d": 3.623,
+"who": "ID",
+"txt": "Go, go, go! First floor! The restaurant!",
+"f": "01_038_ID_7604c69f.wav",
+"si": 1
+},
+{
+"t": 140.13,
+"d": 2.926,
+"who": "FR",
+"txt": "Oh mon Dieu. Croissants. Real butter croissants.",
+"f": "02_002_FR_c8e62ea8.wav",
+"si": 2
+},
+{
+"t": 143.217,
+"d": 3.576,
+"who": "IN",
+"txt": "France, focus! The lava is one floor below us!",
+"f": "02_003_IN_4b0d794c.wav",
+"si": 2
+},
+{
+"t": 146.953,
+"d": 4.969,
+"who": "FR",
+"txt": "One floor is very far. Lava is slow. Croissants are fast. They disappear.",
+"f": "02_004_FR_02bcf526.wav",
+"si": 2
+},
+{
+"t": 152.082,
+"d": 3.855,
+"who": "MX",
+"txt": "Who put the tacos next to the sushi? This is chaos. Beautiful chaos.",
+"f": "02_005_MX_200a99e6.wav",
+"si": 2
+},
+{
+"t": 156.097,
+"d": 6.781,
+"who": "IN",
+"txt": "Curry! Let me check if it is spicy... no. This is mild. This is baby food.",
+"f": "02_006_IN_6a995fc6.wav",
+"si": 2
+},
+{
+"t": 163.038,
+"d": 2.88,
+"who": "MX",
+"txt": "Baby food? Give me that. Ay! Ay ay ay! My eyes! My soul!",
+"f": "02_007_MX_469031de.wav",
+"si": 2
+},
+{
+"t": 166.077,
+"d": 2.276,
+"who": "AU",
+"txt": "Mate, you've gone redder than my sunburn.",
+"f": "02_008_AU_6a570fe9.wav",
+"si": 2
+},
+{
+"t": 168.513,
+"d": 3.669,
+"who": "ES",
+"txt": "Is anyone going to eat the paella? Because I can't watch people ignore paella.",
+"f": "02_009_ES_c8a75e1c.wav",
+"si": 2
+},
+{
+"t": 172.343,
+"d": 3.762,
+"who": "PT",
+"txt": "Spain, that rice has chorizo. That is a crime.",
+"f": "02_010_PT_33eacff2.wav",
+"si": 2
+},
+{
+"t": 176.265,
+"d": 3.669,
+"who": "ES",
+"txt": "It is NOT my paella! It is a hotel paella! I am a victim here!",
+"f": "02_011_ES_750807bb.wav",
+"si": 2
+},
+{
+"t": 180.094,
+"d": 4.505,
+"who": "DE",
+"txt": "Attention. According to my watch, we have twelve minutes and fifty seconds.",
+"f": "02_012_DE_1bffcf0d.wav",
+"si": 2
+},
+{
+"t": 184.759,
+"d": 3.483,
+"who": "BR",
+"txt": "Twelve minutes? I can eat four desserts in twelve minutes.",
+"f": "02_013_BR_3bf15ea4.wav",
+"si": 2
+},
+{
+"t": 188.402,
+"d": 4.877,
+"who": "AR",
+"txt": "You can eat four desserts in two minutes. I've seen you.",
+"f": "02_014_AR_0e59fe0d.wav",
+"si": 2
+},
+{
+"t": 193.439,
+"d": 2.647,
+"who": "IE",
+"txt": "Lads, quick question... is the floor supposed to be warm?",
+"f": "02_015_IE_5c753ba5.wav",
+"si": 2
+},
+{
+"t": 196.846,
+"d": 3.669,
+"who": "CA",
+"txt": "Oh, it's coming in through the kitchen door. Sorry, lava, that's staff only!",
+"f": "02_018_CA_b80a09a7.wav",
+"si": 2
+},
+{
+"t": 200.675,
+"d": 4.134,
+"who": "ID",
+"txt": "Everybody! The staircase is on the other side! Move!",
+"f": "02_019_ID_87c4f5ed.wav",
+"si": 2
+},
+{
+"t": 205.219,
+"d": 3.948,
+"who": "FR",
+"txt": "One second! One second! The chocolate fountain is still flowing!",
+"f": "02_021_FR_9ede89d7.wav",
+"si": 2
+},
+{
+"t": 209.327,
+"d": 2.694,
+"who": "GB",
+"txt": "France, leave the fountain! It's not worth it!",
+"f": "02_022_GB_bda7b58e.wav",
+"si": 2
+},
+{
+"t": 212.18,
+"d": 1.44,
+"who": "FR",
+"txt": "Everything French is worth it!",
+"f": "02_023_FR_985659eb.wav",
+"si": 2
+},
+{
+"t": 214.981,
+"d": 5.527,
+"who": "FR",
+"txt": "Oh. Oh non. It is touching my... croissant.",
+"f": "02_026_FR_ef933c6a.wav",
+"si": 2
+},
+{
+"t": 223.267,
+"d": 3.437,
+"who": "BR",
+"txt": "France! No! He's a statue! With a croissant!",
+"f": "02_029_BR_3076812b.wav",
+"si": 2
+},
+{
+"t": 226.864,
+"d": 2.973,
+"who": "ES",
+"txt": "Honestly? It is a very elegant statue.",
+"f": "02_030_ES_1d23ca89.wav",
+"si": 2
+},
+{
+"t": 229.997,
+"d": 2.137,
+"who": "PT",
+"txt": "Put him in a museum. He would like that.",
+"f": "02_031_PT_47150937.wav",
+"si": 2
+},
+{
+"t": 232.593,
+"d": 2.787,
+"who": "ID",
+"txt": "Nobody stops! Pool deck! Go!",
+"f": "02_033_ID_e315cb74.wav",
+"si": 2
+},
+{
+"t": 237.09,
+"d": 3.251,
+"who": "BR",
+"txt": "A pool! Finally! Who wants to play volleyball?",
+"f": "03_002_BR_f6a784c9.wav",
+"si": 3
+},
+{
+"t": 240.501,
+"d": 3.669,
+"who": "CL",
+"txt": "Brazil, the volcano is literally behind you. Look up.",
+"f": "03_003_CL_37a80e49.wav",
+"si": 3
+},
+{
+"t": 244.33,
+"d": 3.251,
+"who": "BR",
+"txt": "Wow. Okay. That is a very big volcano.",
+"f": "03_004_BR_07ae445e.wav",
+"si": 3
+},
+{
+"t": 249.042,
+"d": 3.669,
+"who": "NZ",
+"txt": "Rocks! Flying rocks! Everybody under the umbrellas!",
+"f": "03_007_NZ_c3bc0128.wav",
+"si": 3
+},
+{
+"t": 252.871,
+"d": 4.83,
+"who": "GB",
+"txt": "A beach umbrella against a volcano. That's the most British plan I've ever been part of.",
+"f": "03_008_GB_dfb4b092.wav",
+"si": 3
+},
+{
+"t": 257.861,
+"d": 5.387,
+"who": "IE",
+"txt": "Look at the bright side. At least it's not raining. First time in my life.",
+"f": "03_009_IE_28712baf.wav",
+"si": 3
+},
+{
+"t": 263.408,
+"d": 4.319,
+"who": "US",
+"txt": "Okay, listen up! The emergency stairs are on the other side of the pool. We swim!",
+"f": "03_010_US_24d7d8b3.wav",
+"si": 3
+},
+{
+"t": 267.888,
+"d": 4.877,
+"who": "DE",
+"txt": "Negative. The pool water is forty-eight degrees and rising. We will be soup.",
+"f": "03_011_DE_13e9572d.wav",
+"si": 3
+},
+{
+"t": 272.924,
+"d": 4.969,
+"who": "IN",
+"txt": "Then we go around. Single file, along the edge. Nobody runs.",
+"f": "03_012_IN_7b991c60.wav",
+"si": 3
+},
+{
+"t": 278.054,
+"d": 5.016,
+"who": "AU",
+"txt": "Or... I grab this flamingo, paddle across, and I'm there first. Easy.",
+"f": "03_013_AU_59c89fa4.wav",
+"si": 3
+},
+{
+"t": 283.23,
+"d": 4.691,
+"who": "NZ",
+"txt": "Australia, don't. Every time you say 'easy', you lose to me at rugby.",
+"f": "03_014_NZ_0bbb88a7.wav",
+"si": 3
+},
+{
+"t": 288.08,
+"d": 1.765,
+"who": "AU",
+"txt": "That was ONE time!",
+"f": "03_015_AU_742fada1.wav",
+"si": 3
+},
+{
+"t": 290.005,
+"d": 1.486,
+"who": "NZ",
+"txt": "It was seven times.",
+"f": "03_016_NZ_d817c003.wav",
+"si": 3
+},
+{
+"t": 291.902,
+"d": 2.926,
+"who": "MX",
+"txt": "The lava is coming up the waterslide! It's using the waterslide!",
+"f": "03_018_MX_dfc7bac8.wav",
+"si": 3
+},
+{
+"t": 294.988,
+"d": 2.462,
+"who": "ES",
+"txt": "Even the lava is having more vacation than me.",
+"f": "03_019_ES_0002bb47.wav",
+"si": 3
+},
+{
+"t": 298.81,
+"d": 2.555,
+"who": "AU",
+"txt": "Watch and learn, mates! The Aussie surf technique!",
+"f": "03_022_AU_719ab013.wav",
+"si": 3
+},
+{
+"t": 301.524,
+"d": 2.415,
+"who": "CA",
+"txt": "Australia, please, that is not a surfboard, that is a flamingo!",
+"f": "03_023_CA_dd5a31ef.wav",
+"si": 3
+},
+{
+"t": 304.1,
+"d": 3.39,
+"who": "AU",
+"txt": "Look at me! I'm riding a lava wave! This is the best day of my-",
+"f": "03_024_AU_1ee1856a.wav",
+"si": 3
+},
+{
+"t": 310.25,
+"d": 3.716,
+"who": "NZ",
+"txt": "I... I won't lie, I'm a little bit sad. Only a little bit.",
+"f": "03_027_NZ_02e67107.wav",
+"si": 3
+},
+{
+"t": 314.126,
+"d": 3.716,
+"who": "IE",
+"txt": "Fair play to him. Best surfing statue in the world.",
+"f": "03_028_IE_04010875.wav",
+"si": 3
+},
+{
+"t": 318.551,
+"d": 2.973,
+"who": "ID",
+"txt": "The lava keeps coming! Up! Up! The gym!",
+"f": "03_031_ID_efe08521.wav",
+"si": 3
+},
+{
+"t": 323.234,
+"d": 2.973,
+"who": "US",
+"txt": "Gym! Finally a place where America feels at home!",
+"f": "04_002_US_3c7b515e.wav",
+"si": 4
+},
+{
+"t": 326.366,
+"d": 2.183,
+"who": "MX",
+"txt": "When was the last time you went to a gym?",
+"f": "04_003_MX_b46f521f.wav",
+"si": 4
+},
+{
+"t": 328.709,
+"d": 1.579,
+"who": "US",
+"txt": "I bought a membership. That counts.",
+"f": "04_004_US_f73f394f.wav",
+"si": 4
+},
+{
+"t": 330.449,
+"d": 4.366,
+"who": "DE",
+"txt": "Attention! The emergency exit plan says: exit B, east side of the gym.",
+"f": "04_005_DE_c14f1b50.wav",
+"si": 4
+},
+{
+"t": 334.974,
+"d": 1.904,
+"who": "CL",
+"txt": "Germany, the east side is smoking.",
+"f": "04_006_CL_94c08dff.wav",
+"si": 4
+},
+{
+"t": 337.039,
+"d": 4.459,
+"who": "DE",
+"txt": "The plan was printed this morning. The plan is the plan.",
+"f": "04_007_DE_a88bcf84.wav",
+"si": 4
+},
+{
+"t": 341.657,
+"d": 3.716,
+"who": "IN",
+"txt": "Germany, the plan did not know there would be a volcano!",
+"f": "04_008_IN_ffedde75.wav",
+"si": 4
+},
+{
+"t": 345.533,
+"d": 4.784,
+"who": "ES",
+"txt": "Can we take the treadmills? Running without moving, that's my type of sport.",
+"f": "04_009_ES_7a0149d7.wav",
+"si": 4
+},
+{
+"t": 350.477,
+"d": 3.344,
+"who": "BR",
+"txt": "No! The door to the stairs is blocked by the weights! Somebody strong!",
+"f": "04_010_BR_df86673e.wav",
+"si": 4
+},
+{
+"t": 353.981,
+"d": 1.672,
+"who": "US",
+"txt": "Step aside. Freedom muscles.",
+"f": "04_011_US_b90a16c6.wav",
+"si": 4
+},
+{
+"t": 356.763,
+"d": 3.576,
+"who": "US",
+"txt": "It's... a little bit heavy. Maybe it's glued. Yeah, it's glued.",
+"f": "04_013_US_98e84321.wav",
+"si": 4
+},
+{
+"t": 360.499,
+"d": 4.087,
+"who": "IN",
+"txt": "Physics! Use the barbell as a lever. Push here, the door goes there.",
+"f": "04_014_IN_c1de121c.wav",
+"si": 4
+},
+{
+"t": 364.746,
+"d": 2.88,
+"who": "PT",
+"txt": "Everybody push! One, two, three!",
+"f": "04_015_PT_63c48248.wav",
+"si": 4
+},
+{
+"t": 368.736,
+"d": 4.877,
+"who": "IE",
+"txt": "It moved! India, you genius! Give that ball a medal!",
+"f": "04_017_IE_03c9b6ea.wav",
+"si": 4
+},
+{
+"t": 373.773,
+"d": 4.134,
+"who": "IN",
+"txt": "One point four billion people. One of us always knows the answer.",
+"f": "04_018_IN_dbd72f64.wav",
+"si": 4
+},
+{
+"t": 378.316,
+"d": 5.341,
+"who": "DE",
+"txt": "No. Not that door. Exit B is the official exit. I am going to exit B.",
+"f": "04_020_DE_20753d6b.wav",
+"si": 4
+},
+{
+"t": 383.817,
+"d": 4.134,
+"who": "AR",
+"txt": "Germany! Che! The lava is literally at exit B!",
+"f": "04_021_AR_239e1456.wav",
+"si": 4
+},
+{
+"t": 388.111,
+"d": 2.694,
+"who": "DE",
+"txt": "Then the lava is in the wrong place, not me!",
+"f": "04_022_DE_9d0608dd.wav",
+"si": 4
+},
+{
+"t": 392.165,
+"d": 3.855,
+"who": "DE",
+"txt": "This was... not in the plan.",
+"f": "04_025_DE_a3ab5721.wav",
+"si": 4
+},
+{
+"t": 398.779,
+"d": 2.555,
+"who": "GB",
+"txt": "To be fair, he did reach exit B.",
+"f": "04_028_GB_4dd70e62.wav",
+"si": 4
+},
+{
+"t": 401.494,
+"d": 2.044,
+"who": "PT",
+"txt": "We will laminate the plan in his memory.",
+"f": "04_029_PT_9f006c2f.wav",
+"si": 4
+},
+{
+"t": 403.998,
+"d": 3.623,
+"who": "ID",
+"txt": "Stairs! Everyone! The casino is next!",
+"f": "04_031_ID_ced8328e.wav",
+"si": 4
+},
+{
+"t": 409.33,
+"d": 4.784,
+"who": "IE",
+"txt": "Oh, would you look at that. A casino. Feeling lucky, lads.",
+"f": "05_002_IE_f0faecdf.wav",
+"si": 5
+},
+{
+"t": 414.274,
+"d": 2.276,
+"who": "CA",
+"txt": "Ireland, we are literally running from lava.",
+"f": "05_003_CA_d419f5ff.wav",
+"si": 5
+},
+{
+"t": 416.71,
+"d": 1.626,
+"who": "IE",
+"txt": "That's why I need the luck, sure.",
+"f": "05_004_IE_c4d55b46.wav",
+"si": 5
+},
+{
+"t": 418.496,
+"d": 5.341,
+"who": "PT",
+"txt": "Roulette! Okay. If it lands on red, we go left. If black, we go right.",
+"f": "05_005_PT_a84a15f8.wav",
+"si": 5
+},
+{
+"t": 423.997,
+"d": 2.462,
+"who": "CL",
+"txt": "Or we just go to the door that says stairs.",
+"f": "05_006_CL_b0c75ceb.wav",
+"si": 5
+},
+{
+"t": 426.619,
+"d": 1.486,
+"who": "PT",
+"txt": "Where is the fun in that?",
+"f": "05_007_PT_96e2fd7a.wav",
+"si": 5
+},
+{
+"t": 429.215,
+"d": 4.041,
+"who": "MX",
+"txt": "Red! Red! It's red! Left!",
+"f": "05_009_MX_1281f62b.wav",
+"si": 5
+},
+{
+"t": 433.416,
+"d": 1.161,
+"who": "IN",
+"txt": "Left is a wall.",
+"f": "05_010_IN_bf8863e6.wav",
+"si": 5
+},
+{
+"t": 434.737,
+"d": 1.022,
+"who": "MX",
+"txt": "A very beautiful wall.",
+"f": "05_011_MX_b2b367c9.wav",
+"si": 5
+},
+{
+"t": 435.919,
+"d": 4.412,
+"who": "AR",
+"txt": "Wait. Wait. Nobody move. Where is my mate?",
+"f": "05_012_AR_08949fcd.wav",
+"si": 5
+},
+{
+"t": 440.491,
+"d": 0.883,
+"who": "BR",
+"txt": "Your what?",
+"f": "05_013_BR_62114743.wav",
+"si": 5
+},
+{
+"t": 441.534,
+"d": 3.948,
+"who": "AR",
+"txt": "My mate! My cup! I put it down at the buffet! No, no, I put it at the slot machine!",
+"f": "05_014_AR_fe54661e.wav",
+"si": 5
+},
+{
+"t": 445.642,
+"d": 3.483,
+"who": "BR",
+"txt": "Argentina, it is a cup! You have one hundred cups!",
+"f": "05_015_BR_94f1baec.wav",
+"si": 5
+},
+{
+"t": 449.285,
+"d": 2.74,
+"who": "AR",
+"txt": "This one has the perfect flavor! It took me nine years!",
+"f": "05_016_AR_84f5d765.wav",
+"si": 5
+},
+{
+"t": 452.786,
+"d": 3.762,
+"who": "GB",
+"txt": "The lava is pouring out of the slot machines! Jackpot, I suppose.",
+"f": "05_019_GB_af60c372.wav",
+"si": 5
+},
+{
+"t": 456.708,
+"d": 3.112,
+"who": "US",
+"txt": "Everybody, to the bar! Up the staircase behind it!",
+"f": "05_020_US_b20ac58f.wav",
+"si": 5
+},
+{
+"t": 459.979,
+"d": 3.437,
+"who": "AR",
+"txt": "Found it! Found it! My precious mate!",
+"f": "05_021_AR_3cad59cd.wav",
+"si": 5
+},
+{
+"t": 463.576,
+"d": 1.951,
+"who": "BR",
+"txt": "Run, hermano! Run!",
+"f": "05_022_BR_401e00b6.wav",
+"si": 5
+},
+{
+"t": 466.887,
+"d": 2.833,
+"who": "AR",
+"txt": "At least... the mate... is still warm.",
+"f": "05_025_AR_7762e830.wav",
+"si": 5
+},
+{
+"t": 472.48,
+"d": 4.273,
+"who": "BR",
+"txt": "Argentina! Noooo! We argued for two hundred years and I didn't even get to win the last one!",
+"f": "05_028_BR_14323833.wav",
+"si": 5
+},
+{
+"t": 476.913,
+"d": 1.254,
+"who": "CL",
+"txt": "Brazil... are you crying?",
+"f": "05_029_CL_8e8c518c.wav",
+"si": 5
+},
+{
+"t": 478.328,
+"d": 4.087,
+"who": "BR",
+"txt": "No! It's the volcano smoke! In my eyes!",
+"f": "05_030_BR_33044d83.wav",
+"si": 5
+},
+{
+"t": 482.875,
+"d": 4.505,
+"who": "ID",
+"txt": "Twelve survivors! Keep moving! Karaoke floor!",
+"f": "05_032_ID_715aaf60.wav",
+"si": 5
+},
+{
+"t": 489.09,
+"d": 4.041,
+"who": "MX",
+"txt": "A karaoke! Amigos, one song! Just one! For courage!",
+"f": "06_002_MX_d7a4c418.wav",
+"si": 6
+},
+{
+"t": 493.29,
+"d": 2.369,
+"who": "GB",
+"txt": "Mexico, there is lava in the building.",
+"f": "06_003_GB_fff17a81.wav",
+"si": 6
+},
+{
+"t": 495.819,
+"d": 1.208,
+"who": "MX",
+"txt": "That is why we need courage!",
+"f": "06_004_MX_5a410775.wav",
+"si": 6
+},
+{
+"t": 497.187,
+"d": 3.205,
+"who": "IE",
+"txt": "He's not wrong. I'd sing. I always sing.",
+"f": "06_005_IE_e9014046.wav",
+"si": 6
+},
+{
+"t": 500.552,
+"d": 5.062,
+"who": "IN",
+"txt": "Guys, the exit to the stairs is behind the stage. And the stage is locked.",
+"f": "06_006_IN_a9474ae5.wav",
+"si": 6
+},
+{
+"t": 505.774,
+"d": 4.644,
+"who": "NZ",
+"txt": "It needs a code! The screen says: sing the song, the door opens!",
+"f": "06_007_NZ_1843f312.wav",
+"si": 6
+},
+{
+"t": 510.579,
+"d": 1.579,
+"who": "ES",
+"txt": "What kind of hotel is this?!",
+"f": "06_008_ES_42eed58f.wav",
+"si": 6
+},
+{
+"t": 512.318,
+"d": 2.787,
+"who": "US",
+"txt": "An American one. Everything is a show.",
+"f": "06_009_US_8c3ab6af.wav",
+"si": 6
+},
+{
+"t": 515.265,
+"d": 2.462,
+"who": "BR",
+"txt": "Then I sing! Brazil was born for this!",
+"f": "06_010_BR_c193cfae.wav",
+"si": 6
+},
+{
+"t": 518.836,
+"d": 3.437,
+"who": "BR",
+"txt": "Ohhhh, lava, lava, go away! Come back another holiday!",
+"f": "06_012_BR_068583df.wav",
+"si": 6
+},
+{
+"t": 522.433,
+"d": 5.062,
+"who": "CA",
+"txt": "That was... honestly beautiful. Sorry, I'm emotional.",
+"f": "06_013_CA_f3ef0126.wav",
+"si": 6
+},
+{
+"t": 528.606,
+"d": 4.83,
+"who": "NZ",
+"txt": "Score: twenty out of a hundred. The door says: more energy!",
+"f": "06_015_NZ_6d9241a8.wav",
+"si": 6
+},
+{
+"t": 533.596,
+"d": 3.623,
+"who": "MX",
+"txt": "More energy? Everybody! All together! Lava, lava, go away!",
+"f": "06_016_MX_a5b1713f.wav",
+"si": 6
+},
+{
+"t": 538.578,
+"d": 3.669,
+"who": "IE",
+"txt": "Ninety! Ninety-five! Come on, one more high note!",
+"f": "06_019_IE_8f88aca8.wav",
+"si": 6
+},
+{
+"t": 542.408,
+"d": 3.065,
+"who": "GB",
+"txt": "Fine! I'll do the high note! Ahhhhhhhh!",
+"f": "06_020_GB_b256ab99.wav",
+"si": 6
+},
+{
+"t": 546.583,
+"d": 1.904,
+"who": "US",
+"txt": "Door is open! Great Britain, you hit the note!",
+"f": "06_022_US_83183863.wav",
+"si": 6
+},
+{
+"t": 548.647,
+"d": 3.065,
+"who": "GB",
+"txt": "I have no idea where that came from. Don't tell anyone.",
+"f": "06_023_GB_3e39f763.wav",
+"si": 6
+},
+{
+"t": 552.123,
+"d": 1.719,
+"who": "ID",
+"txt": "Everyone through the door! Quick! Quick!",
+"f": "06_025_ID_b322c226.wav",
+"si": 6
+},
+{
+"t": 555.851,
+"d": 3.437,
+"who": "ES",
+"txt": "It's so hot in here. You know what this calls for? A tiny siesta.",
+"f": "07_002_ES_14c54e09.wav",
+"si": 7
+},
+{
+"t": 559.448,
+"d": 3.483,
+"who": "PT",
+"txt": "Spain, no. Absolutely no.",
+"f": "07_003_PT_1c2e2b11.wav",
+"si": 7
+},
+{
+"t": 563.092,
+"d": 4.877,
+"who": "ES",
+"txt": "Five minutes. I have been running for nine minutes. My body has rules.",
+"f": "07_004_ES_93b50f3a.wav",
+"si": 7
+},
+{
+"t": 568.128,
+"d": 5.062,
+"who": "IN",
+"txt": "The kitchen is a dead end! The service door is on the other side, past the stoves.",
+"f": "07_005_IN_fc6a3975.wav",
+"si": 7
+},
+{
+"t": 573.351,
+"d": 3.298,
+"who": "CL",
+"txt": "Gas leak! I smell gas! Nobody touches the stoves!",
+"f": "07_006_CL_622259ae.wav",
+"si": 7
+},
+{
+"t": 576.808,
+"d": 1.719,
+"who": "US",
+"txt": "Okay, nobody touches the stoves.",
+"f": "07_007_US_a2de0ecf.wav",
+"si": 7
+},
+{
+"t": 579.637,
+"d": 3.623,
+"who": "US",
+"txt": "Except me. I touched the stove. Small mistake.",
+"f": "07_009_US_2f613de3.wav",
+"si": 7
+},
+{
+"t": 584.37,
+"d": 3.019,
+"who": "MX",
+"txt": "America! The fire! You set the kitchen on fire!",
+"f": "07_011_MX_7a146707.wav",
+"si": 7
+},
+{
+"t": 587.549,
+"d": 3.251,
+"who": "IE",
+"txt": "Fire extinguisher! Where's a fire extinguisher?",
+"f": "07_012_IE_9f16e7a0.wav",
+"si": 7
+},
+{
+"t": 590.96,
+"d": 5.48,
+"who": "CA",
+"txt": "Here! Here! Sorry! Pointing the wrong way! Sorry!",
+"f": "07_013_CA_1b87abf9.wav",
+"si": 7
+},
+{
+"t": 597.55,
+"d": 2.23,
+"who": "NZ",
+"txt": "Fire is out! Good job, Canada!",
+"f": "07_015_NZ_9fe0e8f6.wav",
+"si": 7
+},
+{
+"t": 599.94,
+"d": 1.579,
+"who": "CA",
+"txt": "Oh, thank you! Sorry for spraying you all.",
+"f": "07_016_CA_2877ac2b.wav",
+"si": 7
+},
+{
+"t": 601.929,
+"d": 3.483,
+"who": "BR",
+"txt": "Spain! Wake up! The lava is under the counter!",
+"f": "07_018_BR_238bd945.wav",
+"si": 7
+},
+{
+"t": 605.572,
+"d": 2.74,
+"who": "ES",
+"txt": "Mmm... five more minutes, Mama...",
+"f": "07_019_ES_3465fa0f.wav",
+"si": 7
+},
+{
+"t": 608.473,
+"d": 1.812,
+"who": "PT",
+"txt": "Spain! Your paella is burning!",
+"f": "07_020_PT_479e3187.wav",
+"si": 7
+},
+{
+"t": 610.444,
+"d": 1.812,
+"who": "ES",
+"txt": "WHAT?! Who touches my paella?!",
+"f": "07_021_ES_1ad45cd3.wav",
+"si": 7
+},
+{
+"t": 613.616,
+"d": 2.926,
+"who": "ES",
+"txt": "Oh. There is no paella. You lied to me, Portugal.",
+"f": "07_024_ES_678e035b.wav",
+"si": 7
+},
+{
+"t": 619.302,
+"d": 3.344,
+"who": "PT",
+"txt": "I lied to save him! It's not my fault he took so long!",
+"f": "07_027_PT_f427dbfa.wav",
+"si": 7
+},
+{
+"t": 622.806,
+"d": 2.09,
+"who": "GB",
+"txt": "He looks very relaxed for a statue.",
+"f": "07_028_GB_acd66fa1.wav",
+"si": 7
+},
+{
+"t": 625.356,
+"d": 2.787,
+"who": "ID",
+"txt": "Eleven survivors! Service corridor, go!",
+"f": "07_030_ID_1c8c2611.wav",
+"si": 7
+},
+{
+"t": 630.803,
+"d": 3.855,
+"who": "NZ",
+"txt": "The elevator! It's working again! It just went DING!",
+"f": "08_003_NZ_2b979aa3.wav",
+"si": 8
+},
+{
+"t": 634.818,
+"d": 3.623,
+"who": "IN",
+"txt": "No, no, no. An elevator in an eruption is a terrible idea.",
+"f": "08_004_IN_647e87c0.wav",
+"si": 8
+},
+{
+"t": 638.601,
+"d": 3.483,
+"who": "GB",
+"txt": "Right. Everybody. Form an orderly queue.",
+"f": "08_005_GB_5f4f9068.wav",
+"si": 8
+},
+{
+"t": 642.244,
+"d": 1.672,
+"who": "US",
+"txt": "A queue? Now?!",
+"f": "08_006_US_0f747251.wav",
+"si": 8
+},
+{
+"t": 644.076,
+"d": 3.669,
+"who": "GB",
+"txt": "There is always time for a queue. It's what separates us from the animals.",
+"f": "08_007_GB_6e031a6a.wav",
+"si": 8
+},
+{
+"t": 647.905,
+"d": 3.808,
+"who": "IE",
+"txt": "I'll be honest, I've never once formed an orderly anything.",
+"f": "08_008_IE_687095c6.wav",
+"si": 8
+},
+{
+"t": 651.874,
+"d": 3.158,
+"who": "MX",
+"txt": "The doors are opening... there is nobody inside...",
+"f": "08_009_MX_37d9b9f0.wav",
+"si": 8
+},
+{
+"t": 655.192,
+"d": 2.74,
+"who": "CL",
+"txt": "And the floor of the elevator is... orange.",
+"f": "08_010_CL_b5ff947d.wav",
+"si": 8
+},
+{
+"t": 659.292,
+"d": 2.415,
+"who": "BR",
+"txt": "The lava came by elevator! Like a guest!",
+"f": "08_013_BR_4bc2bdd5.wav",
+"si": 8
+},
+{
+"t": 661.868,
+"d": 1.812,
+"who": "CA",
+"txt": "Everybody, this way! The stairwell door is at the end!",
+"f": "08_014_CA_017407d1.wav",
+"si": 8
+},
+{
+"t": 663.839,
+"d": 3.112,
+"who": "GB",
+"txt": "After you. No, after you. No, I insist, after you.",
+"f": "08_015_GB_6428bc69.wav",
+"si": 8
+},
+{
+"t": 667.111,
+"d": 3.065,
+"who": "PT",
+"txt": "UK! Stop being polite! Run!",
+"f": "08_016_PT_0960267c.wav",
+"si": 8
+},
+{
+"t": 670.336,
+"d": 3.762,
+"who": "GB",
+"txt": "I'm second in the queue! I'm not losing my place now!",
+"f": "08_017_GB_fc8a0149.wav",
+"si": 8
+},
+{
+"t": 674.508,
+"d": 4.18,
+"who": "GB",
+"txt": "Right. Well. This is a bit of a pickle. Somebody put the kettle on for me.",
+"f": "08_019_GB_6fb858fb.wav",
+"si": 8
+},
+{
+"t": 681.448,
+"d": 3.623,
+"who": "IE",
+"txt": "Ah, he died as he lived. Waiting politely.",
+"f": "08_022_IE_875d9344.wav",
+"si": 8
+},
+{
+"t": 685.231,
+"d": 4.784,
+"who": "US",
+"txt": "Respect. Never thought I'd say it. Respect.",
+"f": "08_023_US_31878ce9.wav",
+"si": 8
+},
+{
+"t": 690.475,
+"d": 2.276,
+"who": "ID",
+"txt": "Ten left! Stairwell! The roof is close!",
+"f": "08_025_ID_b976228b.wav",
+"si": 8
+},
+{
+"t": 694.461,
+"d": 1.951,
+"who": "NZ",
+"txt": "Why are we in the laundry room?!",
+"f": "09_002_NZ_ae2bbe52.wav",
+"si": 9
+},
+{
+"t": 696.572,
+"d": 4.691,
+"who": "PT",
+"txt": "I navigated. The stairwell was blocked, so I found a new route. Like the old days.",
+"f": "09_003_PT_9088eb1c.wav",
+"si": 9
+},
+{
+"t": 701.422,
+"d": 1.626,
+"who": "MX",
+"txt": "The old days you got lost for two years!",
+"f": "09_004_MX_8d12d56d.wav",
+"si": 9
+},
+{
+"t": 703.208,
+"d": 1.394,
+"who": "PT",
+"txt": "And I found Brazil!",
+"f": "09_005_PT_dbfb4c7b.wav",
+"si": 9
+},
+{
+"t": 704.762,
+"d": 1.347,
+"who": "BR",
+"txt": "Thank you, I guess?",
+"f": "09_006_BR_f2a0400c.wav",
+"si": 9
+},
+{
+"t": 706.269,
+"d": 4.134,
+"who": "IN",
+"txt": "Okay, everybody look. The laundry chute goes all the way up to the roof. For towels.",
+"f": "09_007_IN_5b8d84d8.wav",
+"si": 9
+},
+{
+"t": 710.562,
+"d": 1.394,
+"who": "US",
+"txt": "We're not towels!",
+"f": "09_008_US_754d44be.wav",
+"si": 9
+},
+{
+"t": 712.116,
+"d": 2.833,
+"who": "ID",
+"txt": "Today we are towels. Climb!",
+"f": "09_009_ID_8eadea8e.wav",
+"si": 9
+},
+{
+"t": 715.109,
+"d": 2.88,
+"who": "IE",
+"txt": "Grand. I've always wanted to be a towel.",
+"f": "09_010_IE_7ec0ba5a.wav",
+"si": 9
+},
+{
+"t": 718.749,
+"d": 3.158,
+"who": "CL",
+"txt": "That was a six. Maybe a seven. Hold on to something.",
+"f": "09_013_CL_16ab3fe0.wav",
+"si": 9
+},
+{
+"t": 722.067,
+"d": 2.833,
+"who": "CA",
+"txt": "I'm holding a sock. Is a sock enough?",
+"f": "09_014_CA_32139576.wav",
+"si": 9
+},
+{
+"t": 726.01,
+"d": 4.041,
+"who": "NZ",
+"txt": "The chute is broken in the middle! Somebody needs to hold it from below!",
+"f": "09_016_NZ_bd6f8202.wav",
+"si": 9
+},
+{
+"t": 730.211,
+"d": 2.833,
+"who": "CA",
+"txt": "I'll do it. Go. All of you.",
+"f": "09_017_CA_828ebff8.wav",
+"si": 9
+},
+{
+"t": 733.204,
+"d": 2.044,
+"who": "MX",
+"txt": "Canada, no! You'll get stuck down here!",
+"f": "09_018_MX_15226d17.wav",
+"si": 9
+},
+{
+"t": 735.408,
+"d": 4.087,
+"who": "CA",
+"txt": "Somebody has to. And honestly... sorry... I'm the only one who says sorry enough to be a hero.",
+"f": "09_019_CA_d4756e9a.wav",
+"si": 9
+},
+{
+"t": 739.905,
+"d": 6.688,
+"who": "CA",
+"txt": "Go! Climb! And somebody, please, tell the moose I love them.",
+"f": "09_021_CA_26132084.wav",
+"si": 9
+},
+{
+"t": 750.553,
+"d": 3.53,
+"who": "US",
+"txt": "Canada... my neighbor... my brother...",
+"f": "09_026_US_b14e2f42.wav",
+"si": 9
+},
+{
+"t": 754.243,
+"d": 1.812,
+"who": "MX",
+"txt": "Hey! I am your neighbor too!",
+"f": "09_027_MX_cbe30da8.wav",
+"si": 9
+},
+{
+"t": 756.214,
+"d": 1.486,
+"who": "US",
+"txt": "Not now, Mexico!",
+"f": "09_028_US_94ee3b68.wav",
+"si": 9
+},
+{
+"t": 758.161,
+"d": 3.483,
+"who": "ID",
+"txt": "Nine left! Two floors to the roof!",
+"f": "09_030_ID_b0b3da32.wav",
+"si": 9
+},
+{
+"t": 764.454,
+"d": 5.341,
+"who": "PILOT",
+"txt": "This is rescue chopper one! I'm on the roof! I can only wait two minutes!",
+"f": "10_003_PILOT_421cf63b.wav",
+"si": 10
+},
+{
+"t": 769.955,
+"d": 4.319,
+"who": "US",
+"txt": "We hear you! We're coming! Do you have snacks?",
+"f": "10_004_US_e7f52e97.wav",
+"si": 10
+},
+{
+"t": 774.434,
+"d": 2.926,
+"who": "PILOT",
+"txt": "No snacks! And only seven seats!",
+"f": "10_005_PILOT_2290ac0b.wav",
+"si": 10
+},
+{
+"t": 777.52,
+"d": 1.997,
+"who": "IN",
+"txt": "Seven seats. We are nine.",
+"f": "10_006_IN_605b452a.wav",
+"si": 10
+},
+{
+"t": 780.478,
+"d": 1.486,
+"who": "MX",
+"txt": "So... somebody doesn't go?",
+"f": "10_008_MX_5e3961df.wav",
+"si": 10
+},
+{
+"t": 782.124,
+"d": 3.112,
+"who": "BR",
+"txt": "Then we all go and we sit on each other! Brazil style!",
+"f": "10_009_BR_6143ffa0.wav",
+"si": 10
+},
+{
+"t": 785.396,
+"d": 3.948,
+"who": "ID",
+"txt": "Discuss later! Climb now! The lava is in the stairwell!",
+"f": "10_010_ID_1bc44524.wav",
+"si": 10
+},
+{
+"t": 789.754,
+"d": 3.716,
+"who": "IE",
+"txt": "Me legs! Me legs are on fire and there's no lava on them!",
+"f": "10_012_IE_f0f90726.wav",
+"si": 10
+},
+{
+"t": 793.629,
+"d": 4.041,
+"who": "NZ",
+"txt": "Ninety-nine steps! I counted! Keep going!",
+"f": "10_013_NZ_f013feb7.wav",
+"si": 10
+},
+{
+"t": 797.83,
+"d": 2.787,
+"who": "PT",
+"txt": "I can see the roof door! There! The red door!",
+"f": "10_014_PT_903b7c05.wav",
+"si": 10
+},
+{
+"t": 801.727,
+"d": 2.555,
+"who": "PT",
+"txt": "It's locked! Who has a key?!",
+"f": "10_016_PT_af42e9f1.wav",
+"si": 10
+},
+{
+"t": 804.441,
+"d": 4.598,
+"who": "US",
+"txt": "I have the master key! I'm the boss! The hat!",
+"f": "10_017_US_5bbcb3c2.wav",
+"si": 10
+},
+{
+"t": 809.199,
+"d": 0.929,
+"who": "CL",
+"txt": "Then open it!",
+"f": "10_018_CL_2eafaf1f.wav",
+"si": 10
+},
+{
+"t": 810.289,
+"d": 1.812,
+"who": "US",
+"txt": "I... left it at the buffet.",
+"f": "10_019_US_53ec003e.wav",
+"si": 10
+},
+{
+"t": 812.86,
+"d": 0.743,
+"who": "BR",
+"txt": "AMERICA!",
+"f": "10_021_BR_52d94293.wav",
+"si": 10
+},
+{
+"t": 813.764,
+"d": 3.948,
+"who": "ID",
+"txt": "Okay. Together. On three. We push like the gym. One... two... three!",
+"f": "10_022_ID_071f3629.wav",
+"si": 10
+},
+{
+"t": 818.821,
+"d": 2.23,
+"who": "IE",
+"txt": "Again! Like we mean it!",
+"f": "10_024_IE_36398cdd.wav",
+"si": 10
+},
+{
+"t": 822.411,
+"d": 2.88,
+"who": "NZ",
+"txt": "It's opening! Go! Go! Roof!",
+"f": "10_027_NZ_5778057d.wav",
+"si": 10
+},
+{
+"t": 827.301,
+"d": 5.62,
+"who": "PILOT",
+"txt": "Seven seats! Seven! Nine of you! I can't take off like this!",
+"f": "11_002_PILOT_de01431d.wav",
+"si": 11
+},
+{
+"t": 833.08,
+"d": 4.737,
+"who": "IN",
+"txt": "Then we make the helicopter lighter. America. What is in your backpack?",
+"f": "11_003_IN_11749ad5.wav",
+"si": 11
+},
+{
+"t": 837.977,
+"d": 5.527,
+"who": "US",
+"txt": "Nothing. Normal stuff. My emergency burgers. My emergency fireworks. A spare cowboy hat.",
+"f": "11_004_US_b93c210b.wav",
+"si": 11
+},
+{
+"t": 843.664,
+"d": 1.812,
+"who": "MX",
+"txt": "Why do you need a spare hat?!",
+"f": "11_005_MX_5a6e485d.wav",
+"si": 11
+},
+{
+"t": 845.636,
+"d": 2.833,
+"who": "US",
+"txt": "In case the first hat gets tired!",
+"f": "11_006_US_5f752119.wav",
+"si": 11
+},
+{
+"t": 848.629,
+"d": 1.951,
+"who": "ID",
+"txt": "Throw it all! Into the lava!",
+"f": "11_007_ID_e895c6a2.wav",
+"si": 11
+},
+{
+"t": 851.69,
+"d": 2.88,
+"who": "PILOT",
+"txt": "Weight is better! Still too heavy for nine!",
+"f": "11_009_PILOT_7c53da12.wav",
+"si": 11
+},
+{
+"t": 854.729,
+"d": 4.784,
+"who": "NZ",
+"txt": "It's okay. It's fine. I'll stay. Nobody puts me on the map anyway.",
+"f": "11_010_NZ_4d29fa72.wav",
+"si": 11
+},
+{
+"t": 859.673,
+"d": 3.948,
+"who": "IE",
+"txt": "Ah, no, no, no. New Zealand, you're coming. You're smaller than my luggage.",
+"f": "11_011_IE_1a0cf047.wav",
+"si": 11
+},
+{
+"t": 863.781,
+"d": 3.716,
+"who": "CL",
+"txt": "And I'm the thinnest country in the world. I'll fit in the corner. Like always.",
+"f": "11_012_CL_1634115e.wav",
+"si": 11
+},
+{
+"t": 867.656,
+"d": 2.555,
+"who": "BR",
+"txt": "Everybody squeeze! Like the beach in Rio at Carnival!",
+"f": "11_013_BR_48f634fc.wav",
+"si": 11
+},
+{
+"t": 870.971,
+"d": 2.462,
+"who": "PT",
+"txt": "The roof is cracking! Now or never!",
+"f": "11_016_PT_9e08d5c4.wav",
+"si": 11
+},
+{
+"t": 873.593,
+"d": 2.322,
+"who": "PILOT",
+"txt": "Hold on to something! Taking off!",
+"f": "11_017_PILOT_2855a183.wav",
+"si": 11
+},
+{
+"t": 877.925,
+"d": 1.719,
+"who": "MX",
+"txt": "We're flying! We're flying! Ay, my stomach!",
+"f": "11_020_MX_080b8e56.wav",
+"si": 11
+},
+{
+"t": 879.804,
+"d": 7.338,
+"who": "IN",
+"txt": "Nine countries. Seven seats. Zero physics. I love it.",
+"f": "11_021_IN_c11c3f71.wav",
+"si": 11
+},
+{
+"t": 887.302,
+"d": 2.926,
+"who": "ID",
+"txt": "Look down... the whole hotel is stone and fire.",
+"f": "11_022_ID_a4875b6e.wav",
+"si": 11
+},
+{
+"t": 890.388,
+"d": 2.833,
+"who": "NZ",
+"txt": "We did it! And everyone will finally see me on the map!",
+"f": "11_023_NZ_e12a1af5.wav",
+"si": 11
+},
+{
+"t": 894.481,
+"d": 2.183,
+"who": "US",
+"txt": "Pilot! Is there a buffet where we're going?",
+"f": "11_025_US_92c5372e.wav",
+"si": 11
+},
+{
+"t": 896.824,
+"d": 0.79,
+"who": "PILOT",
+"txt": "NO!",
+"f": "11_026_PILOT_c6493ee8.wav",
+"si": 11
+}
+],
+"events": [
+{
+"t": 0.0,
+"k": "big",
+"txt": "KA-BOOM!"
+},
+{
+"t": 0.95,
+"k": "quake"
+},
+{
+"t": 9.051,
+"k": "rules"
+},
+{
+"t": 17.309,
+"k": "floor",
+"txt": "LOBBY"
+},
+{
+"t": 17.809,
+"k": "enter"
+},
+{
+"t": 90.499,
+"k": "quake"
+},
+{
+"t": 90.849,
+"k": "big",
+"txt": "RUMBLE..."
+},
+{
+"t": 95.535,
+"k": "quake"
+},
+{
+"t": 95.885,
+"k": "big",
+"txt": "BOOM!"
+},
+{
+"t": 96.835,
+"k": "banner",
+"txt": "THE VOLCANO IS ERUPTING",
+"sub": "Lava is entering the basement"
+},
+{
+"t": 108.705,
+"k": "big",
+"txt": "BZZT!"
+},
+{
+"t": 125.825,
+"k": "cta",
+"txt": "Comment: which country reaches the helicopter first?"
+},
+{
+"t": 139.28,
+"k": "floor",
+"txt": "FLOOR 1 - BUFFET"
+},
+{
+"t": 139.78,
+"k": "enter"
+},
+{
+"t": 196.246,
+"k": "quake"
+},
+{
+"t": 214.031,
+"k": "big",
+"txt": "SIZZLE!"
+},
+{
+"t": 220.667,
+"k": "stone",
+"c": "FR"
+},
+{
+"t": 222.167,
+"k": "banner",
+"txt": "FRANCE TURNED TO STONE",
+"sub": "Died doing what he loved: dessert"
+},
+{
+"t": 232.293,
+"k": "cta",
+"txt": "Did France deserve it? Comment!"
+},
+{
+"t": 236.24,
+"k": "floor",
+"txt": "FLOOR 2 - POOL DECK"
+},
+{
+"t": 236.74,
+"k": "enter"
+},
+{
+"t": 247.742,
+"k": "big",
+"txt": "BOOM!"
+},
+{
+"t": 248.692,
+"k": "quake"
+},
+{
+"t": 297.86,
+"k": "big",
+"txt": "HISSSS!"
+},
+{
+"t": 307.65,
+"k": "stone",
+"c": "AU"
+},
+{
+"t": 309.15,
+"k": "banner",
+"txt": "AUSTRALIA TURNED TO STONE",
+"sub": "The flamingo survived"
+},
+{
+"t": 318.001,
+"k": "cta",
+"txt": "Australia and New Zealand: friends or rivals? Comment!"
+},
+{
+"t": 322.384,
+"k": "floor",
+"txt": "FLOOR 3 - GYM"
+},
+{
+"t": 322.884,
+"k": "enter"
+},
+{
+"t": 355.813,
+"k": "big",
+"txt": "NNNGH!"
+},
+{
+"t": 367.786,
+"k": "big",
+"txt": "CLONK!"
+},
+{
+"t": 391.215,
+"k": "big",
+"txt": "SIZZLE!"
+},
+{
+"t": 396.179,
+"k": "stone",
+"c": "DE"
+},
+{
+"t": 397.679,
+"k": "banner",
+"txt": "GERMANY TURNED TO STONE",
+"sub": "He followed the rules perfectly"
+},
+{
+"t": 403.698,
+"k": "cta",
+"txt": "Plan or chaos? Which country would survive? Comment!"
+},
+{
+"t": 408.48,
+"k": "floor",
+"txt": "FLOOR 4 - CASINO"
+},
+{
+"t": 408.98,
+"k": "enter"
+},
+{
+"t": 428.265,
+"k": "big",
+"txt": "CLICK-CLICK-CLICK..."
+},
+{
+"t": 452.186,
+"k": "quake"
+},
+{
+"t": 465.937,
+"k": "big",
+"txt": "SPLASH!"
+},
+{
+"t": 469.88,
+"k": "stone",
+"c": "AR"
+},
+{
+"t": 471.38,
+"k": "banner",
+"txt": "ARGENTINA TURNED TO STONE",
+"sub": "The mate survived, still warm"
+},
+{
+"t": 482.575,
+"k": "cta",
+"txt": "Brazil vs Argentina: who's better? Comment and fight!"
+},
+{
+"t": 488.24,
+"k": "floor",
+"txt": "FLOOR 5 - KARAOKE"
+},
+{
+"t": 488.74,
+"k": "enter"
+},
+{
+"t": 517.886,
+"k": "big",
+"txt": "LA LA LA!"
+},
+{
+"t": 527.656,
+"k": "big",
+"txt": "BEEP!"
+},
+{
+"t": 537.378,
+"k": "big",
+"txt": "LAVA! LAVA! GO AWAY!"
+},
+{
+"t": 545.633,
+"k": "big",
+"txt": "DING! 100"
+},
+{
+"t": 554.001,
+"k": "cta",
+"txt": "Which country sings best? Comment!"
+},
+{
+"t": 555.001,
+"k": "floor",
+"txt": "FLOOR 6 - KITCHEN"
+},
+{
+"t": 555.501,
+"k": "enter"
+},
+{
+"t": 578.687,
+"k": "big",
+"txt": "CLICK."
+},
+{
+"t": 583.42,
+"k": "big",
+"txt": "FWOOOSH!"
+},
+{
+"t": 596.6,
+"k": "big",
+"txt": "PSSSHHHH!"
+},
+{
+"t": 612.666,
+"k": "big",
+"txt": "SIZZLE!"
+},
+{
+"t": 616.702,
+"k": "stone",
+"c": "ES"
+},
+{
+"t": 618.202,
+"k": "banner",
+"txt": "SPAIN TURNED TO STONE",
+"sub": "Peacefully, during siesta"
+},
+{
+"t": 625.056,
+"k": "cta",
+"txt": "Siesta or no siesta? Comment!"
+},
+{
+"t": 629.003,
+"k": "floor",
+"txt": "FLOOR 7 - CORRIDOR"
+},
+{
+"t": 629.503,
+"k": "enter"
+},
+{
+"t": 629.853,
+"k": "big",
+"txt": "DING!"
+},
+{
+"t": 658.342,
+"k": "big",
+"txt": "BLOOP."
+},
+{
+"t": 678.848,
+"k": "stone",
+"c": "GB"
+},
+{
+"t": 680.348,
+"k": "banner",
+"txt": "UK TURNED TO STONE",
+"sub": "He never lost his place in the queue"
+},
+{
+"t": 690.175,
+"k": "cta",
+"txt": "Comment your country if you'd queue too!"
+},
+{
+"t": 693.611,
+"k": "floor",
+"txt": "FLOOR 8 - LAUNDRY"
+},
+{
+"t": 694.111,
+"k": "enter"
+},
+{
+"t": 718.399,
+"k": "quake"
+},
+{
+"t": 725.06,
+"k": "big",
+"txt": "CRACK!"
+},
+{
+"t": 747.003,
+"k": "big",
+"txt": "SIZZLE!"
+},
+{
+"t": 747.953,
+"k": "stone",
+"c": "CA"
+},
+{
+"t": 749.453,
+"k": "banner",
+"txt": "CANADA TURNED TO STONE",
+"sub": "He held the chute until the end"
+},
+{
+"t": 757.861,
+"k": "cta",
+"txt": "Canada is a hero. Comment a sorry for Canada!"
+},
+{
+"t": 762.504,
+"k": "floor",
+"txt": "STAIRWELL - FLOOR 9"
+},
+{
+"t": 763.004,
+"k": "enter"
+},
+{
+"t": 763.354,
+"k": "banner",
+"txt": "TWO MINUTES LEFT",
+"sub": "The helicopter is landing on the roof"
+},
+{
+"t": 800.777,
+"k": "big",
+"txt": "CLANG!"
+},
+{
+"t": 817.871,
+"k": "big",
+"txt": "BAM!"
+},
+{
+"t": 821.211,
+"k": "big",
+"txt": "BAAAM!"
+},
+{
+"t": 825.451,
+"k": "cta",
+"txt": "Who should get the last seat? Comment now!"
+},
+{
+"t": 826.451,
+"k": "floor",
+"txt": "ROOFTOP - HELIPAD"
+},
+{
+"t": 826.951,
+"k": "enter"
+},
+{
+"t": 850.74,
+"k": "big",
+"txt": "WHOOSH!"
+},
+{
+"t": 870.621,
+"k": "quake"
+},
+{
+"t": 876.075,
+"k": "big",
+"txt": "VRRRRRRRMMM!"
+},
+{
+"t": 893.381,
+"k": "banner",
+"txt": "NINE COUNTRIES ESCAPED",
+"sub": "USA - India - Indonesia - Brazil - Mexico - Chile - Portugal - Ireland - New Zealand"
+},
+{
+"t": 897.774,
+"k": "end",
+"txt": "Which STATUE do we save in Part 2? Comment!"
+}
+],
+"lava": [
+[
+0.0,
+0.0,
+0
+],
+[
+16.859,
+0.0,
+1
+],
+[
+121.978,
+0.18,
+1
+],
+[
+134.548,
+0.32,
+1
+],
+[
+138.83,
+0.0,
+2
+],
+[
+196.596,
+0.12,
+2
+],
+[
+204.969,
+0.25,
+2
+],
+[
+213.781,
+0.42,
+2
+],
+[
+235.79,
+0.0,
+3
+],
+[
+291.652,
+0.15,
+3
+],
+[
+297.61,
+0.28,
+3
+],
+[
+318.301,
+0.4,
+3
+],
+[
+321.934,
+0.0,
+4
+],
+[
+378.066,
+0.2,
+4
+],
+[
+390.965,
+0.36,
+4
+],
+[
+408.03,
+0.0,
+5
+],
+[
+452.536,
+0.18,
+5
+],
+[
+465.687,
+0.38,
+5
+],
+[
+487.79,
+0.0,
+6
+],
+[
+538.328,
+0.15,
+6
+],
+[
+551.873,
+0.3,
+6
+],
+[
+554.551,
+0.0,
+7
+],
+[
+601.679,
+0.2,
+7
+],
+[
+612.416,
+0.38,
+7
+],
+[
+628.553,
+0.0,
+8
+],
+[
+658.092,
+0.12,
+8
+],
+[
+674.258,
+0.3,
+8
+],
+[
+693.161,
+0.0,
+9
+],
+[
+718.149,
+0.15,
+9
+],
+[
+739.655,
+0.3,
+9
+],
+[
+746.753,
+0.42,
+9
+],
+[
+762.054,
+0.0,
+10
+],
+[
+789.504,
+0.2,
+10
+],
+[
+822.161,
+0.35,
+10
+],
+[
+826.001,
+0.0,
+11
+],
+[
+870.371,
+0.22,
+11
+],
+[
+877.675,
+0.5,
+11
+]
+],
+"statues": [
+[
+"FR",
+2,
+220.667
+],
+[
+"AU",
+3,
+307.65
+],
+[
+"DE",
+4,
+396.179
+],
+[
+"AR",
+5,
+469.88
+],
+[
+"ES",
+7,
+616.702
+],
+[
+"GB",
+8,
+678.848
+],
+[
+"CA",
+9,
+747.953
+]
+],
+"names": {
+"US": "USA",
+"GB": "UK",
+"IN": "India",
+"ID": "Indonesia",
+"FR": "France",
+"CA": "Canada",
+"BR": "Brazil",
+"PT": "Portugal",
+"MX": "Mexico",
+"CL": "Chile",
+"AR": "Argentina",
+"DE": "Germany",
+"ES": "Spain",
+"AU": "Australia",
+"IE": "Ireland",
+"NZ": "New Zealand"
+},
+"all": [
+"US",
+"GB",
+"IN",
+"ID",
+"FR",
+"CA",
+"BR",
+"PT",
+"MX",
+"CL",
+"AR",
+"DE",
+"ES",
+"AU",
+"IE",
+"NZ"
+],
+"music": [
+[
+0.0,
+"Volatile Reaction"
+],
+[
+16.859,
+"Monkeys Spinning Monkeys"
+],
+[
+138.83,
+"Fluffing a Duck"
+],
+[
+235.79,
+"Sneaky Snitch"
+],
+[
+321.934,
+"Run Amok"
+],
+[
+408.03,
+"Hep Cats"
+],
+[
+487.79,
+"Funkorama"
+],
+[
+554.551,
+"Investigations"
+],
+[
+628.553,
+"Local Forecast - Elevator"
+],
+[
+693.161,
+"Crypto"
+],
+[
+762.054,
+"Hitman"
+],
+[
+826.001,
+"Five Armies"
+]
+],
+"sfx": [
+[
+0.0,
+"boom",
+0.8
+],
+[
+0.95,
+"rumble",
+0.7
+],
+[
+9.051,
+"pop",
+0.6
+],
+[
+16.859,
+"whoosh",
+0.7
+],
+[
+17.809,
+"pop",
+0.5
+],
+[
+90.499,
+"rumble",
+0.7
+],
+[
+90.849,
+"rumble",
+0.8
+],
+[
+95.535,
+"rumble",
+0.7
+],
+[
+95.885,
+"boom",
+0.8
+],
+[
+96.835,
+"sting",
+0.7
+],
+[
+108.705,
+"pop",
+0.8
+],
+[
+121.978,
+"lava",
+0.55
+],
+[
+125.825,
+"ding",
+0.35
+],
+[
+134.548,
+"lava",
+0.55
+],
+[
+138.83,
+"whoosh",
+0.7
+],
+[
+139.78,
+"pop",
+0.5
+],
+[
+196.246,
+"rumble",
+0.7
+],
+[
+196.596,
+"lava",
+0.55
+],
+[
+204.969,
+"lava",
+0.55
+],
+[
+213.781,
+"lava",
+0.55
+],
+[
+214.031,
+"sizzle",
+0.8
+],
+[
+220.667,
+"stone",
+0.9
+],
+[
+222.167,
+"sting",
+0.7
+],
+[
+232.293,
+"ding",
+0.35
+],
+[
+235.79,
+"whoosh",
+0.7
+],
+[
+236.74,
+"pop",
+0.5
+],
+[
+247.742,
+"boom",
+0.8
+],
+[
+248.692,
+"rumble",
+0.7
+],
+[
+291.652,
+"lava",
+0.55
+],
+[
+297.61,
+"lava",
+0.55
+],
+[
+297.86,
+"sizzle",
+0.8
+],
+[
+307.65,
+"stone",
+0.9
+],
+[
+309.15,
+"sting",
+0.7
+],
+[
+318.001,
+"ding",
+0.35
+],
+[
+318.301,
+"lava",
+0.55
+],
+[
+321.934,
+"whoosh",
+0.7
+],
+[
+322.884,
+"pop",
+0.5
+],
+[
+355.813,
+"pop",
+0.8
+],
+[
+367.786,
+"clang",
+0.8
+],
+[
+378.066,
+"lava",
+0.55
+],
+[
+390.965,
+"lava",
+0.55
+],
+[
+391.215,
+"sizzle",
+0.8
+],
+[
+396.179,
+"stone",
+0.9
+],
+[
+397.679,
+"sting",
+0.7
+],
+[
+403.698,
+"ding",
+0.35
+],
+[
+408.03,
+"whoosh",
+0.7
+],
+[
+408.98,
+"pop",
+0.5
+],
+[
+428.265,
+"clang",
+0.8
+],
+[
+452.186,
+"rumble",
+0.7
+],
+[
+452.536,
+"lava",
+0.55
+],
+[
+465.687,
+"lava",
+0.55
+],
+[
+465.937,
+"splash",
+0.8
+],
+[
+469.88,
+"stone",
+0.9
+],
+[
+471.38,
+"sting",
+0.7
+],
+[
+482.575,
+"ding",
+0.35
+],
+[
+487.79,
+"whoosh",
+0.7
+],
+[
+488.74,
+"pop",
+0.5
+],
+[
+517.886,
+"pop",
+0.8
+],
+[
+527.656,
+"ding",
+0.8
+],
+[
+537.378,
+"pop",
+0.8
+],
+[
+538.328,
+"lava",
+0.55
+],
+[
+545.633,
+"ding",
+0.8
+],
+[
+551.873,
+"lava",
+0.55
+],
+[
+554.001,
+"ding",
+0.35
+],
+[
+554.551,
+"whoosh",
+0.7
+],
+[
+555.501,
+"pop",
+0.5
+],
+[
+578.687,
+"clang",
+0.8
+],
+[
+583.42,
+"fire",
+0.8
+],
+[
+596.6,
+"splash",
+0.8
+],
+[
+601.679,
+"lava",
+0.55
+],
+[
+612.416,
+"lava",
+0.55
+],
+[
+612.666,
+"sizzle",
+0.8
+],
+[
+616.702,
+"stone",
+0.9
+],
+[
+618.202,
+"sting",
+0.7
+],
+[
+625.056,
+"ding",
+0.35
+],
+[
+628.553,
+"whoosh",
+0.7
+],
+[
+629.503,
+"pop",
+0.5
+],
+[
+629.853,
+"ding",
+0.8
+],
+[
+658.092,
+"lava",
+0.55
+],
+[
+658.342,
+"splash",
+0.8
+],
+[
+674.258,
+"lava",
+0.55
+],
+[
+678.848,
+"stone",
+0.9
+],
+[
+680.348,
+"sting",
+0.7
+],
+[
+690.175,
+"ding",
+0.35
+],
+[
+693.161,
+"whoosh",
+0.7
+],
+[
+694.111,
+"pop",
+0.5
+],
+[
+718.149,
+"lava",
+0.55
+],
+[
+718.399,
+"rumble",
+0.7
+],
+[
+725.06,
+"clang",
+0.8
+],
+[
+739.655,
+"lava",
+0.55
+],
+[
+746.753,
+"lava",
+0.55
+],
+[
+747.003,
+"sizzle",
+0.8
+],
+[
+747.953,
+"stone",
+0.9
+],
+[
+749.453,
+"sting",
+0.7
+],
+[
+757.861,
+"ding",
+0.35
+],
+[
+762.054,
+"whoosh",
+0.7
+],
+[
+763.004,
+"pop",
+0.5
+],
+[
+763.354,
+"sting",
+0.7
+],
+[
+789.504,
+"lava",
+0.55
+],
+[
+800.777,
+"clang",
+0.8
+],
+[
+817.871,
+"boom",
+0.8
+],
+[
+821.211,
+"pop",
+0.8
+],
+[
+822.161,
+"lava",
+0.55
+],
+[
+825.451,
+"ding",
+0.35
+],
+[
+826.001,
+"whoosh",
+0.7
+],
+[
+826.951,
+"pop",
+0.5
+],
+[
+850.74,
+"fire",
+0.8
+],
+[
+870.371,
+"lava",
+0.55
+],
+[
+870.621,
+"rumble",
+0.7
+],
+[
+876.075,
+"heli",
+0.8
+],
+[
+877.675,
+"lava",
+0.55
+],
+[
+893.381,
+"sting",
+0.7
+],
+[
+897.774,
+"sting",
+0.6
+]
+]
+}

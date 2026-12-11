@@ -1,0 +1,324 @@
+import React from "react";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Stage, Shot, cam as C, clamp, ez, sm, W, H } from "./Common";
+import { StrappadoSet, RatSet, RackSet } from "./SetsIn";
+import { TowerExt, MuseumSet, SquareSet, SicilySet, MarshSet } from "./SetsOut";
+import { Room, Prisoner, Drops, Pool, rockGeo, rockTex, caveWallGeo, randHits, flinchAt } from "../Gota/Video7";
+import { Drop, FOREHEAD } from "../Gota/Dungeon4";
+import { PhotoShot, PCAMS, Fire as PFire } from "./Photo";
+import { RackPhoto3D, SquarePhoto3D, SicilyPhoto3D, MuseumPhoto3D, CorridorPhoto3D, DripPhoto3D, RatPhoto3D, InqPhoto3D } from "./PhotoSets";
+import { Stamp, Big, Counter, Split, Signatures, Grade } from "./UI";
+import { Subs3, FloorTitle, DepthGauge, Dossier, MiniMap, Blueprint, Ink, Tally, ECG, Poll, SubNudge, Source, Letterbox, Burn, FloorBoard, Card3, EndScreen3 } from "./UI3";
+import TIM from "./timing.json";
+
+const FPS = 30;
+const LS = (TIM as any).lines as { sec: string; start: number; end: number }[];
+const idx = (sec: string, k: number) => { let c = 0; for (let i = 0; i < LS.length; i++) if (LS[i].sec === sec) { if (c === k) return i; c++; } throw new Error("line " + sec + k); };
+const L = (sec: string, k: number) => Math.round((LS[idx(sec, k)].start - 0.1) * FPS);
+const LE = (sec: string, k: number) => Math.round(LS[idx(sec, k)].end * FPS);
+export const TORT3_FRAMES = Math.round(((TIM as any).dur + 15) * FPS);
+const END = TORT3_FRAMES;
+const k01 = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: ez });
+type SC = { at: number; C: React.FC<{ f: number; len: number }>; tr?: "fade" | "dark" | "cut" | "flash" | "burn" };
+
+/* ---------- photo helpers ---------- */
+const FIRE: Record<string, PFire[]> = {
+  p11: [[318, 85, 22], [965, 350, 8]], p12: [[180, 120, 26], [735, 300, 12], [878, 395, 7], [1250, 300, 12]], p13: [[522, 410, 7]], p14: [[1295, 150, 20]],
+  p15: [[138, 250, 18], [460, 405, 10], [1278, 385, 10], [1470, 320, 16]], p16: [[225, 85, 18]], p6: [[150, 240, 14], [580, 365, 8], [818, 375, 8], [1270, 330, 10], [70, 520, 30]], p8: [[95, 600, 22], [1290, 600, 22]], p7: [], p9: [],
+};
+const IMG: Record<string, string> = { p6: "tort/ph6.png", p7: "tort/ph7.png", p8: "tort/ph8.png", p9: "tort/ph9.png", p11: "tort/ph11.png", p12: "tort/ph12.png", p13: "tort/ph13.png", p14: "tort/ph14.png", p15: "tort/ph15.png", p16: "tort/ph16.png" };
+const Ph: React.FC<{ f: number; len: number; k: string; z?: [number, number]; c0?: [number, number]; c1?: [number, number]; exp?: number; tint?: string; rot?: [number, number]; children?: React.ReactNode }> = ({ f, len, k, z, c0, c1, exp, tint, rot, children }) => {
+  const r = rot ? rot[0] + (rot[1] - rot[0]) * ez(Math.min(1, f / Math.max(1, len))) : 0;
+  return <AbsoluteFill style={{ transform: r ? `rotate(${r}deg) scale(${1 + Math.abs(r) / 40})` : undefined }}>
+    <PhotoShot f={f} len={len} img={IMG[k]} cam={PCAMS[k]} z={z} c0={c0} c1={c1} fire={FIRE[k]} exp={exp} tint={tint}>{children}</PhotoShot>
+  </AbsoluteFill>;
+};
+
+/* ---------- 3D helpers (from v2) ---------- */
+const Strap: React.FC<{ f: number; len: number; shots: Shot[]; lift?: (f: number) => number; weight?: number; pain?: number; exp?: number; who?: any }> = ({ f, len, shots, lift = () => 0, weight = 0, pain = 0, exp = 1.2, who }) => {
+  const l = lift(f); return <Stage f={f} len={len} shots={shots} exp={exp * 1.25} fog={["#08080b", 9, 22]}><StrappadoSet f={f} lift={l} weight={weight} sway={l} crank={l * 14} pain={pain * l} who={who} /></Stage>;
+};
+const Rat: React.FC<{ f: number; len: number; shots: Shot[]; potOn?: number; heat?: number; ratIn?: number; panic?: number; cut?: number; lit?: number; exp?: number }> = ({ f, len, shots, potOn = 0, heat = 0, ratIn = 0, panic = 0, cut = 0, lit = 1, exp = 1.25 }) =>
+  <Stage f={f} len={len} shots={shots} exp={exp} fog={["#08080b", 7, 16]}><RatSet f={f} potOn={potOn} heat={heat} ratIn={ratIn} panic={panic} cut={cut} lit={lit} /></Stage>;
+const Drip: React.FC<{ f: number; len: number; shots: Shot[]; hits?: number[]; k?: number; tired?: number; day?: number; fspeed?: number; eyes?: "scared" | "closed"; exp?: number }> = ({ f, len, shots, hits = [], k = 0.4, tired = 0, day = 0, fspeed = 1, eyes, exp = 1.25 }) => {
+  const g = f * fspeed;
+  return <Stage f={f} len={len} shots={shots} exp={exp} fog={["#08080b", 7, 16]}>
+    <Room f={g} candle={0.8 - tired * 0.6} day={day}>
+      <Prisoner f={g} k={k + tired} flinch={flinchAt(f, hits)} tired={tired} sweat={tired} wet={0.3 + tired * 0.6} eyes={eyes ?? (hits.some((h) => f >= h && f < h + 8) ? "closed" : "scared")} brows={0.7} gaze={[0, 1]} breath={1.5 + tired * 1.5} />
+      <Drops f={f} hits={hits} />
+    </Room>
+  </Stage>;
+};
+const Rack: React.FC<{ f: number; len: number; shots: Shot[]; turn?: number; strain?: number; empty?: boolean; exp?: number }> = ({ f, len, shots, turn = 0, strain = 0, empty, exp = 1.3 }) =>
+  <Stage f={f} len={len} shots={shots} exp={exp} fog={["#08080b", 9, 22]}><RackSet f={f} turn={turn} strain={strain} noPrisoner={empty} /></Stage>;
+const Tow: React.FC<{ f: number; len: number; shots: Shot[] }> = ({ f, len, shots }) => <Stage f={f} len={len} shots={shots} exp={1.25} fog={["#0a0e18", 25, 90]}><TowerExt f={f} /></Stage>;
+const Mus: React.FC<{ f: number; len: number; shots: Shot[]; open?: number; dim?: number; spot?: number; exp?: number }> = ({ f, len, shots, open = 0, dim = 1, spot = 1, exp = 1.2 }) =>
+  <Stage f={f} len={len} shots={shots} exp={exp * 1.3} fog={["#050404", 8, 20]}><MuseumSet f={f} open={open} dim={dim} spot={spot} /></Stage>;
+const Sq: React.FC<{ f: number; len: number; shots: Shot[]; stage: "tie" | "strike" | "raised" | "judge" | "final"; sky?: "dusk" | "storm" | "sunset"; exp?: number; dead?: number; blowAt?: number }> = ({ f, len, shots, stage, sky = "dusk", exp = 1.1, dead = 0, blowAt = 20 }) =>
+  <Stage f={f} len={len} shots={shots} exp={exp} fog={[sky === "storm" ? "#16181e" : "#3a2430", 18, 60]}><SquareSet f={f} stage={stage} sky={sky} dead={dead} blowAt={blowAt} /></Stage>;
+const Sic: React.FC<{ f: number; len: number; shots: Shot[]; heat?: number; door?: number; roar?: number; sculptor?: boolean; victim?: "none" | "walk" | "tyrant"; walk?: number; exp?: number }> = ({ f, len, shots, heat = 0, door = 0, roar = 0, sculptor, victim = "none", walk = 0, exp = 1.05 }) =>
+  <Stage f={f} len={len} shots={shots} exp={exp} fog={["#5a3a3a", 18, 70]}><SicilySet f={f} heat={heat} door={door} roar={roar} sculptor={sculptor} victim={victim} walk={walk} /></Stage>;
+const Mar: React.FC<{ f: number; len: number; shots: Shot[]; honey?: number; flies?: number; day?: number; night?: boolean; guards?: boolean; exp?: number }> = ({ f, len, shots, honey = 1, flies = 0, day = 0, night, guards, exp = 1.05 }) =>
+  <Stage f={f} len={len} shots={shots} exp={night ? exp * 1.4 : exp} fog={[night ? "#0a0e18" : "#8a8a68", 14, 50]}><MarshSet f={f} honey={honey} flies={flies} day={day} night={night} guards={guards} /></Stage>;
+const StoneShot: React.FC<{ f: number; len: number }> = ({ f, len }) => {
+  const hits = randHits("tsn", 4, len, 10, 11); const rock = rockTex(), g = interpolate(f, [0, len], [0.1, 1], clamp);
+  const hr = 0.03 + 0.08 * Math.round(g * 25) / 25, depth = 0.004 + 0.06 * Math.round(g * 25) / 25, top = 0.18;
+  return <Stage f={f} len={len} shots={[[0, C([0.0, 0.75, 1.5], [0, 0.42, 0], 34), C([0.35, 0.7, 1.2], [0, 0.35, 0], 32)]]} fog={["#08080b", 3, 10]}>
+    <ambientLight intensity={0.3} color="#6a7aa0" />
+    <spotLight position={[0.9, 2.4, 1.3]} angle={0.55} penumbra={0.8} intensity={17} distance={6} color="#d4e2f6" castShadow />
+    <pointLight position={[-1.2, 0.9, 0.5]} intensity={2.4} distance={3.5} color="#ff9a4a" />
+    <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, 8]} /><meshStandardMaterial map={rock} roughness={0.8} color="#7a7268" /></mesh>
+    <mesh position={[0, 1.4, -1.5]} geometry={caveWallGeo()}><meshStandardMaterial map={rock} bumpMap={rock} bumpScale={3} roughness={0.9} /></mesh>
+    <mesh position={[0, 0.06, 0]} geometry={rockGeo(hr, depth)} castShadow receiveShadow><meshPhysicalMaterial map={rock} bumpMap={rock} bumpScale={3} vertexColors roughness={0.72} clearcoat={0.35} clearcoatRoughness={0.4} /></mesh>
+    <Pool y={0.06 + top - depth * 0.75} r={hr * 0.62} f={f} />
+    <mesh position={[0, 1.62, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.48, 16]} /><meshStandardMaterial map={rock} roughness={0.35} /></mesh>
+    {hits.map((h, i) => <Drop key={i} f={f} t0={h - 10} slow={10 / 9} form={6} from={[0, 1.38, 0]} to={[0, 0.06 + top - depth * 0.75, 0]} skin={false} />)}
+  </Stage>;
+};
+const Black: React.FC<{ f: number; len: number }> = () => <AbsoluteFill style={{ background: "#000" }} />;
+const HEADM: [number, number, number] = [1.38, 0.12, -0.43];
+const FH = FOREHEAD as [number, number, number];
+const STW = C([3.2, 2.0, 5.0], [0, 1.7, -0.6], 46);
+const DRW = C([1.6, 2.1, 2.6], [-0.3, 1.0, 0], 44), DRW2 = C([1.3, 2.0, 2.3], [-0.35, 1.0, 0], 42);
+const FACE = (a = 0) => C([-0.1 + a, 1.55, 0.95], [-0.72, 1.12, 0], 34);
+
+/* ---------------- the timeline ---------------- */
+const RAW: SC[] = [
+  /* HOOK */
+  { at: 0, tr: "cut", C: ({ f, len }) => <Drip f={f} len={len} hits={[30, 74]} exp={1.1} shots={[[0, C([-0.3, 1.36, 0.62], [-0.76, 1.2, 0], 30), C([-0.36, 1.33, 0.55], [-0.76, 1.2, 0], 28)]]} /> },
+  { at: L("hook", 0) - 4, tr: "cut", C: ({ f, len }) => <Drip f={f} len={len} hits={[18, 46]} k={0.6} shots={[[0, C([FH[0] + 0.02, FH[1] + 0.08, 0.06], [FH[0] + 0.02, 2.2, 0.0], 60), C([FH[0] + 0.02, FH[1] + 0.08, 0.06], [FH[0], 2.2, 0.02], 54)]]} /> },
+  { at: L("hook", 2), tr: "cut", C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.0, 1.08]} c0={[0.5, 0.5]}><DripPhoto3D f={f} hits={Array.from({ length: 12 }).map((_, i) => 6 + i * 9)} tired={k01(f, 0, len) * 0.8} /></Ph> },
+  { at: L("hook", 5), tr: "cut", C: ({ f, len }) => <Drip f={f} len={len} tired={0.85} eyes="closed" shots={[[0, FACE(), FACE(0.03)]]} /> },
+  { at: L("hook", 6), tr: "cut", C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.0, 1.15]} c0={[0.5, 0.55]} c1={[0.5, 0.5]}><SquarePhoto3D f={f} stage="tie" /></Ph> },
+  { at: LE("hook", 6) + 4, tr: "cut", C: ({ f, len }) => <Sq f={f} len={len} stage="final" blowAt={22} dead={k01(f, 28, 40)} exp={1.2} shots={[[0, C([-2.2, 3.1, 2.2], [0, 1.1, 0], 38), C([-2.0, 3.0, 2.0], [0, 1.1, 0], 36)]]} /> },
+  { at: LE("hook", 6) + 72, tr: "cut", C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.25, 1.35]} c0={[0.52, 0.35]}><SquarePhoto3D f={f} stage="raised" crowd={0} /></Ph> },
+  { at: L("hook", 7), tr: "cut", C: Black },
+  { at: L("hook", 8), tr: "fade", C: ({ f, len }) => <Ph f={f} len={len} k="p11" z={[1.0, 1.5]} c0={[0.45, 0.45]} c1={[0.7, 0.55]} rot={[0, -6]} /> },
+  { at: L("hook", 11), C: ({ f, len }) => <Ph f={f} len={len} k="p12" z={[1.0, 1.25]} c0={[0.5, 0.5]}><CorridorPhoto3D f={f} len={len} /></Ph> },
+  { at: L("hook", 12), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p16" z={[1.0, 1.9]} c0={[0.5, 0.62]} exp={0.9} /> },
+  { at: L("hook", 14), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p16" z={[1.9, 2.1]} c0={[0.5, 0.62]} tint="rgba(70,80,110,1)" /> },
+  /* CONTEXT */
+  { at: L("ctx", 0), tr: "dark", C: ({ f, len }) => <Tow f={f} len={len} shots={[[0, C([14, 3, 30], [0, 8, 0], 40), C([9, 2.6, 25], [0, 8.5, 0], 40)]]} /> },
+  { at: L("ctx", 2), C: ({ f, len }) => <Ph f={f} len={len} k="p15" z={[1.0, 1.12]} c0={[0.5, 0.6]}><InqPhoto3D f={f} lift={0} /></Ph> },
+  { at: L("ctx", 4), tr: "fade", C: ({ f, len }) => <Ph f={f} len={len} k="p11" z={[1.05, 1.7]} c0={[0.5, 0.5]} c1={[0.72, 0.58]} rot={[2, -8]} /> },
+  /* FLOOR -1 */
+  { at: L("f1", 0) - 6, tr: "burn", C: ({ f, len }) => <Ph f={f} len={len} k="p12" z={[1.0, 1.3]} c0={[0.5, 0.5]}><CorridorPhoto3D f={f} len={len} prisoner /></Ph> },
+  /* 1. WATER DROP */
+  { at: L("t5", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.0, 1.1]} c0={[0.5, 0.5]} c1={[0.55, 0.5]}><DripPhoto3D f={f} hits={[40, 95, 150]} /></Ph> },
+  { at: L("t5", 2), C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.15, 1.3]} c0={[0.5, 0.42]}><DripPhoto3D f={f} hits={[30, 80]} /></Ph> },
+  { at: L("t5", 3), tr: "dark", C: StoneShot },
+  { at: L("t5", 5), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.3, 1.45]} c0={[0.5, 0.45]}><DripPhoto3D f={f} hits={[70]} /></Ph> },
+  { at: L("t5", 6), C: ({ f, len }) => <Drip f={f} len={len} hits={[52]} shots={[[0, C([0.2, 1.75, 1.3], [-0.7, 1.15, 0], 36), C([-0.1, 1.6, 0.85], [-0.75, 1.15, 0], 32)]]} /> },
+  { at: L("t5", 7), tr: "cut", C: ({ f, len }) => <Drip f={f} len={len} hits={[14]} shots={[[0, C([FH[0] + 0.02, FH[1] + 0.08, 0.06], [FH[0] + 0.02, 2.2, 0.0], 60), C([FH[0] + 0.02, FH[1] + 0.08, 0.06], [FH[0], 2.2, 0.02], 56)]]} /> },
+  { at: L("t5", 8), C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.0, 1.06]} c0={[0.35, 0.5]}><DripPhoto3D f={f} hits={randHits("t5l", 7, len, 7, 16)} tired={k01(f, 0, len) * 0.7} /></Ph> },
+  { at: L("t5", 12), C: ({ f, len }) => <Drip f={f} len={len} hits={randHits("lq", 10, len, 14, 22)} tired={0.8} shots={[[0, FACE(), FACE(0.04)]]} /> },
+  { at: L("t5", 13), C: ({ f, len }) => <Ph f={f} len={len} k="p13" z={[1.1, 1.0]} c0={[0.5, 0.5]} exp={0.7}><DripPhoto3D f={f} hits={randHits("tv", 4, len, 20, 30)} tired={0.6} /></Ph> },
+  { at: L("t5", 17), tr: "dark", C: ({ f, len }) => <Drip f={f} len={len} tired={0.95} eyes="closed" exp={0.9} shots={[[0, FACE(0.02), FACE(-0.02)]]} /> },
+  { at: L("t5", 18) + 30, tr: "cut", C: ({ f, len }) => <Rat f={f} len={len} exp={0.9} shots={[[0, C([2.2, 1.15, 1.8], [1.45, 0.62, 0.85], 30), C([2.05, 1.1, 1.65], [1.45, 0.62, 0.85], 26)]]} /> },
+  /* 2. THE RAT */
+  { at: L("t6", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p14" z={[1.0, 1.1]} c0={[0.5, 0.55]}><RatPhoto3D f={f} potOn={0} heat={0} panic={0} /></Ph> },
+  { at: L("t6", 1), C: ({ f, len }) => <Rat f={f} len={len} shots={[[0, C([2.2, 1.15, 1.8], [1.45, 0.62, 0.85], 30), C([2.05, 1.1, 1.65], [1.45, 0.62, 0.85], 28)]]} /> },
+  { at: L("t6", 2), C: ({ f, len }) => <Ph f={f} len={len} k="p14" z={[1.15, 1.25]} c0={[0.48, 0.58]}><RatPhoto3D f={f} potOn={k01(f, 12, 50)} heat={0} panic={0.2} /></Ph> },
+  { at: L("t6", 3), C: ({ f, len }) => <Rat f={f} len={len} ratIn={1} potOn={1} heat={k01(f, 10, 70)} panic={k01(f, 50, 90)} shots={[[0, C([0.9, 1.75, 1.5], [-0.1, 1.0, 0], 36), C([0.8, 1.7, 1.35], [-0.1, 1.0, 0], 34)]]} /> },
+  { at: L("t6", 4), tr: "cut", C: ({ f, len }) => <Rat f={f} len={len} ratIn={1} potOn={1} heat={1} panic={1} cut={1} shots={[[0, C([0.7, 1.45, 0.9], [-0.1, 1.05, 0], 32), C([0.62, 1.42, 0.8], [-0.1, 1.05, 0], 30)]]} /> },
+  { at: L("t6", 6), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p14" z={[1.1, 1.0]} c0={[0.5, 0.5]} exp={0.75}><RatPhoto3D f={f} potOn={1} heat={0.7} panic={0.6} /></Ph> },
+  { at: L("t6", 9), C: ({ f, len }) => <Rat f={f} len={len} ratIn={1} potOn={1} lit={0} shots={[[0, C([1.0, 1.6, 1.3], [-0.1, 1.05, 0], 34), C([0.2, 1.65, 1.45], [-0.1, 1.05, 0], 34)]]} /> },
+  { at: L("t6", 12), C: ({ f, len }) => <Rat f={f} len={len} ratIn={1} potOn={1} panic={0.3} lit={0} shots={[[0, C([-0.9, 1.6, 1.2], [-0.5, 1.0, 0], 34), C([-0.85, 1.55, 1.1], [-0.5, 1.0, 0], 32)]]} /> },
+  { at: L("t6", 13), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p15" z={[1.6, 1.9]} c0={[0.56, 0.2]} c1={[0.56, 0.3]} exp={0.85} /> },
+  /* 3. STRAPPADO */
+  { at: L("t7", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p15" z={[1.0, 1.1]} c0={[0.5, 0.55]}><InqPhoto3D f={f} lift={0} /></Ph> },
+  { at: L("t7", 2), C: ({ f, len }) => <Strap f={f} len={len} shots={[[0, C([1.4, 1.3, 2.0], [0, 1.2, 0], 40), C([1.2, 1.6, 1.8], [0, 3.4, 0], 40)]]} /> },
+  { at: L("t7", 3), C: ({ f, len }) => <Strap f={f} len={len} shots={[[0, C([-1.4, 1.4, -2.0], [0, 1.0, 0], 38), C([-1.2, 1.4, -1.8], [0, 1.0, 0], 36)]]} /> },
+  { at: L("t7", 4), C: ({ f, len }) => <Strap f={f} len={len} lift={(g) => k01(g, 12, 110)} pain={1} shots={[[0, C([2.6, 1.5, 1.9], [0, 1.6, 0], 42), C([2.3, 1.7, 1.7], [0, 1.9, 0], 42)]]} /> },
+  { at: L("t7", 6), C: ({ f, len }) => <Strap f={f} len={len} lift={() => 1} weight={1} pain={1} shots={[[0, C([0.9, 0.9, 1.3], [0, 0.9, 0], 38), C([0.8, 1.4, 1.2], [0, 1.7, 0], 38)]]} /> },
+  { at: L("t7", 7), C: ({ f, len }) => <Strap f={f} len={len} lift={(g) => g < 40 ? 1 : g < 48 ? 1 - 0.85 * sm(40, 48, g) : 0.15 + 0.05 * Math.exp(-(g - 48) / 6) * Math.cos((g - 48) / 2)} weight={1} pain={1} shots={[[0, C([-3.4, 1.4, 2.6], [0, 1.5, 0], 44), C([-3.1, 1.4, 2.3], [0, 1.4, 0], 44)]]} /> },
+  { at: L("t7", 8), C: ({ f, len }) => <Ph f={f} len={len} k="p15" z={[1.25, 1.4]} c0={[0.55, 0.5]}><InqPhoto3D f={f} lift={0.8} /></Ph> },
+  { at: L("t7", 9), tr: "dark", C: ({ f, len }) => <Strap f={f} len={len} lift={() => 0.9} exp={0.6} shots={[[0, C([0, 1.9, 2.4], [0, 1.9, 0], 44), C([0, 2.0, 3.2], [0, 1.9, 0], 44)]]} /> },
+  { at: L("t7", 11), tr: "dark", C: ({ f, len }) => <Strap f={f} len={len} who="machiavelli" lift={() => 0.85} pain={0.5} shots={[[0, C([-2.4, 2.0, 3.4], [0, 1.8, 0], 40), C([-2.0, 1.9, 2.9], [0, 1.8, 0], 38)]]} /> },
+  { at: L("t7", 13), C: ({ f, len }) => <Strap f={f} len={len} who="machiavelli" lift={() => 0.85} pain={0.3} shots={[[0, C([1.0, 2.1, 1.2], [0, 2.0, 0], 34), C([0.9, 2.05, 1.05], [0, 2.0, 0], 32)]]} /> },
+  { at: L("t7", 14), C: ({ f, len }) => <Strap f={f} len={len} exp={0.85} shots={[[0, C([-2.8, 2.6, -0.6], [-4, 2.9, -1.2], 50), C([-2.6, 2.6, -0.8], [-4, 2.9, -1.2], 48)]]} /> },
+  { at: L("t7", 16), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p11" z={[1.05, 1.7]} c0={[0.5, 0.5]} c1={[0.72, 0.58]} rot={[0, -8]} /> },
+  /* FLOOR -2 */
+  { at: L("f2", 0) - 8, tr: "burn", C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.0, 1.12]} c0={[0.5, 0.6]}><RackPhoto3D f={f} turn={0} strain={0} empty /></Ph> },
+  /* 4. THE RACK */
+  { at: L("t4", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.0, 1.1]} c0={[0.5, 0.62]}><RackPhoto3D f={f} turn={0} strain={0} /></Ph> },
+  { at: L("t4", 1), C: ({ f, len }) => <Rack f={f} len={len} shots={[[0, C([-2.0, 1.4, 1.6], [0, 0.85, 0.2], 38), C([-1.4, 1.5, 2.0], [0.2, 0.85, 0.2], 38)]]} /> },
+  { at: L("t4", 3), C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.15, 1.3]} c0={[0.48, 0.62]}><RackPhoto3D f={f} turn={k01(f, 5, len) * 3} strain={k01(f, 10, len)} /></Ph> },
+  { at: L("t4", 4), C: ({ f, len }) => <Rack f={f} len={len} turn={3} strain={1} shots={[[0, C([0.5, 1.45, 1.3], [-0.4, 0.9, 0.2], 36), C([0.4, 1.4, 1.15], [-0.5, 0.9, 0.2], 34)]]} /> },
+  { at: L("t4", 5), tr: "dark", C: ({ f, len }) => <Tow f={f} len={len} shots={[[0, C([-8, 1.6, 24], [0, 8, 0], 38), C([-5, 1.8, 20], [0, 9, 0], 40)]]} /> },
+  { at: L("t4", 6), C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.0, 1.08]} c0={[0.7, 0.35]} c1={[0.6, 0.45]}><RackPhoto3D f={f} turn={2} strain={0.8} /></Ph> },
+  { at: L("t4", 7), C: ({ f, len }) => <Rack f={f} len={len} turn={3} strain={0.9} exp={0.9} shots={[[0, C([-2.6, 1.9, 2.6], [0, 0.9, 0.2], 40), C([-2.2, 1.8, 2.2], [0, 0.9, 0.2], 38)]]} /> },
+  { at: L("t4", 8), C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.1, 1.0]} c0={[0.5, 0.6]} exp={0.7}><RackPhoto3D f={f} turn={3} strain={0.9} /></Ph> },
+  { at: L("t4", 10), C: ({ f, len }) => <Rack f={f} len={len} turn={3} strain={0.9} exp={0.6} shots={[[0, C([1.8, 2.0, 3.3], [0, 0.9, 0.2], 40), C([2.2, 2.2, 3.8], [0, 0.9, 0.2], 42)]]} /> },
+  { at: L("t4", 12), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p6" z={[1.05, 1.2]} c0={[0.45, 0.6]}><RackPhoto3D f={f} turn={0} strain={0} empty viewer /></Ph> },
+  { at: L("t4", 15), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.0, 1.08]} c0={[0.5, 0.5]} exp={0.8} tint="rgba(150,110,110,1)"><SquarePhoto3D f={f} stage="raised" crowd={0} /></Ph> },
+  /* 5. THE WHEEL */
+  { at: L("t3", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.0, 1.1]} c0={[0.5, 0.55]}><SquarePhoto3D f={f} stage="tie" /></Ph> },
+  { at: L("t3", 3), C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.3, 1.45]} c0={[0.58, 0.78]} c1={[0.62, 0.74]}><SquarePhoto3D f={f} stage="tie" /></Ph> },
+  { at: L("t3", 6), C: ({ f, len }) => <Sq f={f} len={len} stage="tie" shots={[[0, C([1.6, 3.2, 2.4], [0, 1.1, 0], 38), C([1.3, 3.0, 2.0], [0, 1.1, 0], 36)]]} /> },
+  { at: L("t3", 7), C: ({ f, len }) => <Sq f={f} len={len} stage="strike" shots={[[0, C([-4.2, 3.6, 7.2], [0, 1.4, 0], 34), C([-3.6, 3.4, 6.4], [0, 1.4, 0], 32)]]} /> },
+  { at: L("t3", 8), C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.15, 1.3]} c0={[0.5, 0.35]}><SquarePhoto3D f={f} stage="raised" /></Ph> },
+  { at: L("t3", 10), tr: "dark", C: ({ f, len }) => <Sq f={f} len={len} stage="judge" shots={[[0, C([0.2, 2.6, 1.8], [-1.5, 2.1, -1.0], 38), C([0.0, 2.55, 1.6], [-1.5, 2.15, -1.0], 36)]]} /> },
+  { at: L("t3", 13), C: ({ f, len }) => <Ph f={f} len={len} k="p7" z={[1.0, 1.12]} c0={[0.5, 0.45]} tint="rgba(120,110,140,1)"><SquarePhoto3D f={f} stage="raised" crowd={0} /></Ph> },
+  { at: L("t3", 14), tr: "dark", C: ({ f, len }) => <Sq f={f} len={len} stage="raised" sky="sunset" exp={0.8} shots={[[0, C([0, 2.6, 14], [0, 4.4, 0], 36), C([0, 2.8, 12.5], [0, 4.6, 0], 36)]]} /> },
+  /* 6. THE BRAZEN BULL */
+  { at: L("t2", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p8" z={[1.0, 1.1]} c0={[0.55, 0.55]}><SicilyPhoto3D f={f} heat={0} door={0} /></Ph> },
+  { at: L("t2", 3), C: ({ f, len }) => <Ph f={f} len={len} k="p8" z={[1.25, 1.4]} c0={[0.35, 0.6]}><SicilyPhoto3D f={f} heat={0} door={0} /></Ph> },
+  { at: L("t2", 5), C: ({ f, len }) => <Ph f={f} len={len} k="p8" z={[1.15, 1.3]} c0={[0.65, 0.55]}><SicilyPhoto3D f={f} heat={0} door={0} sculptor /></Ph> },
+  { at: L("t2", 6), C: ({ f, len }) => <Sic f={f} len={len} door={k01(f, 4, 30)} shots={[[0, C([0.6, 1.7, 3.4], [0.3, 1.4, 0.4], 36), C([0.5, 1.65, 3.0], [0.3, 1.4, 0.4], 34)]]} /> },
+  { at: L("t2", 7), C: ({ f, len }) => <Sic f={f} len={len} door={1} heat={k01(f, 0, 30)} shots={[[0, C([-1.6, 0.4, 2.6], [0, 0.6, 0], 40), C([-1.4, 0.45, 2.3], [0, 0.65, 0], 38)]]} /> },
+  { at: L("t2", 8), C: ({ f, len }) => <Sic f={f} len={len} door={1} heat={1} roar={k01(f, 60, 100)} shots={[[0, C([3.2, 1.8, 1.9], [1.5, 1.4, 0], 36), C([2.9, 1.75, 1.6], [1.5, 1.4, 0], 34)]]} /> },
+  { at: L("t2", 10), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p8" z={[1.1, 1.25]} c0={[0.62, 0.55]}><SicilyPhoto3D f={f} heat={k01(f, 200, 260)} door={1 - k01(f, 190, 215)} victim="walk" walk={k01(f, 10, 190)} /></Ph> },
+  { at: L("t2", 13), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p8" z={[1.05, 1.2]} c0={[0.6, 0.55]} exp={0.8} tint="rgba(150,110,120,1)"><SicilyPhoto3D f={f} heat={0} door={1} victim="tyrant" walk={k01(f, 20, len)} /></Ph> },
+  { at: L("t2", 16), tr: "dark", C: ({ f, len }) => <Sic f={f} len={len} heat={1} roar={1} exp={0.6} shots={[[0, C([-2.6, 0.8, 4.8], [0.4, 1.6, 0], 38), C([-2.2, 0.8, 4.2], [0.4, 1.6, 0], 36)]]} /> },
+  /* TWIST: IRON MAIDEN */
+  { at: L("twist", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p9" z={[1.0, 1.12]} c0={[0.5, 0.55]}><MuseumPhoto3D f={f} open={0} /></Ph> },
+  { at: L("twist", 2), C: ({ f, len }) => <Mus f={f} len={len} open={k01(f, 5, 60)} shots={[[0, C([1.1, 1.8, 2.6], [0, 1.5, -1.25], 36), C([0.8, 1.75, 2.2], [0, 1.5, -1.25], 34)]]} /> },
+  { at: L("twist", 4), C: ({ f, len }) => <Ph f={f} len={len} k="p9" z={[1.2, 1.3]} c0={[0.5, 0.5]}><MuseumPhoto3D f={f} open={1} /></Ph> },
+  { at: L("twist", 6), C: ({ f, len }) => <Mus f={f} len={len} open={1} dim={0.5} shots={[[0, C([-0.9, 1.9, 1.9], [0, 1.5, -1.25], 34), C([-0.7, 1.85, 1.6], [0, 1.5, -1.25], 32)]]} /> },
+  { at: L("twist", 7), C: ({ f, len }) => <Ph f={f} len={len} k="p9" z={[1.05, 1.15]} c0={[0.5, 0.5]} tint="rgba(190,160,120,1)"><MuseumPhoto3D f={f} open={1} visitors={false} /></Ph> },
+  { at: L("twist", 9), C: ({ f, len }) => <Ph f={f} len={len} k="p9" z={[1.35, 1.35]} c0={[0.18, 0.5]} c1={[0.85, 0.5]}><MuseumPhoto3D f={f} open={1} /></Ph> },
+  { at: L("twist", 10), C: ({ f, len }) => <Mus f={f} len={len} open={1} dim={0.4} shots={[[0, C([0, 1.5, 3.0], [0, 1.4, -1.2], 34), C([0, 1.55, 2.6], [0, 1.45, -1.2], 32)]]} /> },
+  { at: L("twist", 12), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p11" z={[1.1, 1.9]} c0={[0.5, 0.5]} c1={[0.74, 0.6]} rot={[-2, -10]} exp={0.8} /> },
+  /* FLOOR -3 */
+  { at: L("f3", 0) - 10, tr: "burn", C: ({ f, len }) => <Ph f={f} len={len} k="p16" z={[1.0, 2.4]} c0={[0.5, 0.6]} exp={0.9} /> },
+  /* 7. SCAPHISM */
+  { at: L("t1", 0), tr: "dark", C: ({ f, len }) => <Mar f={f} len={len} honey={0} shots={[[0, C([4.2, 1.6, 3.6], [0.5, 0.3, 0], 40), C([3.5, 1.4, 3.0], [0.6, 0.25, 0], 38)]]} /> },
+  { at: L("t1", 1), C: ({ f, len }) => <Mar f={f} len={len} honey={0} shots={[[0, C([-8, 3, 9], [0, 0.5, 0], 40), C([-6, 2.6, 8], [0, 0.4, 0], 40)]]} /> },
+  { at: L("t1", 2), C: ({ f, len }) => <Mar f={f} len={len} honey={0} shots={[[0, C([3.6, 1.9, -2.6], [0.2, 0.15, 0], 38), C([-1.6, 2.0, 3.6], [0.4, 0.15, 0], 38)]]} /> },
+  { at: L("t1", 4), C: ({ f, len }) => <Mar f={f} len={len} honey={k01(f, 20, 120)} shots={[[0, C([HEADM[0] + 0.32, 1.0, HEADM[2] + 0.28], HEADM, 32), C([HEADM[0] + 0.27, 0.92, HEADM[2] + 0.24], HEADM, 30)]]} /> },
+  { at: L("t1", 6), C: ({ f, len }) => <Mar f={f} len={len} shots={[[0, C([0, 6, 9], [0, 0, 0], 40), C([0, 5, 8], [0, 0, 0], 38)]]} /> },
+  { at: L("t1", 7), tr: "cut", C: ({ f, len }) => <Mar f={f} len={len} flies={k01(f, 0, 30)} day={0.3} shots={[[0, C([HEADM[0] + 0.45, 0.9, HEADM[2] + 0.35], HEADM, 32), C([HEADM[0] + 0.38, 0.82, HEADM[2] + 0.3], HEADM, 30)]]} /> },
+  { at: L("t1", 8), C: ({ f, len }) => <Mar f={f} len={len} flies={1} day={0.4} guards shots={[[0, C([-5.5, 1.8, 6.5], [0, 0.6, 0], 40), C([-4.6, 1.7, 5.6], [0, 0.6, 0], 38)]]} /> },
+  { at: L("t1", 11), C: ({ f, len }) => { const ph = Math.floor(f / 24); return <Mar f={f} len={len} flies={1} day={Math.min(1, f / len)} night={ph % 2 === 1} shots={[[0, C([4.2, 1.5, 3.0], [0.5, 0.2, 0], 36), C([3.6, 1.3, 2.6], [0.6, 0.2, 0], 34)]]} />; } },
+  { at: L("t1", 13), tr: "dark", C: ({ f, len }) => <Mar f={f} len={len} night flies={0.4} day={1} shots={[[0, C([5.5, 2.0, 4.5], [0.5, 0.2, 0], 38), C([6.5, 2.6, 5.5], [0.5, 0.2, 0], 40)]]} /> },
+  /* END */
+  { at: L("end", 0), tr: "dark", C: ({ f, len }) => <Ph f={f} len={len} k="p12" z={[1.2, 1.0]} c0={[0.5, 0.5]} exp={0.8}><CorridorPhoto3D f={len - f} len={len} /></Ph> },
+];
+const SCENES = [...RAW].sort((a, b) => a.at - b.at);
+
+/* ---------------- overlays ---------------- */
+const Overlays: React.FC = () => {
+  const g = useCurrentFrame();
+  const at = (a: number, len: number, el: (f: number) => React.ReactNode) => (g >= a && g < a + len ? el(g - a) : null);
+  const span = (s1: string, k1: number, s2: string, k2: number, pad = 0) => L(s2, k2) - L(s1, k1) - pad;
+  return <>
+    {/* hook */}
+    {[30, 74].map((h, i) => <React.Fragment key={i}>{at(h, 30, (f) => <div style={{ position: "absolute", left: 1280, top: 300, fontFamily: "Playfair Display", fontStyle: "italic", fontWeight: 700, fontSize: 90, color: "#cfe0f0", opacity: Math.min(1, f / 4) * Math.max(0, 1 - f / 30), textShadow: "0 4px 20px #000" }}>drip.</div>)}</React.Fragment>)}
+    {at(L("hook", 2), span("hook", 2, "hook", 5), (f) => <Counter f={f} len={span("hook", 2, "hook", 5)} label={f < 60 ? "HOURS" : "DAYS"} value={f < 60 ? 1 + Math.floor(f / 2.6) : 1 + Math.floor((f - 60) / 25)} icon="clock" />)}
+    {at(L("hook", 7), span("hook", 7, "hook", 8), (f) => <Big f={f} len={span("hook", 7, "hook", 8)} text="STILL NOT THE WORST" y={430} size={130} />)}
+    {at(L("hook", 9), span("hook", 9, "hook", 11), (f) => <Big f={f} len={span("hook", 9, "hook", 11)} text="7 TORTURES" sub="3 FLOORS · THE DEEPER, THE WORSE" y={380} />)}
+    {at(L("hook", 11), span("hook", 11, "hook", 12), (f) => <FloorBoard f={f} len={span("hook", 11, "hook", 12)} reveal={0} x={1160} />)}
+    {at(L("hook", 13), span("hook", 13, "ctx", 0), (f) => <Big f={f} len={span("hook", 13, "ctx", 0)} text="17 DAYS" sub="ALIVE · AT THE VERY BOTTOM" color="#ff3a4a" y={360} size={180} />)}
+    {/* context */}
+    {at(L("ctx", 2) + 6, span("ctx", 2, "ctx", 4), (f) => <Card3 f={f} len={span("ctx", 2, "ctx", 4)} kicker="MEDIEVAL LAW" title="“The queen of proofs”" body="A confession counted more than any witness. Courts were allowed to use pain to get one." pill="REAL" />)}
+    {/* floor titles */}
+    {at(L("f1", 0) - 4, span("f1", 0, "t5", 0) + 4, (f) => <FloorTitle f={f} len={span("f1", 0, "t5", 0)} n={1} name="THE CELLS" sub="They didn't want to kill you. They wanted you to talk." />)}
+    {at(L("f2", 0) - 4, span("f2", 0, "t4", 0) + 4, (f) => <FloorTitle f={f} len={span("f2", 0, "t4", 0)} n={2} name="THE CHAMBER" sub="Bigger machines. Not everyone came back up." />)}
+    {at(L("f3", 0) - 4, span("f3", 0, "t1", 0) + 4, (f) => <FloorTitle f={f} len={span("f3", 0, "t1", 0)} n={3} name="THE PIT" sub="The deepest floor. The oldest torture." />)}
+    {/* 1. water drop */}
+    {at(L("t5", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={1} idx={1} name="The Water Drop" era="c. 1500" place="Italy" dur="Days" surv={70} used="Courts & jailers" />)}
+    {at(L("t5", 2) - 2, span("t5", 2, "t5", 3) + 4, (f) => <Stamp f={f} len={span("t5", 2, "t5", 3)} text="NOT CHINESE" size={130} />)}
+    {at(L("t5", 3) + 4, span("t5", 3, "t5", 5), (f) => <MiniMap f={f} len={span("t5", 3, "t5", 5)} lon={11.34} lat={44.49} label="Bologna" year="c. 1500" zoom={1100} />)}
+    {at(L("t5", 3) + 20, span("t5", 3, "t5", 5) - 20, (f) => <Card3 f={f} len={span("t5", 3, "t5", 5) - 26} kicker="ITALIAN LAWYER" title="Hippolytus de Marsiliis" body="Saw water carve a hole in solid stone." portrait="cap" pill="REAL" side="l" y={420} />)}
+    {at(L("t5", 5) + 10, span("t5", 5, "t5", 6) - 6, (f) => <Ink f={f} len={span("t5", 5, "t5", 6) - 6} shapes={[{ t: "circle", x: 960, y: 270, r: 90, label: "the bucket", at: 4 }, { t: "arrow", x: 640, y: 720, x2: 900, y2: 560, label: "head locked", at: 18 }]} />)}
+    {at(L("t5", 8) + 10, span("t5", 8, "t5", 12), (f) => <Blueprint f={f} len={span("t5", 8, "t5", 12)} kind="drip" title="THE WATER DROP" />)}
+    {at(L("t5", 13), span("t5", 13, "t5", 17), (f) => <Split f={f} len={span("t5", 13, "t5", 17) - 4} l={["drop", "FREE TO MOVE", "Just annoying."]} r={["lock", "STRAPPED DOWN", "Panic within hours."]} at={span("t5", 13, "t5", 15)} />)}
+    {/* 2. rat */}
+    {at(L("t6", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={1} idx={2} name="The Rat" era="1570s" place="Netherlands" dur="Minutes" surv={60} used="Soldiers & jailers" />)}
+    {at(L("t6", 3) + 20, span("t6", 3, "t6", 6) - 10, (f) => <Blueprint f={f} len={span("t6", 3, "t6", 6) - 16} kind="rat" title="THE RAT" />)}
+    {at(L("t6", 4), span("t6", 4, "t6", 6), (f) => <ECG f={f} len={span("t6", 4, "t6", 6)} bpm={150} />)}
+    {at(L("t6", 6) + 4, span("t6", 6, "t6", 7) + 10, (f) => <MiniMap f={f} len={span("t6", 6, "t6", 7) + 6} lon={4.9} lat={52.1} label="The Dutch Revolt" year="1570s" zoom={1300} />)}
+    {at(L("t6", 7) + 6, span("t6", 7, "t6", 9), (f) => <Card3 f={f} len={span("t6", 7, "t6", 9) - 6} kicker="GEORGE ORWELL · 1949" title="Nineteen Eighty-Four" body="Room 101: “the worst thing in the world.”" portrait="man" pill="REAL" side="l" />)}
+    {at(L("t6", 12) + 20, span("t6", 12, "t6", 13), (f) => <Stamp f={f} len={span("t6", 12, "t6", 13) - 10} text="CONFESSED" size={120} rot={-5} />)}
+    {/* 3. strappado */}
+    {at(L("t7", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={1} idx={3} name="The Strappado" era="1400s – 1600s" place="Europe" dur="Minutes" surv={75} used="The Inquisition" />)}
+    {at(L("t7", 2) + 30, span("t7", 2, "t7", 3), (f) => <Ink f={f} len={span("t7", 2, "t7", 3) - 30} shapes={[{ t: "circle", x: 980, y: 210, r: 80, label: "pulley", at: 0 }]} />)}
+    {at(L("t7", 6) + 10, span("t7", 6, "t7", 7), (f) => <Ink f={f} len={span("t7", 6, "t7", 7) - 10} shapes={[{ t: "arrow", x: 1300, y: 760, x2: 1040, y2: 640, label: "weights", at: 0 }]} />)}
+    {at(L("t7", 8), span("t7", 8, "t7", 9), (f) => <Blueprint f={f} len={span("t7", 8, "t7", 9)} kind="strap" title="THE STRAPPADO" />)}
+    {at(L("t7", 9) + 20, span("t7", 9, "t7", 11), (f) => <Poll f={f} len={span("t7", 9, "t7", 11)} q="Would you have confessed?" ans="MOST PEOPLE DID" />)}
+    {at(L("t7", 11) + 6, span("t7", 11, "t7", 14), (f) => <MiniMap f={f} len={span("t7", 11, "t7", 14)} lon={11.25} lat={43.77} label="Florence" year="1513" zoom={1100} />)}
+    {at(L("t7", 13), span("t7", 13, "t7", 15), (f) => <Card3 f={f} len={span("t7", 13, "t7", 15) - 4} kicker="FLORENCE · 1513" title="Niccolò Machiavelli" body="Hoisted six times. He confessed nothing." portrait="cap" pill="REAL" side="l" />)}
+    {at(L("t7", 15) + 6, span("t7", 15, "t7", 16), (f) => <Card3 f={f} len={span("t7", 15, "t7", 16) - 4} kicker="WRITTEN THE SAME YEAR" title="The Prince" body="One of the most famous books on power ever written." portrait="cap" side="r" />)}
+    {/* 4. rack */}
+    {at(L("t4", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={2} idx={4} name="The Rack" era="1400s – 1600s" place="England" dur="Hours" surv={50} used="The English Crown" />)}
+    {at(L("t4", 1) + 10, span("t4", 1, "t4", 3), (f) => <Blueprint f={f} len={span("t4", 1, "t4", 3)} kind="rack" title="THE RACK" />)}
+    {at(L("t4", 2) + 20, 90, (f) => <SubNudge f={f} len={90} />)}
+    {at(L("t4", 3), span("t4", 3, "t4", 5), (f) => <ECG f={f} len={span("t4", 3, "t4", 5)} bpm={130} />)}
+    {at(L("t4", 5) + 4, span("t4", 5, "t4", 6) + 10, (f) => <MiniMap f={f} len={span("t4", 5, "t4", 6) + 6} lon={-0.08} lat={51.5} label="Tower of London" year="1605" zoom={1300} />)}
+    {at(L("t4", 6) + 6, span("t4", 6, "t4", 7), (f) => <Card3 f={f} len={span("t4", 6, "t4", 7) - 4} kicker="THE RACK'S NICKNAME" title="The Duke of Exeter's Daughter" pill="REAL" side="l" />)}
+    {at(L("t4", 7) + 6, span("t4", 7, "t4", 8), (f) => <Card3 f={f} len={span("t4", 7, "t4", 8) - 4} kicker="LONDON · 1605" title="Guy Fawkes" body="Caught guarding 36 barrels of gunpowder under Parliament." portrait="hat" pill="REAL" />)}
+    {at(L("t4", 8) + 6, span("t4", 8, "t4", 10), (f) => <Card3 f={f} len={span("t4", 8, "t4", 10) - 6} kicker="KING JAMES I · 1605" title="“The gentler tortures first…”" body="“…and so, by degrees, to the worst.”" portrait="crown" pill="REAL" side="l" />)}
+    {at(L("t4", 10), span("t4", 10, "t4", 12), (f) => <Signatures f={f} len={span("t4", 10, "t4", 12) - 4} at={span("t4", 10, "t4", 11) + 10} />)}
+    {/* 5. wheel */}
+    {at(L("t3", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={2} idx={5} name="The Breaking Wheel" era="1200s – 1841" place="Holy Roman Empire" dur="Hours" surv={0} used="Public executioners" />)}
+    {at(L("t3", 7) + 10, span("t3", 7, "t3", 8), (f) => <Blueprint f={f} len={span("t3", 7, "t3", 8)} kind="wheel" title="THE BREAKING WHEEL" />)}
+    {at(L("t3", 10) + 6, span("t3", 10, "t3", 13), (f) => <Card3 f={f} len={span("t3", 10, "t3", 13) - 6} kicker="FRENCH · “THE BLOW OF MERCY”" title="Coup de grâce" body="One final blow first, so the condemned would not suffer." pill="REAL" />)}
+    {at(L("t3", 13) + 4, span("t3", 13, "t3", 14), (f) => <MiniMap f={f} len={span("t3", 13, "t3", 14) - 4} lon={13.4} lat={52.5} label="Prussia" year="1841" zoom={1000} />)}
+    {/* 6. bull */}
+    {at(L("t2", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={2} idx={6} name="The Brazen Bull" era="c. 550 BC" place="Sicily" dur="Minutes" surv={0} used="Phalaris of Akragas" />)}
+    {at(L("t2", 0) + 160, span("t2", 1, "t2", 3) + 10, (f) => <MiniMap f={f} len={span("t2", 1, "t2", 3) + 6} lon={13.58} lat={37.31} label="Akragas, Sicily" year="c. 550 BC" zoom={1100} left />)}
+    {at(L("t2", 3) + 6, span("t2", 3, "t2", 5), (f) => <Card3 f={f} len={span("t2", 3, "t2", 5) - 4} kicker="TYRANT OF AKRAGAS" title="Phalaris" body="Akragas is today Agrigento, in Sicily." portrait="laurel" pill="REAL" side="r" />)}
+    {at(L("t2", 8) + 10, span("t2", 8, "t2", 10), (f) => <Blueprint f={f} len={span("t2", 8, "t2", 10)} kind="bull" title="THE BRAZEN BULL" />)}
+    {at(L("t2", 12), span("t2", 12, "t2", 13) + 20, (f) => <Card3 f={f} len={span("t2", 12, "t2", 13) + 16} kicker="THE INVENTOR" title="Perillos" body="Its first victim." portrait="laurel" pill="LEGEND" />)}
+    {at(L("t2", 15), span("t2", 15, "t2", 16), (f) => <Card3 f={f} len={span("t2", 15, "t2", 16) - 4} kicker="ACCORDING TO LEGEND" title="Phalaris" body="Overthrown by his own people." portrait="laurel" pill="LEGEND" side="l" />)}
+    {/* twist */}
+    {at(L("twist", 6) + 4, span("twist", 6, "twist", 7), (f) => <Big f={f} len={span("twist", 6, "twist", 7) - 2} text="NO EVIDENCE" sub="IT WAS EVER USED" color="#ff3a4a" y={330} size={150} />)}
+    {at(L("twist", 7) + 6, span("twist", 7, "twist", 9), (f) => <Card3 f={f} len={span("twist", 7, "twist", 9) - 6} kicker="NUREMBERG · 1800s" title="Built for tourists" body="Assembled from old pieces, long after the Middle Ages." pill="MYTH" />)}
+    {at(L("twist", 7) + 6, span("twist", 7, "twist", 9), (f) => <MiniMap f={f} len={span("twist", 7, "twist", 9) - 6} lon={11.08} lat={49.45} label="Nuremberg" year="1800s" zoom={1100} />)}
+    {at(L("twist", 10), span("twist", 10, "twist", 12), (f) => <Stamp f={f} len={span("twist", 10, "twist", 12) - 6} text="MYTH" size={220} />)}
+    {/* 7. scaphism */}
+    {at(L("t1", 0) + 6, 150, (f) => <Dossier f={f} len={150} floor={3} idx={7} name="Scaphism" era="c. 400 BC" place="Ancient Persia" dur="17 days" surv={0} used="Persian kings" />)}
+    {at(L("t1", 1) + 4, span("t1", 1, "t1", 2), (f) => <MiniMap f={f} len={span("t1", 1, "t1", 2)} lon={52.9} lat={30.5} label="Persia" year="c. 400 BC" zoom={500} />)}
+    {at(L("t1", 1), span("t1", 1, "t1", 4), (f) => <Source f={f} len={span("t1", 1, "t1", 4)} t="Plutarch, Life of Artaxerxes" />)}
+    {at(L("t1", 7), span("t1", 7, "t1", 13), (f) => <ECG f={f} len={span("t1", 7, "t1", 13)} bpm={95} flat={span("t1", 7, "t1", 12) + 40} />)}
+    {at(L("t1", 11), span("t1", 11, "t1", 13), (f) => <Tally f={f} len={span("t1", 11, "t1", 13)} n={Math.min(17, 1 + Math.floor(f / 48 * 2) + Math.floor(Math.max(0, f - 90) / 5))} />)}
+    {at(L("t1", 11) + 10, span("t1", 11, "t1", 12), (f) => <Card3 f={f} len={span("t1", 11, "t1", 12) - 6} kicker="ACCORDING TO PLUTARCH" title="Mithridates" body="A Persian soldier condemned by the king." portrait="turban" pill="REAL" />)}
+    {at(L("t1", 12), span("t1", 12, "t1", 13) + 10, (f) => <Big f={f} len={span("t1", 12, "t1", 13) + 6} text="17 DAYS" color="#ff3a4a" y={380} size={200} />)}
+    {/* end */}
+    {at(L("end", 0), L("end", 6) - L("end", 0), (f) => <FloorBoard f={f} len={L("end", 6) - L("end", 0)} reveal={7} hl={f > 60 ? 6 : -1} title="ALL 7 FLOORS UNLOCKED" />)}
+    {at(L("end", 4), END - L("end", 4), (f) => <EndScreen3 f={f} askAt={0} nextAt={L("end", 6) - L("end", 4)} />)}
+  </>;
+};
+
+/* depth (m) and floor index over time */
+const depthAt = (g: number) => interpolate(g, [L("ctx", 4), L("f1", 0), L("t7", 16), L("f2", 0), L("twist", 12), L("f3", 0)], [0, 12, 12, 28, 28, 44], clamp);
+const floorAt = (g: number) => (g < L("f2", 0) ? 1 : g < L("f3", 0) ? 2 : 3);
+const unlockedAt = (g: number) => ["t5", "t6", "t7", "t4", "t3", "t2", "t1"].filter((s) => g >= L(s, 0)).length;
+const tintAt = (g: number) => (g < L("f1", 0) - 10 ? undefined : g < L("f2", 0) ? "rgba(70,100,160,0.55)" : g < L("f3", 0) ? "rgba(200,140,60,0.4)" : "rgba(120,160,70,0.45)");
+
+const XF = 10;
+const SceneWrap: React.FC<{ i: number }> = ({ i }) => {
+  const g = useCurrentFrame(); const s = SCENES[i], C2 = s.C, b = i + 1 < SCENES.length ? SCENES[i + 1].at : END;
+  const tr = s.tr ?? "fade"; const pre = i > 0 && tr !== "cut" && tr !== "flash" ? XF : 0; const f = g - pre; const k = interpolate(g, [0, XF], [0, 1], clamp);
+  return <AbsoluteFill style={{ opacity: pre ? k : 1 }}><C2 f={Math.max(0, f)} len={b - s.at} /></AbsoluteFill>;
+};
+const Dips: React.FC = () => {
+  const g = useCurrentFrame(); let o = 0, burn = -1;
+  SCENES.forEach((s, i) => { if (i === 0) return; const d = Math.abs(g - s.at); if (s.tr === "dark") o = Math.max(o, 1 - d / 9); if (s.tr === "burn" && g >= s.at - 12 && g < s.at + 14) burn = g - (s.at - 12); });
+  return <>{o > 0 && <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, o * 1.1) }} />}{burn >= 0 && <Burn f={burn} len={26} />}</>;
+};
+const Chrome: React.FC = () => {
+  const g = useCurrentFrame();
+  const show = interpolate(g, [L("f1", 0), L("f1", 0) + 20, L("end", 0), L("end", 0) + 15], [0, 1, 1, 0], clamp);
+  const lb = Math.max(interpolate(g, [LE("hook", 6) + 4, LE("hook", 6) + 14, L("hook", 7), L("hook", 7) + 6], [0, 1, 1, 0], clamp), interpolate(g, [L("t1", 12), L("t1", 12) + 12, L("end", 0) - 6, L("end", 0) + 6], [0, 1, 1, 0], clamp));
+  const t = tintAt(g);
+  return <>
+    {t && <AbsoluteFill style={{ background: t, mixBlendMode: "soft-light", pointerEvents: "none" }} />}
+    <Letterbox k={lb} />
+    <DepthGauge depth={depthAt(g)} floor={floorAt(g)} show={show} unlocked={unlockedAt(g)} />
+  </>;
+};
+const hideSubs: [number, number][] = [[L("f1", 0) - 4, L("t5", 0)], [L("f2", 0) - 4, L("t4", 0)], [L("f3", 0) - 4, L("t1", 0)], [L("t7", 9) + 20, L("t7", 11)]];
+export const Tort3: React.FC<{ audio?: boolean }> = ({ audio = false }) => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    {SCENES.map((s, i) => { const b = i + 1 < SCENES.length ? SCENES[i + 1].at : END; const pre = i > 0 && s.tr !== "cut" && s.tr !== "flash" ? XF : 0; return <Sequence key={i} from={s.at - pre} durationInFrames={b - s.at + pre}><SceneWrap i={i} /></Sequence>; })}
+    <Grade />
+    <Dips />
+    <Chrome />
+    <Overlays />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 78%, rgba(0,0,0,0.45))", pointerEvents: "none" }} />
+    <Subs3 hide={hideSubs} />
+    {audio && <Audio src={staticFile("tort/mix3.wav")} />}
+  </AbsoluteFill>
+);

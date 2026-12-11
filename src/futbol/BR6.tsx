@@ -1,0 +1,796 @@
+// Battle royale de selecciones v5 — mapa estilo El Mapa Curioso + partidos coreografiados
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, delayRender, continueRender} from 'remotion';
+import raw from './br6.json';
+import G0 from '../mcd/geo.json';
+import {drawFace} from '../mcd/McMap';
+
+const D = raw as any;
+const G = G0 as Record<string, {d: string; dm: string; bb: number[]; bm: number[]; c: number[]; r: number}>;
+const FPS = 30, W = 1920, H = 1080;
+const F1 = 'Lilita, sans-serif', F2 = 'Fredoka, sans-serif';
+const ANTON = F1, INTER = F2;
+const TEAMS: Record<string, {n: string; c: string; f: string}> = D.teams;
+const nm = (c: string) => (TEAMS[c] ? TEAMS[c].n : c);
+const fu = (c: string) => staticFile(`futbol/flags/${TEAMS[c] ? TEAMS[c].f : c.toLowerCase()}.svg`);
+const col = (c: string) => (TEAMS[c] ? TEAMS[c].c : '#888');
+const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const outBack = (u: number) => {u = clamp(u); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);};
+const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
+const stroke = (w: number, c = '#14213d'): React.CSSProperties => ({WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill' as any});
+const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a: string, b: string, u: number) => {const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(u))).join(',') + ')';};
+const dark = (h: string, k = 0.45) => mix(h, '#000000', k);
+const YEL = '#ffd23f', INK = '#14213d';
+const PANEL: React.CSSProperties = {background: INK, border: '4px solid #fff', borderRadius: 22, boxShadow: '0 10px 0 rgba(0,0,0,0.3)'};
+
+// ---------------- recursos ----------------
+const PATHS: Record<string, Path2D> = {};
+const FLAG: Record<string, HTMLCanvasElement> = {};
+let READY = false;
+if (typeof window !== 'undefined') {
+  const h = delayRender('br6-assets', {timeoutInMilliseconds: 120000});
+  for (const k of Object.keys(G)) PATHS[k] = new Path2D(G[k].d);
+  const fonts = [
+    new FontFace('Lilita', `url(${staticFile('lilita.woff2')})`).load(),
+    new FontFace('Lilita', `url(${staticFile('lilita-ext.woff2')})`, {unicodeRange: 'U+0100-024F'}).load(),
+    new FontFace('Fredoka', `url(${staticFile('fredoka600.woff2')})`, {weight: '600'}).load(),
+    new FontFace('Fredoka', `url(${staticFile('fredoka700.woff2')})`, {weight: '700'}).load(),
+  ].map(p => p.then(f => {(document as any).fonts.add(f);}).catch(() => null));
+  const imgs = Object.keys(TEAMS).map(c => new Promise<void>(res => {
+    const im = new Image();
+    im.onload = () => {const cv = document.createElement('canvas'); cv.width = 480; cv.height = 360; cv.getContext('2d')!.drawImage(im, 0, 0, 480, 360); FLAG[c] = cv; res();};
+    im.onerror = () => res();
+    im.src = fu(c);
+  }));
+  Promise.all([...fonts, ...imgs]).then(() => {READY = true; continueRender(h);});
+}
+function drawFlagCover(ctx: CanvasRenderingContext2D, fl: HTMLCanvasElement, x0: number, y0: number, x1: number, y1: number) {
+  const w = x1 - x0, h = y1 - y0; const A = Math.max(4 / 3 / 2, Math.min(4 / 3 * 2, w / h));
+  let dw = w, dh = w / A;
+  if (dh < h) {dh = h; dw = h * A;}
+  ctx.drawImage(fl, x0 + (w - dw) / 2, y0 + (h - dh) / 2, dw, dh);
+}
+
+const Flag: React.FC<{c: string; size: number; border?: number; style?: React.CSSProperties}> = ({c, size, border = 4, style}) => (
+  <div style={{width: size, height: size, borderRadius: '50%', overflow: 'hidden', border: `${border}px solid white`, boxShadow: '0 5px 0 rgba(0,0,0,.3)', flexShrink: 0, background: '#222', ...style}}>
+    <Img src={fu(c)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  </div>
+);
+const Trophy: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{filter: 'drop-shadow(0 8px 22px rgba(255,200,0,.65))'}}>
+    <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stopColor="#ffe27a" /><stop offset=".5" stopColor="#f5b800" /><stop offset="1" stopColor="#c98a00" /></linearGradient></defs>
+    <path d="M28 10 H72 V30 C72 50 62 60 50 62 C38 60 28 50 28 30 Z" fill="url(#tg)" />
+    <path d="M28 16 H14 C14 34 22 40 30 41" fill="none" stroke="#f5b800" strokeWidth="5" />
+    <path d="M72 16 H86 C86 34 78 40 70 41" fill="none" stroke="#f5b800" strokeWidth="5" />
+    <rect x="45" y="61" width="10" height="14" fill="#d99c00" /><rect x="32" y="75" width="36" height="9" rx="2" fill="url(#tg)" /><rect x="26" y="84" width="48" height="9" rx="2" fill="#7a4d00" />
+  </svg>
+);
+
+// ======================= SUBTÍTULOS =======================
+const Captions: React.FC<{t: number}> = ({t}) => {
+  const nc = (D.cap as any[]).find(c => t >= c.t && t <= c.t + c.d);
+  if (!nc) return null;
+  const words: string[] = nc.txt.split(' ');
+  const prog = ((t - nc.t) / (nc.d * 0.88)) * words.length;
+  const k = Math.min(words.length, Math.floor(prog) + 1);
+  return <div style={{position: 'absolute', bottom: 50, left: 170, right: 170, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14,
+    fontFamily: F1, fontSize: 56, lineHeight: 1.12, ...stroke(12), textShadow: '0 6px 0 rgba(0,0,0,.35)'}}>
+    {words.slice(0, k).map((w, i) => <span key={i} style={{display: 'inline-block', color: i === k - 1 ? YEL : 'white',
+      transform: i === k - 1 ? `scale(${1 + 0.1 * clamp(1 - (prog - i))})` : undefined}}>{w}</span>)}
+  </div>;
+};
+
+// ======================= MAPA =======================
+type Ch = {t: number; w: string; from: string; ox: number; oy: number};
+const KEYS = Object.keys(G);
+const CH: Record<string, Ch[]> = {};
+(() => {
+  const own: Record<string, string> = {...D.own0};
+  for (const k of KEYS) CH[k] = [];
+  (D.events as any[]).forEach(e => {
+    // origen de la onda: el territorio del ganador más cercano a cada país
+    const mine = KEYS.filter(k => own[k] === e.w);
+    KEYS.forEach(k => {
+      if (own[k] !== e.l) return;
+      let best = mine[0], bd = 1e18;
+      for (const q of mine) {const d = (G[q].c[0] - G[k].c[0]) ** 2 + (G[q].c[1] - G[k].c[1]) ** 2; if (d < bd) {bd = d; best = q;}}
+      const o = best ? G[best].c : G[k].c;
+      const d = Math.sqrt(bd);
+      CH[k].push({t: e.t + Math.min(0.45, d / 9000), w: e.w, from: e.l, ox: o[0], oy: o[1]}); own[k] = e.w;
+    });
+  });
+})();
+const ownerAt = (k: string, t: number) => {let o = D.own0[k], c: Ch | null = null; for (const x of CH[k]) {if (x.t <= t) {o = x.w; c = x;} else break;} return {o, c};};
+const NT = Object.keys(TEAMS).length;
+const aliveAt = (t: number) => NT - (D.events as any[]).filter(e => e.t <= t).length;
+const CAMK = D.cam as any[];
+const camAt = (t: number) => {
+  if (t <= CAMK[0].t) return CAMK[0];
+  for (let i = 0; i < CAMK.length - 1; i++) {
+    const a = CAMK[i], b = CAMK[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const dur = Math.max(0.001, b.lin ? b.t - a.t : Math.min(1.2, b.t - a.t)); const u = b.lin ? clamp((t - a.t) / dur) : ease(clamp((t - (b.t - dur)) / dur));
+      const z = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * u);
+      return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, s: z};
+    }
+  }
+  return CAMK[CAMK.length - 1];
+};
+const homeOf = (c: string) => (G[c] ? c : null);
+
+const MapCanvas: React.FC<{t: number}> = ({t}) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const cv = ref.current; if (!cv || !READY) return;
+    const ctx = cv.getContext('2d')!;
+    const {x: cx, y: cy, s} = camAt(t);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const g = ctx.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H / 2, 1250);
+    g.addColorStop(0, '#2a8fd0'); g.addColorStop(0.6, '#1a6aa8'); g.addColorStop(1, '#0d3f73');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+    // césped segado sobre el océano + líneas de campo
+    for (let x = -50, q = 0; x <= 5550; x += 300, q++) if (q % 2) {ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillRect(x, -60, 300, 2820);}
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 6 / Math.max(0.5, s);
+    ctx.strokeRect(60, 60, 5380, 2580);
+    ctx.beginPath(); ctx.moveTo(2750, 60); ctx.lineTo(2750, 2640); ctx.stroke();
+    ctx.beginPath(); ctx.arc(2750, 1350, 430, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(2750, 1350, 18, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fill();
+    ctx.strokeRect(60, 750, 620, 1200); ctx.strokeRect(5440 - 620, 750, 620, 1200);
+    ctx.strokeRect(60, 1050, 220, 600); ctx.strokeRect(5440 - 220, 1050, 220, 600);
+    ctx.beginPath(); ctx.arc(680, 1350, 260, -0.95, 0.95); ctx.stroke(); ctx.beginPath(); ctx.arc(4820, 1350, 260, Math.PI - 0.95, Math.PI + 0.95); ctx.stroke();
+    for (const [qx, qy, a0] of [[60, 60, 0], [5440, 60, Math.PI / 2], [5440, 2640, Math.PI], [60, 2640, -Math.PI / 2]] as number[][]) {ctx.beginPath(); ctx.arc(qx, qy, 70, a0, a0 + Math.PI / 2); ctx.stroke();}
+    // sombra de la tierra
+    ctx.save(); ctx.translate(2 / s, 4 / s); ctx.fillStyle = 'rgba(0,20,50,0.35)';
+    for (const k of KEYS) ctx.fill(PATHS[k]);
+    ctx.restore();
+    // vista visible (para no dibujar lo que no se ve)
+    const vx0 = cx - W / 2 / s, vx1 = cx + W / 2 / s, vy0 = cy - H / 2 / s, vy1 = cy + H / 2 / s;
+    const flashes: string[] = [];
+    for (const k of KEYS) {
+      const bb = G[k].bb; if (bb[2] < vx0 || bb[0] > vx1 || bb[3] < vy0 || bb[1] > vy1) continue;
+      const {o, c} = ownerAt(k, t); const p = PATHS[k];
+      const u = c ? (t - c.t) / 0.5 : 9;
+      const paint = (code: string) => {const fl = FLAG[code]; if (fl) drawFlagCover(ctx, fl, bb[0], bb[1], bb[2], bb[3]); else {ctx.fillStyle = col(code); ctx.fillRect(bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]);}};
+      ctx.save(); ctx.clip(p);
+      if (u < 1 && c) {
+        paint(c.from);
+        const R = Math.hypot(Math.max(Math.abs(c.ox - bb[0]), Math.abs(bb[2] - c.ox)), Math.max(Math.abs(c.oy - bb[1]), Math.abs(bb[3] - c.oy))) * easeOut(u) * 1.02;
+        ctx.beginPath(); ctx.arc(c.ox, c.oy, Math.max(0.01, R), 0, Math.PI * 2); ctx.clip();
+        paint(o);
+        flashes.push(k);
+      } else paint(o);
+      ctx.restore();
+    }
+    ctx.lineWidth = Math.max(0.35, 1.1 / s); ctx.strokeStyle = 'rgba(20,33,61,0.6)'; ctx.lineJoin = 'round';
+    for (const k of KEYS) ctx.stroke(PATHS[k]);
+    for (const k of flashes) {const {c} = ownerAt(k, t); const u = c ? (t - c.t) / 0.5 : 1; ctx.globalAlpha = clamp(1 - u); ctx.lineWidth = 3.5 / s; ctx.strokeStyle = '#fff'; ctx.stroke(PATHS[k]); ctx.globalAlpha = 1;}
+    // duelos: borde blanco grueso, caras y etiquetas
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const toS = (x: number, y: number) => [W / 2 + (x - cx) * s, H / 2 + (y - cy) * s];
+    for (const du of D.duels as any[]) {
+      if (t < du.t0 || t > du.t1) continue;
+      const a = clamp(Math.min((t - du.t0) / 0.25, (du.t1 - t) / 0.25));
+      [du.A, du.B].forEach((c: string, j: number) => {
+        const hk = homeOf(c); if (!hk) return;
+        ctx.save(); ctx.setTransform(s, 0, 0, s, W / 2 - cx * s, H / 2 - cy * s);
+        ctx.globalAlpha = a; ctx.lineWidth = 4 / s; ctx.strokeStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 14; ctx.stroke(PATHS[hk]); ctx.restore();
+        const [sx, sy] = toS(G[hk].c[0], G[hk].c[1]);
+        const pop = outBack((t - du.t0 - 0.1 * j) / 0.35); if (pop <= 0) return;
+        const r = clamp(G[hk].r * s * 0.55, 40, 92) * pop; if (r < 9) return;
+        let mood: any = 'angry';
+        if (du.res && t >= du.res) mood = c === du.win ? 'happy' : 'sad';
+        ctx.save(); ctx.globalAlpha = a;
+        // bola con la bandera
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowOffsetY = 7; ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fill(); ctx.shadowColor = 'transparent';
+        ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, Math.max(1, r - 5), 0, Math.PI * 2); ctx.clip(); const fl = FLAG[c]; if (fl) ctx.drawImage(fl, sx - (r - 5) * 1.33, sy - (r - 5), (r - 5) * 2.66, (r - 5) * 2); ctx.restore();
+        drawFace(ctx, sx, sy + r * 0.05, r * 0.62, mood, 0, t, j * 7 + 3);
+        // etiqueta
+        ctx.font = `${Math.round(30 * pop)}px Lilita`; const txt = nm(c).toUpperCase(); const tw = ctx.measureText(txt).width;
+        const ly = sy + r + 30; ctx.fillStyle = INK; ctx.beginPath(); (ctx as any).roundRect(sx - tw / 2 - 16, ly - 26, tw + 32, 44, 14); ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(txt, sx, ly + 7);
+        ctx.restore();
+      });
+    }
+  }, [t]);
+  return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', left: 0, top: 0}} />;
+};
+
+const MapScene: React.FC<{t0: number}> = ({t0}) => {
+  const f = useCurrentFrame(); const t = t0 + f / FPS;
+  const nAlive = aliveAt(t);
+  const lastE = (D.events as any[]).filter(e => e.t <= t).pop();
+  const bump = lastE ? 1 + 0.16 * clamp(1 - (t - lastE.t) / 0.15) : 1;
+  const tick = (D.tick as number[][]).find(w => t >= w[0] && t <= w[1] + 1.2);
+  const cards = (D.cards as any[]).filter(c => t >= c.t && t < c.t + c.d);
+  const big = cards.some(c => c.kind === 'grid' || c.kind === 'top16' || c.kind === 'champ');
+  const beams = [0, 1].map(s => {const ang = (s ? -1 : 1) * (18 + 10 * Math.sin(t * 0.6 + s * 2));
+    return <div key={'bm' + s} style={{position: 'absolute', top: -120, [s ? 'right' : 'left']: 80, width: 260, height: 1500, transformOrigin: '50% 0', transform: `rotate(${ang}deg)`,
+      background: 'linear-gradient(180deg, rgba(255,250,220,.22) 0%, rgba(255,250,220,0) 85%)', filter: 'blur(6px)'}} />;});
+  const crowd = <svg width={1920} height={90} style={{position: 'absolute', left: 0, bottom: 0}}>
+    {Array.from({length: 74}).map((_, i) => {const x = i * 26 + (i % 2) * 9, hb = Math.abs(Math.sin(t * 3 + i * 1.7)) * (lastE && t - lastE.t < 0.8 ? 9 : 2);
+      return <g key={i}><circle cx={x} cy={58 - hb + (i % 3) * 6} r={13} fill="#0c1a33" /><rect x={x - 15} y={66 - hb + (i % 3) * 6} width={30} height={40} rx={10} fill="#0c1a33" />
+        {(i * 7 + Math.floor(t * 4)) % 23 === 0 && <circle cx={x + 6} cy={46 - hb} r={4} fill="#fff" opacity={0.9} />}</g>;})}</svg>;
+  return <AbsoluteFill style={{background: '#1a6aa8', overflow: 'hidden'}}>
+    <MapCanvas t={t} />
+    {beams}{crowd}
+    {!big && <div style={{position: 'absolute', left: 36, top: 32, ...PANEL, padding: '10px 26px 12px', textAlign: 'center'}}>
+      <div style={{fontFamily: F1, fontSize: 78, color: '#fff', lineHeight: 1, transform: `scale(${bump})`}}>{nAlive}</div>
+      <div style={{fontFamily: F2, fontWeight: 700, fontSize: 20, color: YEL, letterSpacing: 2}}>SELECCIONES VIVAS</div>
+    </div>}
+    {tick && !big && <div style={{position: 'absolute', right: 30, top: 150, width: 500, display: 'flex', flexDirection: 'column', gap: 10}}>
+      {(D.events as any[]).filter(e => e.show && e.t <= t && e.t >= tick[0] - 0.01).slice(-6).reverse().map((e, i) => {
+        const u = clamp((t - e.t) / 0.16);
+        return <div key={e.t + e.l} style={{display: 'flex', alignItems: 'center', gap: 12, background: i === 0 ? YEL : INK, border: '3px solid #fff', borderRadius: 18, padding: '7px 14px', boxShadow: '0 6px 0 rgba(0,0,0,.28)', transform: `translateX(${(1 - u) * 540}px)`, opacity: 1 - i * 0.12}}>
+          <Flag c={e.w} size={44} border={2} />
+          <div style={{fontFamily: F1, fontSize: 26, color: i === 0 ? INK : '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{nm(e.w)}</div>
+          <div style={{fontFamily: F1, fontSize: 32, color: i === 0 ? INK : YEL}}>{e.sw}-{e.sl}{e.p ? 'p' : ''}</div>
+          <div style={{fontFamily: F2, fontWeight: 700, fontSize: 22, color: i === 0 ? '#7a1020' : '#ff8a8a', flex: 1, textAlign: 'right', textDecoration: 'line-through', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{nm(e.l)}</div>
+          <Flag c={e.l} size={44} border={2} style={{filter: 'grayscale(1)'}} />
+        </div>;
+      })}
+    </div>}
+    {cards.map((c, i) => <MapCard key={i} c={c} t={t} />)}
+  </AbsoluteFill>;
+};
+const MapCard: React.FC<{c: any; t: number}> = ({c, t}) => {
+  const lt = t - c.t; const inn = outBack(clamp(lt / 0.35)); const o = clamp((c.d - lt) / 0.3);
+  if (c.kind === 'vs') return <div style={{position: 'absolute', top: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${inn})`}}>
+    <div style={{...PANEL, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '10px 34px 14px'}}>
+      <div style={{fontFamily: F2, fontWeight: 700, fontSize: 26, color: YEL, letterSpacing: 4}}>{c.label}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 4}}>
+        <Flag c={c.A} size={84} border={4} /><div style={{fontFamily: F1, fontSize: 52, color: '#fff'}}>{nm(c.A).toUpperCase()}</div>
+        <div style={{fontFamily: F1, fontSize: 60, color: INK, background: YEL, borderRadius: 16, padding: '0 16px', border: '3px solid #fff'}}>VS</div>
+        <div style={{fontFamily: F1, fontSize: 52, color: '#fff'}}>{nm(c.B).toUpperCase()}</div><Flag c={c.B} size={84} border={4} />
+      </div></div></div>;
+  if (c.kind === 'stamp') {
+    const u = outBack(clamp(lt / 0.25));
+    return <div style={{position: 'absolute', top: 70, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: o}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 22, ...PANEL, padding: '10px 26px', transform: `scale(${0.6 + 0.4 * u})`}}>
+        <Flag c={c.A} size={80} border={4} />
+        <div style={{fontFamily: F1, fontSize: 52, color: YEL}}>{c.sw}-{c.sl}{c.p ? ' (pen.)' : ''}</div>
+        <Flag c={c.B} size={80} border={4} style={{filter: 'grayscale(1) brightness(.8)'}} />
+        <div style={{fontFamily: F1, fontSize: 64, color: '#fff', background: '#e63946', border: '4px solid #fff', borderRadius: 14, padding: '0 18px', transform: `rotate(-6deg) scale(${1.8 - 0.8 * u})`}}>ELIMINADA</div>
+      </div></div>;
+  }
+  if (c.kind === 'grid' || c.kind === 'top16') {
+    const list: string[] = c.kind === 'grid' ? c.teams : c.teams16;
+    const cols = c.kind === 'grid' ? 16 : 8; const sz = c.kind === 'grid' ? 86 : 150;
+    const groups = c.kind === 'top16' ? [['LATINOAMÉRICA', 0, 8], ['EUROPA', 8, 14], ['NORTEAMÉRICA', 14, 16]] : null;
+    return <AbsoluteFill style={{background: `rgba(10,30,60,${0.72 * o})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: o}}>
+      <div style={{...PANEL, fontFamily: F1, fontSize: 80, color: YEL, padding: '4px 40px', transform: `scale(${inn})`}}>{c.kind === 'grid' ? c.title : 'LOS 16 MEJORES'}</div>
+      {groups ? <div style={{display: 'flex', flexDirection: 'column', gap: 16, marginTop: 22}}>
+        {groups.map(([g, a, b]: any) => <div key={g} style={{display: 'flex', alignItems: 'center', gap: 18}}>
+          <div style={{fontFamily: F1, fontSize: 34, color: '#fff', width: 320, textAlign: 'right', ...stroke(8)}}>{g}</div>
+          {list.slice(a, b).map((x, i) => {const u = outBack(clamp((lt - 0.2 - (a + i) * 0.06) / 0.3)); return <div key={x} style={{transform: `scale(${u})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            <Flag c={x} size={118} border={5} /><div style={{fontFamily: F1, fontSize: 22, color: '#fff', marginTop: 4, ...stroke(6)}}>{nm(x).toUpperCase()}</div></div>;})}
+        </div>)}
+      </div> :
+        <div style={{display: 'grid', gridTemplateColumns: `repeat(${cols}, ${sz}px)`, gap: 14, marginTop: 24}}>
+          {list.map((x, i) => {const u = outBack(clamp((lt - 0.15 - i * 0.025) / 0.3)); return <div key={x} style={{transform: `scale(${u})`}}><Flag c={x} size={sz} border={4} /></div>;})}
+        </div>}
+    </AbsoluteFill>;
+  }
+  if (c.kind === 'champ') {
+    const conf = Array.from({length: 90}, (_, i) => {
+      const x = (i * 211) % 1920, sp = 200 + (i * 37) % 220, y = ((lt * sp + i * 97) % 1250) - 120, r = (i * 53) % 360 + lt * 200;
+      return <rect key={i} x={x + Math.sin(lt * 3 + i) * 30} y={y} width={14} height={8} fill={[col(c.A), YEL, '#ffffff', '#5fb2f0'][i % 4]} transform={`rotate(${r} ${x} ${y})`} />;
+    });
+    return <AbsoluteFill style={{opacity: o}}>
+      <svg width={1920} height={1080} style={{position: 'absolute'}}>{conf}</svg>
+      <div style={{position: 'absolute', top: 130, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30, transform: `scale(${inn})`}}>
+        <Trophy size={230} /><div style={{transform: `translateY(${-Math.abs(Math.sin(lt * 5)) * 26}px)`}}><Flag c={c.A} size={250} border={10} /></div><Trophy size={230} />
+      </div>
+      <div style={{position: 'absolute', top: 470, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${outBack(clamp((lt - 0.2) / 0.4))})`}}>
+        <div style={{fontFamily: F1, fontSize: 170, color: '#fff', ...stroke(14), textShadow: '0 12px 0 rgba(0,0,0,.3)', lineHeight: 1}}>¡{nm(c.A).toUpperCase()}!</div>
+        <div style={{...PANEL, fontFamily: F1, fontSize: 64, color: YEL, padding: '2px 34px', marginTop: 10}}>CAMPEONA DEL MUNDO</div>
+      </div>
+    </AbsoluteFill>;
+  }
+  return null;
+};
+
+// ======================= CUADRO =======================
+const BR_ = D.bracket;
+const SW = 250, SH = 66;
+const Slot: React.FC<{c?: string; x: number; y: number; score?: number | null; win?: boolean; lose?: boolean; glow?: number}> = ({c, x, y, score, win, lose, glow = 0}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: SW, height: SH, borderRadius: 14, background: win ? YEL : INK,
+    border: `3px solid ${win ? '#fff' : 'rgba(255,255,255,.35)'}`, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', opacity: lose ? 0.4 : 1,
+    boxShadow: glow ? `0 0 ${30 * glow}px rgba(255,210,63,${glow})` : '0 6px 18px rgba(0,0,0,.4)'}}>
+    {c ? <><Flag c={c} size={46} border={2} /><div style={{fontFamily: ANTON, fontSize: 28, color: win ? INK : 'white', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden'}}>{nm(c).toUpperCase()}</div>
+      {score != null && <div style={{fontFamily: ANTON, fontSize: 34, color: win ? INK : YEL}}>{score}</div>}</> :
+      <div style={{fontFamily: ANTON, fontSize: 30, color: 'rgba(255,255,255,.35)', flex: 1, textAlign: 'center'}}>?</div>}
+  </div>
+);
+const Bracket: React.FC<{stage: number}> = ({stage}) => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  const title = ['OCTAVOS DE FINAL', 'CUARTOS DE FINAL', 'SEMIFINALES', 'LA GRAN FINAL'][stage];
+  // columnas: octavos (x 40 / 1630), cuartos (330 / 1340), semis (620 / 1050), final (835)
+  const colX = [[40, 1630], [330, 1340], [620, 1050]];
+  const ys16 = [150, 230, 340, 420, 560, 640, 750, 830];
+  const rounds = ['r16', 'qf', 'sf'];
+  const slots: JSX.Element[] = [];
+  const lines: JSX.Element[] = [];
+  const adv = ease(clamp((t - 0.4) / 0.6));
+  const ysFor = (r: number) => {let ys = ys16; for (let k = 0; k < r; k++) {const n: number[] = []; for (let i = 0; i < ys.length; i += 2) n.push((ys[i] + ys[i + 1]) / 2); ys = n;} return ys;};
+  for (let r = 0; r < 3; r++) {
+    const pairs = BR_[rounds[r]] as string[][]; const keys = BR_.keys[rounds[r]] as string[];
+    const half = pairs.length / 2;
+    pairs.forEach((p, mi) => {
+      const side = mi < half ? 0 : 1; const local = mi % half;
+      const ys = ysFor(r); const y0 = ys[local * 2], y1 = ys[local * 2 + 1];
+      const x = colX[r][side];
+      const shown = stage >= r; const played = stage > r;
+      p.forEach((c, k) => {
+        const y = k === 0 ? y0 : y1;
+        if (!shown) {slots.push(<Slot key={`${r}${mi}${k}`} x={x} y={y} />); return;}
+        let px = x, py = y, glow = 0;
+        if (stage === r && r > 0) {
+          // llega desde la ronda anterior
+          const pr = rounds[r - 1]; const ppairs = BR_[pr] as string[][]; const pk = BR_.keys[pr] as string[];
+          const pi = ppairs.findIndex(pp => pp.includes(c)); const ph = ppairs.length / 2; const ps = pi < ph ? 0 : 1; const pl = pi % ph;
+          const pys = ysFor(r - 1); const py0 = pys[pl * 2 + (ppairs[pi][0] === c ? 0 : 1)];
+          px = colX[r - 1][ps] + (x - colX[r - 1][ps]) * adv; py = py0 + (y - py0) * adv; glow = Math.sin(Math.PI * adv);
+        }
+        const key = keys[mi]; const win = played && BR_.win[key] === c; const lose = played && BR_.win[key] !== c;
+        const sc = played ? BR_.score[key][k] : null;
+        slots.push(<Slot key={`${r}${mi}${k}`} c={c} x={px} y={py} score={sc} win={win} lose={lose} glow={glow} />);
+      });
+      const hot = played; const cx2 = side === 0 ? x + SW : x; const nx = r < 2 ? colX[r + 1][side] + (side === 0 ? 0 : SW) : (side === 0 ? 835 : 835 + SW);
+      const ny = r < 2 ? (ysFor(r + 1)[Math.floor(local / 2) * 2 + (local % 2)] + SH / 2) : (side === 0 ? 470 + SH / 2 : 560 + SH / 2);
+      [y0, y1].forEach((yy, k) => lines.push(<path key={`l${r}${mi}${k}`} d={`M ${cx2} ${yy + SH / 2} H ${(cx2 + nx) / 2} V ${ny} H ${nx}`} fill="none" stroke={hot ? YEL : 'rgba(255,255,255,.3)'} strokeWidth={hot ? 5 : 3} />));
+    });
+  }
+  // final
+  ['AR', 'ES'].forEach((c, k) => {
+    const y = k === 0 ? 470 : 560;
+    if (stage < 3) {slots.push(<Slot key={`f${k}`} x={835} y={y} />); return;}
+    const pk = BR_.keys.sf[k]; const pys = [ (ysFor(2)[0]), (ysFor(2)[1]) ];
+    const sp = (BR_.sf as string[][])[k]; const py0 = pys[sp[0] === c ? 0 : 1]; const sx = colX[2][k];
+    slots.push(<Slot key={`f${k}`} c={c} x={sx + (835 - sx) * adv} y={py0 + (y - py0) * adv} glow={Math.sin(Math.PI * adv)} />);
+  });
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #2a8fd0 0%, #1a6aa8 55%, #0d3f73 100%)'}}>
+    <div style={{position: 'absolute', top: 24, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${outBack(clamp(t / 0.35))})`}}><div style={{...PANEL, fontFamily: ANTON, fontSize: 74, color: YEL, padding: '0 36px'}}>{title}</div></div>
+    <div style={{position: 'absolute', left: 960 - 80, top: 290, transform: `translateY(${Math.sin(t * 3) * 6}px)`}}><Trophy size={160} /></div>
+    <svg width={1920} height={1080} style={{position: 'absolute'}}>{lines}</svg>
+    {slots}
+  </AbsoluteFill>;
+};
+
+// ======================= PARTIDO =======================
+const X0 = 100, X1 = 1600, Y0 = 220, Y1 = 960, YM = 590, GH = 72, R = 22, RB = 9;
+const IP = 0, IH = 44, IB = 66, IC = 70, IM = 73, ISA = 74, ISB = 75, IPH = 76, ISL = 77, ICUT = 78, IDN = 79, ICAR = 80;
+const DORSAL = [1, 2, 4, 5, 3, 8, 6, 10, 7, 9, 11];
+const SEATS = Array.from({length: 26}, (_, i) => ({x: 440 + (i % 13) * 68 + (i < 13 ? 0 : 34), y: i < 13 ? 70 : 140}));
+const rnd = (s: number) => {const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x);};
+const Goals: React.FC<{rip: number[]}> = ({rip}) => {
+  const goal = (gx: number, s: number, r: number) => {
+    const back = gx - s * 34; const bulge = -s * r * 16;
+    return <g>
+      <path d={`M ${gx} ${YM - GH} L ${back} ${YM - GH + 4} Q ${back + bulge} ${YM} ${back} ${YM + GH - 4} L ${gx} ${YM + GH} Z`} fill="url(#net)" stroke="#e8e8e8" strokeWidth={3} />
+      <line x1={gx} y1={YM - GH} x2={gx} y2={YM + GH} stroke="rgba(255,255,255,.9)" strokeWidth={3} />
+      <circle cx={gx} cy={YM - GH} r={6.5} fill="white" stroke="#888" strokeWidth={1.5} /><circle cx={gx} cy={YM + GH} r={6.5} fill="white" stroke="#888" strokeWidth={1.5} />
+    </g>;
+  };
+  return <g>{goal(X0, 1, rip[0])}{goal(X1, -1, rip[1])}</g>;
+};
+// cara sencilla en SVG (entrenadores y aficionados)
+const Face: React.FC<{r: number; mood: string; t: number}> = ({r, mood, t}) => {
+  const e = r * 0.28, ey = -r * 0.12, er = r * 0.13;
+  const blink = (Math.floor(t * 1.3) % 5 === 0 && (t * 1.3) % 1 < 0.12) ? 0.15 : 1;
+  const mouth = mood === 'happy' ? <path d={`M ${-r * 0.32} ${r * 0.18} Q 0 ${r * 0.62} ${r * 0.32} ${r * 0.18} Z`} fill="#3a0d0d" stroke="#111" strokeWidth={r * 0.05} />
+    : mood === 'sad' ? <path d={`M ${-r * 0.28} ${r * 0.42} Q 0 ${r * 0.12} ${r * 0.28} ${r * 0.42}`} fill="none" stroke="#111" strokeWidth={r * 0.08} strokeLinecap="round" />
+    : mood === 'shout' || mood === 'angry' ? <ellipse cx={0} cy={r * 0.32} rx={r * 0.2} ry={r * (0.16 + 0.08 * Math.abs(Math.sin(t * 14)))} fill="#3a0d0d" stroke="#111" strokeWidth={r * 0.05} />
+    : <path d={`M ${-r * 0.22} ${r * 0.3} L ${r * 0.22} ${r * 0.3}`} stroke="#111" strokeWidth={r * 0.08} strokeLinecap="round" />;
+  return <g>
+    {[-1, 1].map(s => <g key={s}><ellipse cx={s * e} cy={ey} rx={er * 1.25} ry={er * 1.25 * blink} fill="white" stroke="#111" strokeWidth={r * 0.04} />
+      <circle cx={s * e + (mood === 'sad' ? 0 : r * 0.03)} cy={ey + (mood === 'sad' ? r * 0.05 : 0)} r={er * 0.6 * blink} fill="#111" />
+      {(mood === 'angry' || mood === 'shout') && <line x1={s * e - s * er * 1.4} y1={ey - er * 2.1} x2={s * e + s * er * 0.6} y2={ey - er * 1.3} stroke="#111" strokeWidth={r * 0.08} strokeLinecap="round" />}
+      {mood === 'sad' && <line x1={s * e - s * er * 1.2} y1={ey - er * 1.4} x2={s * e + s * er * 0.8} y2={ey - er * 2.0} stroke="#111" strokeWidth={r * 0.07} strokeLinecap="round" />}
+    </g>)}
+    {mouth}
+    {mood === 'sad' && <path d={`M ${r * 0.42} ${-r * 0.05} q ${r * 0.08} ${r * 0.16} 0 ${r * 0.2} q ${-r * 0.08} ${-r * 0.04} 0 ${-r * 0.2}`} fill="#7fd0ff" />}
+  </g>;
+};
+const Token: React.FC<{c: string; i: number; head: number; carrier: boolean; kick: number; kang: number; dorsal: number; down: boolean; booked: string; fresh: number; t: number; lose: boolean}> =
+  ({c, i, head, carrier, kick, kang, dorsal, down, booked, fresh, t, lose}) => {
+  const gk = i % 11 === 0; const ring = gk ? '#ffb300' : col(c); const rd = dark(ring, 0.4);
+  const light = ring.toLowerCase() === '#f2f2f2' || ring.toLowerCase() === '#ffffff';
+  const kx = Math.cos(kang) * 4 * kick, ky = Math.sin(kang) * 4 * kick;
+  const body = <>
+    {carrier && <circle r={R + 9} fill="none" stroke="rgba(255,255,255,.75)" strokeWidth={2.5} />}
+    {fresh > 0 && <circle r={R + 8 + 4 * Math.sin(t * 9)} fill="none" stroke="#3ddc84" strokeWidth={3} opacity={fresh} />}
+    {kick > 0.02 && <circle r={R + 4 + 14 * (1 - kick)} fill="none" stroke="white" strokeWidth={3.5 * kick} opacity={kick} />}
+    <circle r={R + 3} fill={ring} stroke={light ? '#7a7a7a' : rd} strokeWidth={2} />
+    <image href={fu(c)} x={-(R - 3)} y={-(R - 3)} width={2 * (R - 3)} height={2 * (R - 3)} clipPath="url(#cpi)" preserveAspectRatio="xMidYMid slice" style={lose ? {filter: 'grayscale(.8) brightness(.8)'} : undefined} />
+    <circle r={R - 3} fill="none" stroke="white" strokeWidth={2} />
+    <path d={`M ${-R + 6} -4 A ${R - 6} ${R - 6} 0 0 1 4 ${-R + 6}`} fill="none" stroke="rgba(255,255,255,.45)" strokeWidth={3} strokeLinecap="round" />
+    {!down && <g transform={`rotate(${head})`}><path d={`M ${R + 3} -5 L ${R + 10} 0 L ${R + 3} 5 Z`} fill={light ? '#333' : 'white'} /></g>}
+    <g transform={`translate(${R * 0.72} ${R * 0.72})`}>
+      <circle r={8.5} fill={INK} stroke="white" strokeWidth={1.6} />
+      <text y={4} textAnchor="middle" fontFamily={ANTON} fontSize={11} fill="white">{dorsal}</text>
+    </g>
+    {booked && <rect x={-R * 0.95} y={-R * 1.05} width={9} height={12} rx={1.5} fill={booked === 'r' ? '#e63946' : '#ffd23f'} stroke="#111" strokeWidth={1} transform={`rotate(-12 ${-R * 0.9} ${-R})`} />}
+  </>;
+  if (down) return <g>
+    <g transform="scale(1 0.62) rotate(80)" opacity={0.95}>{body}</g>
+    {[0, 1, 2].map(q => {const a = t * 5 + q * 2.1; return <text key={q} x={Math.cos(a) * 20} y={-26 + Math.sin(a) * 6} fontSize={14} textAnchor="middle">⭐</text>;})}
+  </g>;
+  return <g transform={`translate(${kx} ${ky})`}>{body}</g>;
+};
+// entrenador en la banda: traje + cabeza con bandera y cara
+const Coach: React.FC<{c: string; mood: string; t: number; jump: number}> = ({c, mood, t, jump}) => {
+  const arms = mood === 'happy' ? -1 : mood === 'shout' ? Math.sin(t * 12) : mood === 'sad' ? 0.6 : 0.2;
+  return <g transform={`translate(0 ${-jump})`}>
+    <ellipse cx={0} cy={44 + jump} rx={26} ry={8} fill="rgba(0,0,0,.35)" />
+    <path d="M -24 40 Q -26 6 0 4 Q 26 6 24 40 Z" fill="#1d2433" stroke="#0b0f18" strokeWidth={2} />
+    <path d="M -5 6 L 0 26 L 5 6 Z" fill="#fff" /><path d="M -2 8 L 0 22 L 2 8 Z" fill={col(c)} />
+    {[-1, 1].map(s => {const up = s === 1 ? arms : (mood === 'happy' ? -1 : mood === 'sad' ? 0.6 : 0.1);
+      const ex = s * 30, ey = up < 0 ? -30 : up > 0.5 ? -22 : 20 - 30 * up; return <line key={s} x1={s * 20} y1={14} x2={ex} y2={ey} stroke="#1d2433" strokeWidth={9} strokeLinecap="round" />;})}
+    <g transform="translate(0 -20)">
+      <circle r={24} fill="#fff" />
+      <image href={fu(c)} x={-21} y={-21} width={42} height={42} clipPath="url(#cpc)" preserveAspectRatio="xMidYMid slice" />
+      <circle r={21} fill="none" stroke="#fff" strokeWidth={2.5} />
+      <Face r={21} mood={mood} t={t} />
+    </g>
+  </g>;
+};
+
+const MatchScene: React.FC<{k: string; t0: number}> = ({k, t0}) => {
+  const fr = useCurrentFrame(); const m = D.matches[k]; const FR = m.frames as number[][];
+  const f = Math.min(fr, FR.length - 1); const F = FR[f]; const P = FR[Math.max(0, f - 1)];
+  const t = f / FPS; const A = m.A, B = m.B; const team = (i: number) => (i < 11 ? A : B);
+  const minute = F[IM], sA = F[ISA], sB = F[ISB], ph = F[IPH], slow = F[ISL] / 100;
+  const goals = (m.goals as any[]); const realGoals = goals.filter(g => !g.nul);
+  const big = m.phase === 'sf' || m.phase === 'f';
+  const firstPost = FR.findIndex(x => x[IPH] === 4);
+  const winSide = m.win === A ? 0 : 1;
+  // ---- estado derivado ----
+  const dorsalOf = (i: number) => {let d = DORSAL[i % 11]; for (const s of m.subs as any[]) if (s.i === i && s.f <= f) d = s.inn; return d;};
+  const freshOf = (i: number) => {for (const s of m.subs as any[]) if (s.i === i && f >= s.f) {const nextG = realGoals.find(g => g.f > s.f); const end = nextG ? nextG.f + 60 : s.f + 400; if (f < end) return 0.9;} return 0;};
+  const bookedOf = (i: number) => {let b = ''; for (const x of m.fouls as any[]) if (x.by === i && x.f + 40 <= f) b = x.kind === 'r' ? 'r' : (x.kind === 'y' ? 'y' : b); return b;};
+  const isDown = (i: number) => ((F[IDN] >> i) & 1) === 1;
+  // ---- salida al campo (túnel) ----
+  const walk = (i: number, x: number, y: number): [number, number] => {
+    if (ph !== 0) return [x, y];
+    const d = (i % 11) * 0.07 + (i >= 11 ? 0.035 : 0); const u = ease(clamp((t - 0.25 - d) / 1.25));
+    const tx = 850 + (i >= 11 ? 26 : -26), ty = Y1 + 90;
+    return [tx + (x - tx) * u, ty + (y - ty) * u];
+  };
+  let shx = 0, shy = 0;
+  for (const g of realGoals) {const u = (f - g.f) / FPS; if (u >= 0 && u < 0.4) {const a = (1 - u / 0.4) * 7; shx += Math.sin(u * 90) * a; shy += Math.cos(u * 77) * a;}}
+  const tense = big && ph === 1 && minute >= 78;
+  if (tense) {shx += Math.sin(t * 31) * 1.2; shy += Math.cos(t * 27) * 1.2;}
+  const rip = [0, 0];
+  for (const g of goals) {const u = (f - g.f) / FPS; if (u >= 0 && u < 1.2) {const s = g.side === 0 ? 1 : 0; rip[s] = Math.max(rip[s], Math.exp(-u * 3.2) * Math.cos(u * 17));}}
+  for (const p of (m.pens || []) as any[]) {const u = (f - p.f) / FPS + 0.3; if (p.ok && u >= 0 && u < 1.2) rip[1] = Math.max(rip[1], Math.exp(-u * 3.2) * Math.cos(u * 17));}
+  const others = ['BR', 'AR', 'MX', 'ES', 'US', 'FR', 'DE', 'GB', 'UY', 'CO'].filter(c => c !== A && c !== B);
+  const fans = SEATS.map((_, i) => (i % 13 === 6 && i < 13) ? '' : i % 5 === 4 ? others[i % others.length] : (i % 2 === 0 ? A : B));
+  const danger = clamp(1 - (Math.min(Math.abs(F[IB] - X0), Math.abs(F[IB] - X1)) - 150) / 400);
+  const atk = Math.abs(F[IB] - X1) < Math.abs(F[IB] - X0) ? A : B;
+  const wavePos = big && (ph === 1 || ph === 3) ? ((t % 9) / 2.2) : -9;
+  const fanY = (c: string, i: number) => {
+    let y = Math.sin(t * 2.2 + i * 1.7) * 2.5;
+    if (ph === 1 && c === atk) y -= Math.abs(Math.sin(t * 7 + i)) * 7 * danger;
+    const wx = (SEATS[i].x - 440) / 900; const wd = Math.abs(wx - wavePos); if (wd < 0.12) y -= 26 * (1 - wd / 0.12);
+    for (const g of realGoals) {const u = (f - g.f) / FPS / 2.2; if (u >= 0 && u < 1) y -= Math.abs(Math.sin((f - g.f) / FPS * 11 + i)) * ((g.side === 0 ? A : B) === c ? 28 : 3) * (1 - u);}
+    if (ph === 4 && c === m.win) y -= Math.abs(Math.sin(t * 10 + i)) * 24;
+    return y;
+  };
+  // bengalas: humo del color del equipo que marca
+  const flares: JSX.Element[] = [];
+  for (const g of realGoals) {const u = (f - g.f) / FPS; if (u < 0 || u > 3.2) continue; const c = g.side === 0 ? A : B;
+    SEATS.forEach((s, i) => {if (fans[i] !== c || i % 3 !== 0) return;
+      for (let q = 0; q < 7; q++) {const a = (u * 0.9 + q * 0.14) % 1; const x = s.x + Math.sin(q * 3 + i + u * 2) * 18 * a; const y = s.y - 20 - a * 120;
+        flares.push(<circle key={`fl${g.f}-${i}-${q}`} cx={x} cy={y} r={10 + a * 26} fill={col(c)} opacity={0.32 * (1 - a) * clamp((3.2 - u) / 0.8)} />);}
+      flares.push(<circle key={`fs${g.f}-${i}`} cx={s.x + 14} cy={s.y - 24} r={5 + Math.sin(u * 40 + i) * 2} fill="#ffdf7a" opacity={clamp((3 - u) / 0.6)} />);
+    });}
+  const kickOf: Record<number, [number, number]> = {};
+  for (const kk of m.kicks as any[]) {const d = f - kk[0]; if (d >= 0 && d < 8) kickOf[kk[1]] = [1 - d / 8, kk[2] * Math.PI / 180];}
+  const carrier = ph === 1 && F[IB + 2] <= 12 ? F[ICAR] : -1;
+  const lose = (i: number) => ph === 4 && (i < 11 ? 0 : 1) !== winSide;
+  const hop = (i: number) => ph === 4 && (i < 11 ? 0 : 1) === winSide ? Math.abs(Math.sin(t * 9 + i * 1.3)) * 16 : 0;
+  // ---- entrenadores ----
+  const coachMood = (side: number) => {
+    const c = side === 0 ? A : B;
+    if (ph === 4) return c === m.win ? 'happy' : 'sad';
+    const lg = goals.filter(g => g.f <= f && f - g.f < 110).pop();
+    if (lg) return lg.nul ? ((lg.side === side) ? 'angry' : 'happy') : (lg.side === side ? 'happy' : 'sad');
+    const fo = (m.fouls as any[]).find(x => f >= x.f && f - x.f < 70); if (fo) return Math.floor(fo.by / 11) === side ? 'angry' : 'shout';
+    if (ph === 1 && danger > 0.6) return atk === c ? 'shout' : 'angry';
+    return 'idle';
+  };
+  const coachJump = (side: number) => coachMood(side) === 'happy' ? Math.abs(Math.sin(t * 9 + side)) * 18 : 0;
+  const bx = F[IB];
+  const coachX = [760 + clamp((bx - 850) * 0.12, -90, 90) + Math.sin(t * 0.7) * 10, 940 + clamp((bx - 850) * 0.12, -90, 90) + Math.sin(t * 0.8 + 1) * 10];
+  const world = (FF: number[], camx: number, camy: number, cz: number, ox = 0, oy = 0, replay = false) => {
+    const bz = FF[IB + 2]; const hidden = bz < 0;
+    const PF = replay ? FF : P;
+    const bsp = Math.hypot(FF[IB] - PF[IB], FF[IB + 1] - PF[IB + 1]) * FPS;
+    const trail: JSX.Element[] = [];
+    if (!replay && !hidden && bsp > 420 && !F[ICUT]) for (let q = 1; q <= 5; q++) {
+      const Q = FR[Math.max(0, f - q)]; if (Q[IB + 2] < 0 || Q[ICUT]) break;
+      trail.push(<circle key={q} cx={Q[IB]} cy={Q[IB + 1] - Math.max(0, Q[IB + 2]) * 0.5} r={RB * (1 - q * 0.12)} fill="white" opacity={0.28 * (1 - q / 6) * clamp((bsp - 420) / 400)} />);
+    }
+    const pos = (i: number): [number, number] => replay ? [FF[2 * i], FF[2 * i + 1]] : walk(i, FF[2 * i], FF[2 * i + 1]);
+    return <g transform={`translate(${960 + ox} ${540 + oy}) scale(${cz}) translate(${-camx} ${-camy})`}>
+      <rect x={-900} y={-700} width={3600} height={2500} fill="#16261a" />
+      <image href={staticFile('futbol/pitch3.jpg')} x={-200} y={-150} width={2100} height={1310} />
+      {m.wx === 'snow' && <rect x={X0 - 60} y={Y0 - 40} width={X1 - X0 + 120} height={Y1 - Y0 + 80} fill="rgba(255,255,255,.42)" />}
+      {m.wx === 'rain' && <rect x={X0 - 60} y={Y0 - 40} width={X1 - X0 + 120} height={Y1 - Y0 + 80} fill="url(#wet)" />}
+      <Goals rip={replay ? [0, 0] : rip} />
+      {[[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]].map(([x, y], i) => <g key={'cf' + i} transform={`translate(${x} ${y})`}>
+        <line x1={0} y1={0} x2={0} y2={-30} stroke="#fff" strokeWidth={2.5} /><path d={`M 0 -30 L ${16 + Math.sin(t * 6 + i) * 3} -24 L 0 -18 Z`} fill={YEL} stroke="#000" strokeWidth={0.8} /></g>)}
+      {!replay && fans.map((c, i) => c ? <g key={i} transform={`translate(${SEATS[i].x} ${SEATS[i].y - 8 + fanY(c, i)})`}>
+        <ellipse cx={0} cy={26 - fanY(c, i)} rx={16} ry={5} fill="rgba(0,0,0,.35)" />
+        <image href={fu(c)} x={-19} y={-19} width={38} height={38} clipPath="url(#cpf)" preserveAspectRatio="xMidYMid slice" />
+        <circle r={19} fill="none" stroke="white" strokeWidth={2.5} />
+        <circle cx={-6} cy={-3} r={3.2} fill="white" /><circle cx={6} cy={-3} r={3.2} fill="white" /><circle cx={-6} cy={-3} r={1.6} fill="#111" /><circle cx={6} cy={-3} r={1.6} fill="#111" />
+        {i % 3 === 0 && <g transform={`rotate(${Math.sin(t * 6 + i) * 16}) translate(14 -30)`}><line x1={0} y1={0} x2={0} y2={22} stroke="#ddd" strokeWidth={2} /><rect x={0} y={0} width={18} height={12} fill={col(c)} stroke="#000" strokeWidth={0.8} /></g>}
+      </g> : null)}
+      {!replay && flares}
+      {/* banquillos */}
+      {!replay && [0, 1].map(s => <g key={'co' + s}>
+        <rect x={(s === 0 ? 650 : 900) - 40} y={Y1 + 34} width={150} height={20} rx={6} fill="rgba(0,0,0,.35)" />
+        <g transform={`translate(${coachX[s]} ${Y1 + 62})`}><Coach c={s === 0 ? A : B} mood={coachMood(s)} t={t + s} jump={coachJump(s)} /></g></g>)}
+      {Array.from({length: 22}).map((_, i) => {const [x, y] = pos(i); return x < -5000 ? null : <ellipse key={'s' + i} cx={x + 3} cy={y + 6} rx={R + 2} ry={(R + 2) * 0.62} fill="rgba(0,0,0,.25)" />;})}
+      {Array.from({length: 22}).map((_, i) => {
+        const [x, y] = pos(i);
+        if (x < -5000) {
+          // expulsado: se desvanece donde estaba
+          const pf = FR.slice(Math.max(0, f - 40), f).reverse().find(q => q[2 * i] > -5000);
+          if (!pf || replay) return null; const back = f - FR.lastIndexOf(pf, f); const o = clamp(1 - back / 40);
+          return <g key={i} transform={`translate(${pf[2 * i]} ${pf[2 * i + 1] + back * 1.5})`} opacity={o}><Token c={team(i)} i={i} head={90} carrier={false} kick={0} kang={0} dorsal={dorsalOf(i)} down={false} booked="r" fresh={0} t={t} lose={true} /></g>;
+        }
+        const kk = replay ? undefined : kickOf[i];
+        return <g key={i} transform={`translate(${x} ${y - (replay ? 0 : hop(i))})`}>
+          <Token c={team(i)} i={i} head={FF[IH + i]} carrier={!replay && i === carrier} kick={kk ? kk[0] : 0} kang={kk ? kk[1] : 0} dorsal={dorsalOf(i)}
+            down={((FF[IDN] >> i) & 1) === 1} booked={bookedOf(i)} fresh={replay ? 0 : freshOf(i)} t={t} lose={!replay && lose(i)} /></g>;})}
+      {trail}
+      {!hidden && <>
+        <ellipse cx={FF[IB] + bz * 0.3} cy={FF[IB + 1] + 4 + bz * 0.15} rx={RB * (1 - bz / 300)} ry={RB * 0.65 * (1 - bz / 300)} fill={`rgba(0,0,0,${Math.max(0.1, 0.35 - bz / 400)})`} />
+        <g transform={`translate(${FF[IB]} ${FF[IB + 1] - bz * 0.5}) scale(${1 + Math.min(bz, 120) / 300}) rotate(${FF[IB + 3]})`}>
+          <circle r={RB} fill={m.wx === 'snow' ? '#ff8a1f' : 'white'} stroke="#1a1a1a" strokeWidth={1.6} />
+          <polygon points="0,-3.4 3.2,-1 2,2.8 -2,2.8 -3.2,-1" fill="#1a1a1a" />
+          <path d="M 0 -3.4 L 0 -8.6 M 3.2 -1 L 8.2 -2.6 M 2 2.8 L 5 7 M -2 2.8 L -5 7 M -3.2 -1 L -8.2 -2.6" stroke="#1a1a1a" strokeWidth={1.1} />
+        </g></>}
+    </g>;
+  };
+  const defs = <defs><clipPath id="cpi"><circle r={R - 3} /></clipPath><clipPath id="cpf"><circle r={19} /></clipPath><clipPath id="cpc"><circle r={21} /></clipPath>
+    <pattern id="net" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="rgba(255,255,255,.08)" /><path d="M0 0 L8 8 M8 0 L0 8" stroke="rgba(255,255,255,.55)" strokeWidth="1" /></pattern>
+    <linearGradient id="wet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="rgba(40,70,110,.35)" /><stop offset=".5" stopColor="rgba(160,200,255,.12)" /><stop offset="1" stopColor="rgba(40,70,110,.35)" /></linearGradient></defs>;
+  // ---- VAR: repetición con la línea ----
+  const vr = (m.var as any[]).find(v => ph === 5 && v.f_pass < f);
+  let mainCam = [F[IC], F[IC + 1], F[IC + 2] / 1000];
+  let worldFrame = F; let replayMode = false; let varUI = null;
+  if (vr) {
+    let s0 = f; while (s0 > 0 && FR[s0 - 1][IPH] === 5) s0--; const vt = (f - s0) / FPS; const vd = 4.2 / 0.95;
+    replayMode = vt > 0.55 && vt < vd - 0.2;
+    const ru = clamp((vt - 0.55) / 1.6); const rf = Math.round(vr.f_pass - 36 + 36 * ease(ru)); worldFrame = FR[Math.max(0, rf)];
+    mainCam = [clamp((vr.line + vr.atk) / 2, -200 + 960 / 2.2, 1900 - 960 / 2.2), clamp(worldFrame[2 * vr.pl + 1], -150 + 540 / 2.2, 1160 - 540 / 2.2), 2.2];
+    const lineOn = clamp((vt - 2.2) / 0.3), stamp = clamp((vt - 2.8) / 0.2);
+    const toX = (x: number) => 960 + (x - mainCam[0]) * mainCam[2];
+    varUI = <>
+      <div style={{position: 'absolute', inset: 0, background: replayMode ? 'rgba(10,20,60,.18)' : 'rgba(10,20,60,.35)'}} />
+      {replayMode && <svg width={1920} height={1080} style={{position: 'absolute'}}>
+        <line x1={toX(vr.line)} y1={0} x2={toX(vr.line)} y2={1080 * lineOn} stroke="#3db7ff" strokeWidth={6} />
+        <line x1={toX(vr.atk)} y1={1080} x2={toX(vr.atk)} y2={1080 * (1 - lineOn)} stroke="#ff3b3b" strokeWidth={6} />
+        {lineOn > 0.99 && <rect x={Math.min(toX(vr.line), toX(vr.atk))} y={0} width={Math.abs(toX(vr.atk) - toX(vr.line))} height={1080} fill="rgba(255,59,59,.18)" />}
+      </svg>}
+      <div style={{position: 'absolute', top: 30, right: 36, display: 'flex', alignItems: 'center', gap: 12, background: '#0a1440', border: '4px solid #fff', borderRadius: 16, padding: '6px 20px', boxShadow: '0 8px 0 rgba(0,0,0,.3)'}}>
+        <div style={{width: 18, height: 18, borderRadius: 9, background: '#ff3b3b', opacity: Math.sin(t * 8) > 0 ? 1 : 0.3}} />
+        <div style={{fontFamily: ANTON, fontSize: 40, color: '#fff'}}>REVISIÓN VAR</div></div>
+      {replayMode && <div style={{position: 'absolute', top: 30, left: 36, fontFamily: ANTON, fontSize: 34, color: '#fff', background: 'rgba(0,0,0,.5)', borderRadius: 12, padding: '4px 16px'}}>REPETICIÓN</div>}
+      {stamp > 0 && <div style={{position: 'absolute', top: 380, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${outBack(stamp)}) rotate(-5deg)`}}>
+        <div style={{fontFamily: ANTON, fontSize: 120, color: '#fff', background: '#e63946', border: '6px solid #fff', borderRadius: 18, padding: '0 34px', boxShadow: '0 12px 0 rgba(0,0,0,.3)'}}>GOL ANULADO</div>
+        <div style={{fontFamily: ANTON, fontSize: 52, color: INK, background: YEL, border: '4px solid #fff', borderRadius: 14, padding: '0 22px', marginTop: 12}}>FUERA DE JUEGO</div></div>}
+    </>;
+  }
+  const cz = mainCam[2];
+  const svgWorld = <svg width={1920} height={1080} style={{position: 'absolute'}}>{defs}{world(replayMode ? worldFrame : F, mainCam[0], mainCam[1], cz, shx, shy, replayMode)}</svg>;
+  // ---- clima y luz (pantalla) ----
+  const weather: JSX.Element[] = [];
+  if (m.wx === 'rain') {
+    const drops = Array.from({length: 130}, (_, i) => {const x = (rnd(i) * 2200 + t * 380) % 2200 - 140; const y = (rnd(i + 99) * 1180 + t * (1300 + rnd(i + 7) * 500)) % 1180 - 50;
+      return <line key={i} x1={x} y1={y} x2={x - 9} y2={y + 34} stroke="rgba(210,225,255,.45)" strokeWidth={1.6} />;});
+    weather.push(<div key="rt" style={{position: 'absolute', inset: 0, background: 'rgba(30,50,90,.22)'}} />, <svg key="rd" width={1920} height={1080} style={{position: 'absolute'}}>{drops}</svg>);
+  }
+  if (m.wx === 'snow') {
+    const fl = Array.from({length: 220}, (_, i) => {const x = (rnd(i) * 2000 + Math.sin(t * 0.8 + i) * 40) % 2000; const y = (rnd(i + 50) * 1150 + t * (70 + rnd(i + 3) * 90)) % 1150 - 30;
+      return <circle key={i} cx={x} cy={y} r={2 + rnd(i + 9) * 4} fill="rgba(255,255,255,.9)" />;});
+    weather.push(<div key="st" style={{position: 'absolute', inset: 0, background: 'rgba(225,235,255,.22)'}} />, <svg key="sf" width={1920} height={1080} style={{position: 'absolute'}}>{fl}</svg>);
+  }
+  if (m.wx === 'fog') {
+    weather.push(<div key="fg" style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at ${50 + 20 * Math.sin(t * 0.25)}% 45%, rgba(235,238,242,.18) 0%, rgba(225,230,236,.55) 55%, rgba(215,222,230,.78) 100%)`}} />);
+    weather.push(<div key="fg2" style={{position: 'absolute', inset: 0, background: `linear-gradient(90deg, rgba(240,242,245,0) ${(t * 6) % 100 - 30}%, rgba(240,242,245,.35) ${(t * 6) % 100}%, rgba(240,242,245,0) ${(t * 6) % 100 + 30}%)`}} />);
+  }
+  if (m.night) weather.push(<div key="nt" style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,5,25,.55) 100%)'}} />,
+    ...[[0, 0], [1, 0]].map(([s], q) => <div key={'fl' + q} style={{position: 'absolute', top: -200, [s ? 'right' : 'left']: -200, width: 700, height: 700, borderRadius: 350, background: 'radial-gradient(circle, rgba(255,250,220,.35) 0%, rgba(255,250,220,0) 70%)'}} />));
+  if (tense) {const pulse = Math.pow(Math.abs(Math.sin(t * Math.PI * 1.25)), 6);
+    weather.push(<div key="hb" style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(200,0,20,${0.18 + 0.3 * pulse}) 100%)`}} />);}
+  // ---- HUD ----
+  const lastG = realGoals.filter(g => g.f <= f).pop(); const pop = lastG ? 1 + 0.35 * clamp(1 - (f - lastG.f) / 10) : 1;
+  const clock = ph === 0 || ph === 8 ? "0'" : minute > 90 ? `${minute}' PR` : `${minute}'`;
+  const pens = (m.pens || []) as any[];
+  const scoreboard = <div style={{position: 'absolute', left: 36, top: 30, display: 'flex', alignItems: 'stretch', borderRadius: 18, overflow: 'hidden', border: '4px solid #fff', boxShadow: '0 10px 0 rgba(0,0,0,.3)', transform: tense ? `translate(${Math.sin(t * 40) * 1.5}px, 0)` : undefined}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 12, background: INK, padding: '8px 16px'}}>
+      <Flag c={A} size={44} border={2} /><div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{nm(A).slice(0, 3).toUpperCase()}</div>
+      <div style={{fontFamily: ANTON, fontSize: 44, color: INK, background: YEL, borderRadius: 8, padding: '0 14px', margin: '0 4px', transform: `scale(${pop})`}}>{sA} - {sB}</div>
+      <div style={{fontFamily: ANTON, fontSize: 36, color: 'white'}}>{nm(B).slice(0, 3).toUpperCase()}</div><Flag c={B} size={44} border={2} />
+    </div>
+    <div style={{fontFamily: ANTON, fontSize: 32, color: 'white', background: ph === 6 ? '#0a7a3a' : minute > 90 ? '#7b2cbf' : '#e63946', display: 'flex', alignItems: 'center', padding: '0 16px', minWidth: 90, justifyContent: 'center'}}>{ph === 6 ? 'PENALTIS' : clock}</div>
+  </div>;
+  const wxBadge = m.wx === 'fog' ? '🌫 NIEBLA · QUITO 2.850 m' : m.wx === 'rain' ? '🌧 LLUVIA' : m.wx === 'snow' ? '❄ NIEVE' : m.night ? '🌙 NOCHE' : '';
+  const tag = <div style={{position: 'absolute', right: 36, top: 32, display: 'flex', gap: 10, alignItems: 'center'}}>
+    {wxBadge && <div style={{fontFamily: ANTON, fontSize: 26, color: INK, background: '#fff', padding: '4px 14px', borderRadius: 12, border: '3px solid #fff'}}>{wxBadge}</div>}
+    <div style={{fontFamily: ANTON, fontSize: 30, color: tense ? '#fff' : YEL, background: tense ? `rgba(230,57,70,${0.75 + 0.25 * Math.sin(t * 8)})` : INK, padding: '4px 18px', borderRadius: 14, letterSpacing: 1, border: '3px solid #fff', boxShadow: '0 6px 0 rgba(0,0,0,.3)'}}>{m.label}</div></div>;
+  const mw = 300, mh = 150, ms = mw / 1500; const vw = 1920 / cz, vh = 1080 / cz;
+  const minimap = (ph >= 1 && ph <= 3) || ph === 7 ? <div style={{position: 'absolute', right: 30, bottom: 30, width: mw + 12, height: mh + 12, background: 'rgba(11,16,34,.8)', borderRadius: 12, padding: 6, opacity: 1 - slow}}>
+    <svg width={mw} height={mh}><rect x={0} y={0} width={mw} height={mh} fill="#2f7d3b" stroke="white" strokeWidth={1.5} />
+      <line x1={mw / 2} y1={0} x2={mw / 2} y2={mh} stroke="white" strokeWidth={1} /><circle cx={mw / 2} cy={mh / 2} r={19} fill="none" stroke="white" strokeWidth={1} />
+      <rect x={(mainCam[0] - vw / 2 - X0) * ms} y={(mainCam[1] - vh / 2 - Y0) * ms} width={vw * ms} height={vh * ms} fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.7)" strokeWidth={1} />
+      {Array.from({length: 22}).map((_, i) => F[2 * i] < -5000 ? null : <circle key={i} cx={(F[2 * i] - X0) * ms} cy={(F[2 * i + 1] - Y0) * ms} r={3.6} fill={i % 11 === 0 ? '#ffb300' : col(team(i))} stroke="#000" strokeWidth={0.8} />)}
+      {F[IB + 2] >= 0 && <circle cx={(F[IB] - X0) * ms} cy={(F[IB + 1] - Y0) * ms} r={3} fill="white" stroke="#000" strokeWidth={1} />}</svg></div> : null;
+  // gol
+  let gol = null;
+  for (const g of goals) {const u = (f - g.f) / FPS / (g.nul ? 1.3 : 1.9); if (u >= 0 && u < 1) {
+    const c = g.side === 0 ? A : B; const inn = outBack(clamp(u / 0.12)); const o = clamp((1 - u) * 6);
+    gol = <><div style={{position: 'absolute', top: 300, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26, opacity: o, transform: `scale(${inn}) rotate(${-3 + 2 * Math.sin(u * 26)}deg)`}}>
+      <Flag c={c} size={150} border={7} /><div style={{fontFamily: ANTON, fontSize: 210, color: YEL, ...stroke(16), textShadow: '0 12px 0 rgba(0,0,0,.35)'}}>¡GOOOL!</div></div>
+      {!g.nul && <div style={{position: 'absolute', left: 0, bottom: 150, display: 'flex', alignItems: 'stretch', transform: `translateX(${(1 - ease(clamp(u / 0.15))) * -900}px)`, opacity: o}}>
+        <div style={{background: col(c), width: 26}} /><div style={{background: INK, padding: '12px 30px', display: 'flex', alignItems: 'center', gap: 18}}>
+          <Flag c={c} size={60} border={3} /><div style={{fontFamily: ANTON, fontSize: 50, color: 'white'}}>GOL DE {nm(c).toUpperCase()}</div><div style={{fontFamily: ANTON, fontSize: 50, color: YEL}}>{g.m}'</div>
+          <div style={{fontFamily: ANTON, fontSize: 34, color: INK, background: '#fff', borderRadius: 10, padding: '0 12px'}}>#{dorsalOf(g.pl)}</div></div></div>}</>;
+  }}
+  // cámara del míster tras un gol
+  let pip = null;
+  for (const g of realGoals) {const u = (f - g.f) / FPS; if (u > 0.5 && u < 2.6) {
+    const s = g.side; const a = clamp(Math.min((u - 0.5) / 0.2, (2.6 - u) / 0.2));
+    pip = <div style={{position: 'absolute', left: 40, bottom: 260, opacity: a, transform: `scale(${0.8 + 0.2 * a})`}}>
+      <div style={{width: 230, height: 230, borderRadius: 115, border: '6px solid #fff', overflow: 'hidden', background: `radial-gradient(circle, ${col(s === 0 ? A : B)} 0%, ${INK} 85%)`, boxShadow: '0 10px 0 rgba(0,0,0,.3)'}}>
+        <svg width={230} height={230}><defs><clipPath id="cpp"><circle r={70} /></clipPath></defs><g transform={`translate(115 ${150 - Math.abs(Math.sin(u * 9)) * 14})`} >
+          <path d="M -80 120 Q -80 40 0 34 Q 80 40 80 120 Z" fill="#1d2433" />
+          <g transform="translate(0 -30)"><circle r={74} fill="#fff" /><image href={fu(s === 0 ? A : B)} x={-70} y={-70} width={140} height={140} clipPath="url(#cpp)" preserveAspectRatio="xMidYMid slice" /><Face r={70} mood="happy" t={t} /></g></g></svg></div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: -18, display: 'flex', justifyContent: 'center'}}><div style={{fontFamily: ANTON, fontSize: 26, color: INK, background: YEL, borderRadius: 10, padding: '0 14px', border: '3px solid #fff'}}>EL MÍSTER</div></div>
+    </div>;
+  }}
+  // minuto (vuelta al centro): fundido corto + cartel
+  let mincard = null, fade = 0;
+  if (ph === 3) {
+    let s0 = f; while (s0 > 0 && FR[s0 - 1][IPH] === 3) s0--; let s1 = f; while (s1 < FR.length - 1 && FR[s1 + 1][IPH] === 3) s1++;
+    const cutF = FR.slice(s0, s1 + 1).findIndex(x => x[ICUT] === 1) + s0;
+    fade = clamp(1 - Math.abs(f - cutF) / 5);
+    const a = clamp(Math.min((f - s0) / 5, (s1 - f) / 5));
+    mincard = <div style={{position: 'absolute', top: 400, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: a}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, background: INK, border: '4px solid #fff', borderRadius: 22, padding: '6px 30px', boxShadow: '0 10px 0 rgba(0,0,0,.3)', transform: `scale(${outBack(clamp((f - s0) / 8))})`}}>
+        <div style={{fontFamily: ANTON, fontSize: 34, color: '#fff'}}>MINUTO</div>
+        <div style={{fontFamily: ANTON, fontSize: 84, color: YEL, lineHeight: 1}}>{Math.round(F[IM])}'</div></div></div>;
+  }
+  if (ph === 6 && F[ICUT]) fade = 1;
+  for (let q = 1; q <= 4; q++) if (ph === 6 && FR[Math.max(0, f - q)][ICUT]) fade = Math.max(fade, 1 - q / 5);
+  for (let q = 1; q <= 4; q++) if (ph === 6 && FR[Math.min(FR.length - 1, f + q)][ICUT]) fade = Math.max(fade, 1 - q / 5);
+  // córner, falta, tarjeta, lesión, cambio
+  const pill = (txt: string, bg: string, fg: string, u: number, top = 150) => <div style={{position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp((1 - u) * 5)}}>
+    <div style={{fontFamily: ANTON, fontSize: 70, color: fg, background: bg, border: '4px solid #fff', borderRadius: 20, padding: '0 34px', boxShadow: '0 10px 0 rgba(0,0,0,.3)', transform: `scale(${outBack(clamp(u / 0.12))}) rotate(-3deg)`}}>{txt}</div></div>;
+  const banners: JSX.Element[] = [];
+  for (const mk of (m.marks || []) as any[]) {if (mk[0] !== 'corner') continue; const u = (f - mk[1]) / FPS / 1.5; if (u >= 0 && u < 1) banners.push(<React.Fragment key={'c' + mk[1]}>{pill('¡CÓRNER!', YEL, INK, u)}</React.Fragment>);}
+  for (const x of m.fouls as any[]) {
+    const u0 = (f - x.f) / FPS; if (u0 < 0 || u0 > 2.6) continue;
+    if (u0 < 0.9) banners.push(<React.Fragment key={'fo' + x.f}>{pill('¡FALTA!', '#fff', INK, u0 / 0.9)}</React.Fragment>);
+    const c = team(x.by); const cu = (u0 - 0.6) / 1.9;
+    if (x.kind !== 'inj' && cu >= 0 && cu < 1) {
+      const red = x.kind === 'r';
+      banners.push(<div key={'cd' + x.f} style={{position: 'absolute', top: 230, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp((1 - cu) * 6)}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 22, ...PANEL, padding: '12px 30px', transform: `scale(${outBack(clamp(cu / 0.1))})`}}>
+          <div style={{width: 80, height: 112, borderRadius: 10, background: red ? '#e63946' : '#ffd23f', border: '4px solid #fff', transform: `rotate(${-10 + 6 * Math.sin(cu * 20)}deg)`, boxShadow: '0 6px 0 rgba(0,0,0,.3)'}} />
+          <div><div style={{fontFamily: ANTON, fontSize: 64, color: red ? '#ff6b6b' : YEL, lineHeight: 1}}>{red ? '¡ROJA DIRECTA!' : 'AMARILLA'}</div>
+            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: 6}}><Flag c={c} size={46} border={3} /><div style={{fontFamily: ANTON, fontSize: 36, color: '#fff'}}>{nm(c).toUpperCase()} · #{dorsalOf(x.by)}</div></div>
+            {red && <div style={{fontFamily: F2, fontWeight: 700, fontSize: 26, color: '#fff', marginTop: 4}}>Se queda con 10</div>}</div></div></div>);
+    }
+    if (x.kind === 'inj') {
+      const iu = (u0 - 0.5) / 2.0;
+      if (iu >= 0 && iu < 1) banners.push(<React.Fragment key={'in' + x.f}>{pill('✚ LESIÓN', '#e63946', '#fff', iu, 230)}</React.Fragment>);
+    }
+  }
+  // camilla sobre el césped (lesión)
+  const stretcher: JSX.Element[] = [];
+  for (const x of m.fouls as any[]) {if (x.kind !== 'inj') continue; const u = (f - x.f) / FPS; if (u < 0.4 || u > 2.6) continue;
+    const vic = FR[Math.min(FR.length - 1, x.f + 2)]; const px = vic[2 * x.on], py = vic[2 * x.on + 1];
+    const k2 = clamp((u - 0.4) / 1.0); const sx = px, sy = Y1 + 60 + (py - 20 - (Y1 + 60)) * ease(k2);
+    stretcher.push(<g key={'st' + x.f} transform={`translate(${sx} ${sy})`}><rect x={-34} y={-10} width={68} height={20} rx={4} fill="#fff" stroke="#c22" strokeWidth={3} />
+      <path d="M -5 -6 h10 M 0 -11 v10" stroke="#e63946" strokeWidth={4} transform="translate(0 6)" />
+      {[-46, 46].map(dx => <g key={dx} transform={`translate(${dx} 0)`}><circle r={13} fill="#fff" stroke="#e63946" strokeWidth={3} /><path d="M -5 0 h10 M 0 -5 v10" stroke="#e63946" strokeWidth={3} /></g>)}</g>);}
+  const stretcherSvg = stretcher.length ? <svg width={1920} height={1080} style={{position: 'absolute'}}><g transform={`translate(${960 + shx} ${540 + shy}) scale(${cz}) translate(${-mainCam[0]} ${-mainCam[1]})`}>{stretcher}</g></svg> : null;
+  for (const s of m.subs as any[]) {const u = (f - s.f) / FPS / 2.4; if (u < 0 || u >= 1) continue; const c = team(s.i);
+    banners.push(<div key={'sb' + s.f} style={{position: 'absolute', top: 170, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: clamp((1 - u) * 6)}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, ...PANEL, padding: '10px 28px', transform: `scale(${outBack(clamp(u / 0.1))})`}}>
+        <Flag c={c} size={56} border={3} /><div style={{fontFamily: ANTON, fontSize: 46, color: '#fff'}}>CAMBIO</div>
+        <div style={{fontFamily: ANTON, fontSize: 46, color: '#ff6b6b'}}>▼ {s.out}</div><div style={{fontFamily: ANTON, fontSize: 46, color: '#3ddc84'}}>▲ {s.inn}</div></div></div>);}
+  // prórroga / penaltis
+  for (const c of m.cards as any[]) {const u = (f - c.f) / FPS / 1.9; if (u < 0 || u >= 1) continue;
+    banners.push(<div key={'k' + c.f} style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center', opacity: clamp((1 - u) * 5), transform: `scale(${outBack(clamp(u / 0.15))})`}}>
+      <div style={{fontFamily: ANTON, fontSize: 160, color: YEL, ...stroke(14), textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{c.kind === 'et' ? '¡PRÓRROGA!' : '¡PENALTIS!'}</div>
+      <div style={{display: 'inline-block', fontFamily: ANTON, fontSize: 40, color: INK, background: YEL, borderRadius: 12, padding: '4px 22px', border: '3px solid #fff'}}>{nm(A).toUpperCase()} {sA} - {sB} {nm(B).toUpperCase()}</div></div>);}
+  let penHud = null;
+  if (ph === 6 || (ph === 4 && pens.length)) {
+    const done = pens.filter(p => p.f <= f);
+    const row = (side: number) => {const arr = pens.filter(p => p.side === side); const n = Math.max(5, arr.length);
+      return <div style={{display: 'flex', alignItems: 'center', gap: 10}}><Flag c={side === 0 ? A : B} size={44} border={2} />
+        {Array.from({length: n}).map((_, q) => {const p = arr[q]; const sh = p && p.f <= f;
+          return <div key={q} style={{width: 34, height: 34, borderRadius: 17, border: '3px solid #fff', background: !sh ? 'rgba(255,255,255,.15)' : p.ok ? '#2fbf63' : '#e63946', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: 22, color: '#fff'}}>{sh ? (p.ok ? '✓' : '✕') : ''}</div>;})}</div>;};
+    penHud = <div style={{position: 'absolute', top: 120, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+      <div style={{...PANEL, padding: '12px 24px', display: 'flex', flexDirection: 'column', gap: 10}}>{row(0)}{row(1)}</div></div>;
+    const last = done[done.length - 1];
+    if (last && (f - last.f) / FPS < 1.1 && ph === 6) banners.push(<React.Fragment key={'pr' + last.f}>{pill(last.ok ? '¡GOL!' : '¡PARADA!', last.ok ? '#2fbf63' : '#e63946', '#fff', (f - last.f) / FPS / 1.1, 330)}</React.Fragment>);
+  }
+  // final del partido
+  let post = null; let confetti = null;
+  if (ph === 4) {const t4 = (f - firstPost) / FPS; const u = outBack(clamp(t4 / 0.35)); const Wn = m.win; const pr = m.pen_res;
+    post = <div style={{position: 'absolute', top: 320, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${u})`}}>
+      <div style={{fontFamily: ANTON, fontSize: 64, color: 'white', ...stroke(10)}}>FINAL DEL PARTIDO</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 30}}>
+        <Flag c={A} size={120} border={6} style={{filter: Wn === A ? 'none' : 'grayscale(1) brightness(.7)'}} />
+        <div style={{fontFamily: ANTON, fontSize: 150, color: YEL, ...stroke(14), textShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{sA} - {sB}</div>
+        <Flag c={B} size={120} border={6} style={{filter: Wn === B ? 'none' : 'grayscale(1) brightness(.7)'}} /></div>
+      {pr && <div style={{fontFamily: ANTON, fontSize: 44, color: INK, background: YEL, borderRadius: 12, padding: '0 20px', border: '3px solid #fff'}}>PENALTIS {pr[0]} - {pr[1]}</div>}
+      <div style={{fontFamily: ANTON, fontSize: 46, color: '#fff', background: col(Wn), border: '4px solid #fff', borderRadius: 14, padding: '0 22px', marginTop: 10, ...stroke(6)}}>¡PASA {nm(Wn).toUpperCase()}!</div></div>;
+    const conf = Array.from({length: 70}, (_, i) => {const x = (i * 271) % 1920 + Math.sin(t4 * 3 + i) * 30, y = ((t4 * (220 + (i * 37) % 200) + i * 53) % 1200) - 120;
+      return <rect key={i} x={x} y={y} width={13} height={8} fill={[col(Wn), YEL, '#fff'][i % 3]} transform={`rotate(${i * 40 + t4 * 200} ${x} ${y})`} />;});
+    confetti = <svg width={1920} height={1080} style={{position: 'absolute'}}>{conf}</svg>;
+  }
+  // salida al campo / himnos
+  let intro = null;
+  if (ph === 0) {const u = outBack(clamp((t - 0.2) / 0.35)), o = clamp((2.35 - t) / 0.3);
+    intro = <div style={{position: 'absolute', top: 120, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: o, transform: `scale(${u})`}}>
+      <div style={{fontFamily: ANTON, fontSize: 30, color: YEL, letterSpacing: 4, ...stroke(6)}}>{m.label}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, ...PANEL, padding: '12px 26px'}}>
+        <Flag c={A} size={74} border={3} /><div style={{fontFamily: ANTON, fontSize: 54, color: 'white'}}>{nm(A).toUpperCase()}</div>
+        <div style={{fontFamily: ANTON, fontSize: 54, color: INK, background: YEL, borderRadius: 12, padding: '0 12px', border: '3px solid #fff'}}>VS</div><div style={{fontFamily: ANTON, fontSize: 54, color: 'white'}}>{nm(B).toUpperCase()}</div><Flag c={B} size={74} border={3} /></div>
+      <div style={{fontFamily: F2, fontWeight: 700, fontSize: 28, color: '#fff', marginTop: 10, ...stroke(6)}}>Salen los jugadores...</div></div>;}
+  if (ph === 8) {const s0 = FR.findIndex(x => x[IPH] === 8); const lt = (f - s0) / FPS; const n8 = FR.filter(x => x[IPH] === 8).length / FPS; const c = lt < n8 / 2 ? A : B; const lu = (lt % (n8 / 2)) / (n8 / 2);
+    intro = <div style={{position: 'absolute', top: 90, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: clamp(Math.min(lu / 0.06, (1 - lu) / 0.06))}}>
+      <div style={{fontFamily: ANTON, fontSize: 34, color: '#fff', ...stroke(8), letterSpacing: 3}}>HIMNO NACIONAL</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 22, ...PANEL, padding: '10px 30px', marginTop: 6}}>
+        <div style={{transform: `rotate(${Math.sin(t * 2.5) * 4}deg) skewY(${Math.sin(t * 3) * 3}deg)`}}><Flag c={c} size={96} border={5} /></div>
+        <div style={{fontFamily: ANTON, fontSize: 70, color: '#fff'}}>{nm(c).toUpperCase()}</div><div style={{fontSize: 54}}>🎺</div></div></div>;}
+  const bars = slow > 0.02 ? <><div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 95 * slow, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 95 * slow, background: '#000'}} /></> : null;
+  return <AbsoluteFill style={{background: '#16261a', overflow: 'hidden'}}>
+    {svgWorld}{stretcherSvg}{weather}{confetti}{bars}
+    {ph !== 0 && ph !== 8 && !replayMode && scoreboard}{ph !== 0 && ph !== 8 && !vr && tag}{!replayMode && minimap}{penHud}{intro}{gol}{pip}{banners}{post}{mincard}{varUI}
+    {fade > 0 && <AbsoluteFill style={{background: '#fff', opacity: fade * 0.9}} />}
+  </AbsoluteFill>;
+};
+
+const Ask: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / FPS; const u = outBack(clamp(t / 0.3));
+  return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #2a8fd0 0%, #1a6aa8 55%, #0d3f73 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{transform: `scale(${u})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{fontFamily: F1, fontSize: 124, color: '#fff', ...stroke(14), lineHeight: 1.05, textAlign: 'center'}}>{D.ask[0]}</div>
+      <div style={{fontFamily: F1, fontSize: 124, color: YEL, ...stroke(14), lineHeight: 1.05, textAlign: 'center'}}>{D.ask[1]}</div>
+      <div style={{...PANEL, fontFamily: F2, fontWeight: 700, fontSize: 42, color: '#fff', marginTop: 26, padding: '6px 30px'}}>Te leo en comentarios ↓</div></div>
+  </AbsoluteFill>;
+};
+
+export const br6Frames = () => D.total as number;
+export const BR6: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  return <AbsoluteFill style={{background: INK}}>
+    {(D.scenes as any[]).map((s, i) => {
+      let el: JSX.Element | null = null;
+      if (s.kind === 'map') el = <MapScene t0={s.t0} />;
+      else if (s.kind === 'match') el = <MatchScene k={s.key} t0={s.t0} />;
+      else if (s.kind === 'bracket') el = <Bracket stage={s.stage} />;
+      else if (s.kind === 'ask') el = <Ask />;
+      return <Sequence key={i} from={s.f0} durationInFrames={s.nf}>{el}</Sequence>;
+    })}
+    {(D.scenes as any[]).some(s => s.kind === 'ask' && f >= s.f0) ? null : <Captions t={t} />}
+    {(D.scenes as any[]).map((s, k) => {
+      if (k === 0) return null; const prev = (D.scenes as any[])[k - 1]; if (prev.kind === s.kind && s.kind === 'map') return null;
+      // transición: fundido rápido con zoom (sin cortinillas)
+      const d = f - s.f0; if (d < -6 || d > 6) return null; const a = 1 - Math.abs(d) / 6;
+      return <AbsoluteFill key={'tr' + k} style={{background: '#fff', opacity: a * 0.85}} />;
+    })}
+  </AbsoluteFill>;
+};
