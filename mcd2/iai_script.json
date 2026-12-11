@@ -1,0 +1,1932 @@
+{
+"key": "iai",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Cuna de ChatGPT · DeepSeek prohibido en el gobierno",
+"say": "Estados Unidos: con restricciones. Aquí nacieron ChatGPT, Gemini y Claude... pero DeepSeek, prohibido en el gobierno."
+},
+{
+"c": "CA",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Canadá: con restricciones. DeepSeek, bloqueado en los móviles del gobierno."
+},
+{
+"c": "MX",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "México: disponible."
+},
+{
+"c": "GB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Reino Unido: sí. Aquí nació DeepMind, la de Google."
+},
+{
+"c": "IE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Irlanda: sin problema. Aquí tienen sus sedes europeas medio Silicon Valley."
+},
+{
+"c": "FR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Su propia IA: Mistral",
+"say": "Francia: adelante. Y tiene su propia IA: Mistral."
+},
+{
+"c": "ES",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "España: disponible. Y con la ley de IA europea, la primera del mundo."
+},
+{
+"c": "PT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Portugal: sí."
+},
+{
+"c": "AD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Andorra: sin problema."
+},
+{
+"c": "IT",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Bloqueó ChatGPT en 2023 y DeepSeek en 2025",
+"say": "Italia: con restricciones. Bloqueó ChatGPT un mes en 2023... y luego, DeepSeek."
+},
+{
+"c": "SM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "San Marino: adelante."
+},
+{
+"c": "MT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Malta: disponible."
+},
+{
+"c": "MC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Mónaco: sí."
+},
+{
+"c": "CH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Suiza: sin problema."
+},
+{
+"c": "LI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Liechtenstein: adelante."
+},
+{
+"c": "AT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Austria: disponible."
+},
+{
+"c": "DE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Alemania: sí."
+},
+{
+"c": "LU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Luxemburgo: sin problema."
+},
+{
+"c": "BE",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Bélgica: con restricciones. DeepSeek, fuera de los móviles del gobierno."
+},
+{
+"c": "NL",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Países Bajos: con restricciones. Los funcionarios, sin DeepSeek."
+},
+{
+"c": "DK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Dinamarca: adelante."
+},
+{
+"c": "NO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Noruega: disponible."
+},
+{
+"c": "SE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Suecia: sí."
+},
+{
+"c": "FI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Finlandia: sin problema."
+},
+{
+"c": "IS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Islandia: adelante."
+},
+{
+"c": "PL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Polonia: disponible."
+},
+{
+"c": "CZ",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Chequia: con restricciones. DeepSeek, fuera de la administración."
+},
+{
+"c": "SK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Eslovaquia: sí."
+},
+{
+"c": "HU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Hungría: sin problema."
+},
+{
+"c": "SI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Eslovenia: adelante."
+},
+{
+"c": "HR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Croacia: disponible."
+},
+{
+"c": "BA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bosnia: sí."
+},
+{
+"c": "RS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Serbia: sin problema."
+},
+{
+"c": "ME",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Montenegro: adelante."
+},
+{
+"c": "XK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kosovo: disponible."
+},
+{
+"c": "AL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Ministra virtual: Diella",
+"say": "Albania: sí. ¡Y tiene una ministra hecha con IA: Diella!"
+},
+{
+"c": "MK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Macedonia del Norte: sin problema."
+},
+{
+"c": "GR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Grecia: adelante."
+},
+{
+"c": "BG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bulgaria: disponible."
+},
+{
+"c": "RO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Rumanía: sí."
+},
+{
+"c": "MD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Moldavia: sin problema."
+},
+{
+"c": "UA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Ucrania: adelante."
+},
+{
+"c": "BY",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "ChatGPT y Claude no llegan",
+"say": "Bielorrusia: no disponible. Igual que Rusia."
+},
+{
+"c": "LT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Lituania: disponible."
+},
+{
+"c": "LV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Letonia: sí."
+},
+{
+"c": "EE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Estonia: sin problema. Uno de los países más digitales del mundo."
+},
+{
+"c": "RU",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "Usa su propia IA (GigaChat)",
+"say": "Rusia: no disponible. Las empresas no la ofrecen... y tiene su propia IA: GigaChat."
+},
+{
+"c": "CY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Chipre: adelante."
+},
+{
+"c": "TR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Turquía: disponible."
+},
+{
+"c": "CO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Colombia: sí."
+},
+{
+"c": "VE",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "ChatGPT y Claude no llegan",
+"say": "Venezuela: no disponible. Ni ChatGPT ni Claude."
+},
+{
+"c": "EC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Ecuador: sin problema."
+},
+{
+"c": "PE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Perú: adelante."
+},
+{
+"c": "BO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bolivia: disponible."
+},
+{
+"c": "CL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Chile: sí."
+},
+{
+"c": "AR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Argentina: sin problema."
+},
+{
+"c": "UY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Uruguay: adelante."
+},
+{
+"c": "PY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Paraguay: disponible."
+},
+{
+"c": "BR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Brasil: sí."
+},
+{
+"c": "GY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Guyana: sin problema."
+},
+{
+"c": "SR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Surinam: adelante."
+},
+{
+"c": "PA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Panamá: disponible."
+},
+{
+"c": "CR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Costa Rica: sí."
+},
+{
+"c": "NI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Nicaragua: sin problema."
+},
+{
+"c": "HN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Honduras: adelante."
+},
+{
+"c": "SV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "El Salvador: disponible."
+},
+{
+"c": "GT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Guatemala: sí."
+},
+{
+"c": "BZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Belice: sin problema."
+},
+{
+"c": "CU",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "Por las sanciones de EE. UU.",
+"say": "Cuba: no disponible. Por las sanciones."
+},
+{
+"c": "JM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Jamaica: adelante."
+},
+{
+"c": "HT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Haití: disponible."
+},
+{
+"c": "DO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "República Dominicana: sí."
+},
+{
+"c": "BS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bahamas: sin problema."
+},
+{
+"c": "BB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Barbados: adelante."
+},
+{
+"c": "TT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Trinidad y Tobago: disponible."
+},
+{
+"c": "GD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Granada: sí."
+},
+{
+"c": "VC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "San Vicente: sin problema."
+},
+{
+"c": "LC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Santa Lucía: adelante."
+},
+{
+"c": "DM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Dominica: disponible."
+},
+{
+"c": "AG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Antigua y Barbuda: sí."
+},
+{
+"c": "KN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "San Cristóbal y Nieves: sin problema."
+},
+{
+"c": "GE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Georgia: adelante."
+},
+{
+"c": "AM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Armenia: disponible."
+},
+{
+"c": "AZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Azerbaiyán: sí."
+},
+{
+"c": "KZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kazajistán: sin problema."
+},
+{
+"c": "UZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Uzbekistán: adelante."
+},
+{
+"c": "TM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Turkmenistán: disponible."
+},
+{
+"c": "KG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kirguistán: sí."
+},
+{
+"c": "TJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Tayikistán: sin problema."
+},
+{
+"c": "AF",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Afganistán: adelante."
+},
+{
+"c": "IR",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "Por las sanciones de EE. UU.",
+"say": "Irán: no disponible. Por las sanciones."
+},
+{
+"c": "IQ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Irak: disponible."
+},
+{
+"c": "SY",
+"st": "X",
+"val": 0,
+"v": "NO LLEGA",
+"vs": "NO",
+"sub": "Sanciones levantadas en 2025",
+"say": "Siria: no disponible. Las sanciones se levantaron en 2025... pero la IA todavía no ha llegado."
+},
+{
+"c": "LB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Líbano: sí."
+},
+{
+"c": "IL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Israel: sin problema. Uno de los países con más empresas de IA."
+},
+{
+"c": "PS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Palestina: adelante."
+},
+{
+"c": "JO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Jordania: disponible."
+},
+{
+"c": "SA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Arabia Saudí: sí. Invirtiendo miles de millones en IA."
+},
+{
+"c": "YE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Yemen: sin problema."
+},
+{
+"c": "OM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Omán: adelante."
+},
+{
+"c": "AE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Ministro de IA desde 2017",
+"say": "Emiratos Árabes: disponible. ¡Tiene hasta un ministro de inteligencia artificial!"
+},
+{
+"c": "QA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Catar: sí."
+},
+{
+"c": "BH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Baréin: sin problema."
+},
+{
+"c": "KW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kuwait: adelante."
+},
+{
+"c": "IN",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "ChatGPT y DeepSeek, fuera de Hacienda",
+"say": "India: con restricciones. Hacienda prohibió ChatGPT y DeepSeek en sus ordenadores."
+},
+{
+"c": "PK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Pakistán: disponible."
+},
+{
+"c": "NP",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Nepal: sí."
+},
+{
+"c": "BT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bután: sin problema."
+},
+{
+"c": "BD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Bangladés: adelante."
+},
+{
+"c": "LK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Sri Lanka: disponible."
+},
+{
+"c": "MV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Maldivas: sí."
+},
+{
+"c": "MM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Myanmar: sin problema."
+},
+{
+"c": "TH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Tailandia: adelante."
+},
+{
+"c": "LA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Laos: disponible."
+},
+{
+"c": "KH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Camboya: sí."
+},
+{
+"c": "VN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Vietnam: sin problema."
+},
+{
+"c": "MY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Malasia: adelante."
+},
+{
+"c": "SG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Singapur: disponible. Y con su propio plan nacional de IA."
+},
+{
+"c": "ID",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Indonesia: sí."
+},
+{
+"c": "BN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Brunéi: sin problema."
+},
+{
+"c": "PH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Filipinas: adelante."
+},
+{
+"c": "TL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Timor Oriental: disponible."
+},
+{
+"c": "CN",
+"st": "A",
+"val": 0,
+"v": "BLOQUEADA",
+"vs": "NO",
+"sub": "Usa sus propias IA (DeepSeek)",
+"say": "China: ¡bloqueada! ChatGPT, Gemini y Claude, fuera. Pero tiene sus propias IA, como DeepSeek."
+},
+{
+"c": "MN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Mongolia: sí."
+},
+{
+"c": "KP",
+"st": "A",
+"val": 0,
+"v": "BLOQUEADA",
+"vs": "NO",
+"sub": "Sin internet para la población",
+"say": "Corea del Norte: ¡bloqueada! Aquí casi no hay internet."
+},
+{
+"c": "KR",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Corea del Sur: con restricciones. DeepSeek, bloqueado en el ejército."
+},
+{
+"c": "JP",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Japón: sin problema."
+},
+{
+"c": "TW",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Taiwán: con restricciones. DeepSeek, fuera de todo el sector público."
+},
+{
+"c": "AU",
+"st": "C",
+"val": 0,
+"v": "LIMITADA",
+"vs": "MEDIO",
+"sub": "Prohíbe alguna IA en el gobierno",
+"say": "Australia: con restricciones. DeepSeek, prohibido en el gobierno desde 2025."
+},
+{
+"c": "NZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Nueva Zelanda: adelante."
+},
+{
+"c": "PG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Papúa Nueva Guinea: disponible."
+},
+{
+"c": "SB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Islas Salomón: sí."
+},
+{
+"c": "VU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Vanuatu: sin problema."
+},
+{
+"c": "FJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Fiyi: adelante."
+},
+{
+"c": "WS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Samoa: disponible."
+},
+{
+"c": "TO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Tonga: sí."
+},
+{
+"c": "KI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kiribati: sin problema."
+},
+{
+"c": "TV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Tuvalu: adelante."
+},
+{
+"c": "NR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Nauru: disponible."
+},
+{
+"c": "MH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Islas Marshall: sí."
+},
+{
+"c": "FM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Micronesia: sin problema."
+},
+{
+"c": "PW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Palaos: adelante."
+},
+{
+"c": "MA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Marruecos: disponible."
+},
+{
+"c": "DZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Argelia: sí."
+},
+{
+"c": "TN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Túnez: sin problema."
+},
+{
+"c": "LY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Libia: adelante."
+},
+{
+"c": "EG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Egipto: disponible."
+},
+{
+"c": "SD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Sudán: sí."
+},
+{
+"c": "SS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Sudán del Sur: sin problema."
+},
+{
+"c": "ET",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Etiopía: adelante."
+},
+{
+"c": "ER",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Eritrea: disponible."
+},
+{
+"c": "DJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Yibuti: sí."
+},
+{
+"c": "SO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Somalia: sin problema."
+},
+{
+"c": "KE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Kenia: adelante."
+},
+{
+"c": "UG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Uganda: disponible."
+},
+{
+"c": "RW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Ruanda: sí."
+},
+{
+"c": "BI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Burundi: sin problema."
+},
+{
+"c": "TZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Tanzania: adelante."
+},
+{
+"c": "MZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Mozambique: disponible."
+},
+{
+"c": "MW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Malaui: sí."
+},
+{
+"c": "ZM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Zambia: sin problema."
+},
+{
+"c": "ZW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Zimbabue: adelante."
+},
+{
+"c": "BW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Botsuana: disponible."
+},
+{
+"c": "NA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Namibia: sí."
+},
+{
+"c": "ZA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Sudáfrica: sin problema."
+},
+{
+"c": "LS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Lesoto: adelante."
+},
+{
+"c": "SZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Esuatini: disponible."
+},
+{
+"c": "MG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Madagascar: sí."
+},
+{
+"c": "MU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Mauricio: sin problema."
+},
+{
+"c": "KM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Comoras: adelante."
+},
+{
+"c": "SC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Seychelles: disponible."
+},
+{
+"c": "AO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Angola: sí."
+},
+{
+"c": "CD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "República Democrática del Congo: sin problema."
+},
+{
+"c": "CG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Congo: adelante."
+},
+{
+"c": "GA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Gabón: disponible."
+},
+{
+"c": "GQ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Guinea Ecuatorial: sí."
+},
+{
+"c": "CM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Camerún: sin problema."
+},
+{
+"c": "CF",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "República Centroafricana: adelante."
+},
+{
+"c": "TD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Chad: disponible."
+},
+{
+"c": "NE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Níger: sí."
+},
+{
+"c": "NG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Nigeria: sin problema."
+},
+{
+"c": "BJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Benín: adelante."
+},
+{
+"c": "TG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Togo: disponible."
+},
+{
+"c": "GH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Ghana: sí."
+},
+{
+"c": "CI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Costa de Marfil: sin problema."
+},
+{
+"c": "BF",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Burkina Faso: adelante."
+},
+{
+"c": "ML",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Malí: disponible."
+},
+{
+"c": "MR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Mauritania: sí."
+},
+{
+"c": "SN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Senegal: sin problema."
+},
+{
+"c": "GM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Gambia: adelante."
+},
+{
+"c": "GW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Guinea-Bisáu: disponible."
+},
+{
+"c": "GN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Guinea: sí."
+},
+{
+"c": "SL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Sierra Leona: sin problema."
+},
+{
+"c": "LR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Liberia: adelante."
+},
+{
+"c": "CV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Cabo Verde: disponible."
+},
+{
+"c": "ST",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Santo Tomé: sí."
+},
+{
+"c": "VA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "ChatGPT, Gemini y Claude disponibles",
+"say": "Vaticano: sin problema."
+}
+],
+"T": {
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¡Aquí nacieron ChatGPT, Gemini y Claude! Pero DeepSeek, en el gobierno... ¡ni hablar!"
+],
+"CN": [
+"XAV9ErNepIMDFPmlJ3pQ",
+"ChatGPT aquí está bloqueado... ¡pero tenemos DeepSeek, que asustó a medio Silicon Valley!"
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"ChatGPT aquí no funciona... ¡así que tenemos nuestra propia IA, GigaChat!"
+],
+"KP": [
+"DXmaqevHBKl3Emj5cBp1",
+"¿Inteligencia artificial? Aquí la única inteligencia es la del líder. Siguiente."
+],
+"IT": [
+"EUB39iBkSWvtMTIGWmNE",
+"¡Fuimos el primer país en bloquear ChatGPT, en 2023! Un mes... y volvió."
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"¡Aquí la IA hace hasta los deberes, güey! Bueno... que no se entere la maestra."
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"¡Disponible, tío! Y ojo: Europa tiene la primera ley de inteligencia artificial del mundo."
+],
+"IN": [
+"pnoafjwb2T2zx4YYE60H",
+"¡Somos de los países que más usan ChatGPT del mundo! Pero en Hacienda, prohibido."
+],
+"FR": [
+"Pu9MMuPx0BqjFaVxHf8W",
+"Disponible... ¡y aquí tenemos nuestra propia IA: Mistral!"
+],
+"GB": [
+"erjfZbWOeOlXoejyglLN",
+"Disponible... y en Londres nació DeepMind, la inteligencia artificial de Google."
+],
+"CU": [
+"P5oKQC0uccAVbhCpX8GX",
+"Aquí ni ChatGPT ni nada, asere... ¡por las sanciones!"
+],
+"IR": [
+"TXoBVQ9S1J8PyUCOfL3s",
+"Las empresas no nos ofrecen sus IA, por las sanciones... pero los estudiantes se las arreglan."
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"Disponible... ¡y aquí los robots ya trabajan hasta en los hoteles!"
+],
+"AU": [
+"dSX8MUEljgxrFygPwhF5",
+"Disponible, mate... pero DeepSeek, fuera de los ordenadores del gobierno."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Disponible, che! Le pregunto hasta cómo hacer el asado."
+],
+"DE": [
+"COD96vfwrPlMeaUXwauW",
+"Disponible, pero con la ley de IA europea. Todo muy regulado."
+],
+"NG": [
+"3W7TIElBzp1JQ8BxQuXK",
+"¡Disponible! Y aquí los jóvenes ya montan negocios con la IA."
+],
+"VA": [
+"G0q9AYE8QsarSbMtaIEu",
+"En el Vaticano la IA está permitida... pero el Papa pide usarla con ética."
+]
+},
+"cfg": {
+"title": "¿DÓNDE ESTÁ PROHIBIDA LA IA?",
+"icon": "robot",
+"t1": "¿DÓNDE ESTÁ",
+"t2": "PROHIBIDA LA IA?",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "D",
+"label": "IA DISPONIBLE",
+"short": "SÍ",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "happy"
+},
+{
+"k": "C",
+"label": "PROHÍBE ALGUNA IA",
+"short": "RESTRICCIONES",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "angry"
+},
+{
+"k": "X",
+"label": "LAS EMPRESAS NO LA OFRECEN",
+"short": "NO LLEGA",
+"col": "#8f86a8",
+"cold": "#5c5475",
+"mood": "sad"
+},
+{
+"k": "A",
+"label": "BLOQUEADA POR EL GOBIERNO",
+"short": "BLOQUEADA",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "sad"
+}
+],
+"balls": [
+"US",
+"CN",
+"FR",
+"RU",
+"IR",
+"KP"
+],
+"ballMoods": [
+"happy",
+"happy",
+"happy",
+"angry",
+"sad",
+"angry"
+],
+"best": [
+"US",
+"AQUÍ NACIÓ",
+"CHATGPT"
+],
+"worst": [
+"CN",
+"BLOQUEADA",
+"PERO TIENE LA SUYA"
+],
+"ask": "¿QUÉ IA USAS TÚ? ¡COMENTA!",
+"head": "IA"
+},
+"intro": [
+"En China, ChatGPT está bloqueado... y aun así crearon una inteligencia artificial que asustó a medio Silicon Valley. Hoy revisamos los ciento noventa y siete países: dónde se puede usar la IA, y dónde no.",
+"Verde: disponible.",
+"Amarillo: prohíbe alguna IA.",
+"Gris: las empresas no la ofrecen.",
+"Y rojo... ¡bloqueada! ¡Vamos!"
+],
+"outro": [
+"¿Y tú, qué IA usas? ¡Comenta!"
+]
+}

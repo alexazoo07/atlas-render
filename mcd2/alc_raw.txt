@@ -1,0 +1,187 @@
+Estonia: 12.9
+Lithuania: 11.8
+Czech Republic: 13.3
+Seychelles: 13.8
+Germany: 11.5
+Nigeria: 4.2
+Ireland: 11.4
+Moldova: 11.1
+Latvia: 14.4
+Bulgaria: 12.0
+France: 11.9
+Romania: 16.9
+Slovenia: 11.0
+Portugal: 10.8
+Luxembourg: 11.5
+Belgium: 9.6
+Russia: 10.4
+Austria: 12.1
+Poland: 12.1
+Gabon: 7.3
+Slovakia: 10.9
+Switzerland: 9.6
+Hungary: 11.6
+United Kingdom: 10.3
+Andorra: 11.5
+Equatorial Guinea: 7.0
+Belarus: 10.7
+Serbia: 7.7
+Cyprus: 8.5
+Uruguay: 5.6
+Finland: 8.8
+New Zealand: 9.6
+Australia: 9.9
+Denmark: 9.6
+Greece: 7.3
+Laos: 11.6
+South Korea: 8.2
+Spain: 11.2
+Eswatini: 8.2
+Saint Lucia: 10.7
+Argentina: 8.0
+Georgia: 14.3
+Namibia: 5.9
+United States: 9.3
+Barbados: 10.5
+Uganda: 12.2
+Saint Kitts and Nevis: 9.2
+Tanzania: 10.4
+Chile: 6.8
+Grenada: 9.0
+South Africa: 8.8
+Sweden: 9.3
+Iceland: 8.2
+Rwanda: 1.8
+Cameroon: 10.1
+Canada: 10.0
+Croatia: 10.8
+Netherlands: 8.8
+Ukraine: 8.7
+Botswana: 8.2
+Ivory Coast: 2.8
+Trinidad and Tobago: 6.1
+Thailand: 7.9
+Vietnam: 9.3
+Burkina Faso: 9.8
+Dominica: 6.8
+Saint Vincent and the Grenadines: 7.6
+Malta: 9.5
+North Macedonia: 4.8
+Japan: 6.6
+Montenegro: 10.5
+Panama: 6.7
+Brazil: 7.7
+Congo: 6.4
+Kazakhstan: 4.6
+Albania: 5.1
+Burundi: 4.1
+Italy: 8.1
+Norway: 6.5
+Mongolia: 7.9
+China: 5.7
+Paraguay: 5.8
+Antigua and Barbuda: 11.6
+Dominican Republic: 6.9
+São Tomé and Príncipe: 5.0
+Belize: 6.4
+Cambodia: 8.5
+Philippines: 6.2
+Mexico: 6.0
+Angola: 6.2
+Bosnia and Herzegovina: 6.2
+Guyana: 5.4
+Peru: 7.5
+Kyrgyzstan: 4.9
+Cuba: 6.0
+Nauru: 2.9
+Colombia: 4.9
+Haiti: 3.4
+Liberia: 3.6
+Cape Verde: 2.8
+India: 4.9
+Sierra Leone: 0.2
+Venezuela: 3.0
+Armenia: 5.0
+Turkmenistan: 2.9
+Nicaragua: 4.2
+Suriname: 6.7
+Lesotho: 4.5
+Bolivia: 4.1
+Costa Rica: 3.5
+Guinea-Bissau: 4.2
+Myanmar: 2.1
+Zambia: 3.8
+Zimbabwe: 3.7
+Bahamas: 9.8
+Ecuador: 3.3
+Sri Lanka: 2.9
+Jamaica: 3.9
+Honduras: 3.2
+North Korea: 4.3
+Gambia: 1.2
+Israel: 3.0
+United Arab Emirates: 2.5
+El Salvador: 3.3
+Malawi: 3.3
+Mauritius: 7.8
+Kenya: 2.9
+Central African Republic: 1.9
+Tajikistan: 0.9
+Togo: 1.4
+Benin: 8.4
+Fiji: 3.7
+Ethiopia: 3.3
+Ghana: 4.6
+Maldives: 1.7
+Uzbekistan: 2.6
+DR Congo: 2.1
+Federated States of Micronesia: 2.2
+Samoa: 2.6
+Guatemala: 1.6
+Mozambique: 2.1
+Timor-Leste: 0.3
+Nepal: 1.4
+Qatar: 1.2
+Singapore: 2.0
+Turkey: 1.9
+Bahrain: 1.9
+Madagascar: 1.0
+Tunisia: 2.6
+Tuvalu: 1.2
+Chad: 3.7
+Lebanon: 1.5
+Tonga: 0.4
+Solomon Islands: 1.7
+Eritrea: 1.3
+Guinea: 0.4
+Mali: 4.3
+Papua New Guinea: 1.7
+Iran: 0.7
+Vanuatu: 2.3
+Algeria: 0.6
+Comoros: 0.2
+Malaysia: 0.9
+Azerbaijan: 1.9
+Indonesia: 0.1
+Oman: 0.9
+Jordan: 0.3
+Senegal: 0.4
+Bhutan: 0.1
+Morocco: 0.5
+Djibouti: 0.4
+Niger: 0.1
+Sudan: 0.05
+Brunei: 0.8
+Egypt: 0.1
+Iraq: 0.2
+Kiribati: 1.0
+Pakistan: 0.1
+Syria: 0.1
+Afghanistan: 0.1
+Saudi Arabia: 0.05
+Yemen: 0.05
+Bangladesh: 0.05
+Kuwait: 0.05
+Libya: 0.05
+Mauritania: 0.05
+Somalia: 0.05

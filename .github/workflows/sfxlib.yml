@@ -1,0 +1,21 @@
+name: sfxlib
+on:
+  workflow_dispatch:
+    inputs:
+      terms: {required: false, default: ''}
+      branch: {required: false, default: 'sfx-lava'}
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 lava/sfx_scrape.py
+        env:
+          TERMS: ${{ inputs.terms }}
+      - run: |
+          cd o && du -sh . && ls mixkit | wc -l && ls -la kenney
+          git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm sfx
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/${{ inputs.branch }}

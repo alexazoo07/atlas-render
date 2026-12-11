@@ -1,0 +1,51 @@
+name: upscale
+run-name: upscale ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {required: true}
+      items: {required: true, description: 'JSON list of "branch:name:outname"'}
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        it: ${{ fromJSON(inputs.items) }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
+      - run: |
+          IFS=: read B N O <<< "${{ matrix.it }}"
+          mkdir w && cd w && git init -q && git fetch -q --depth 1 https://github.com/${{ github.repository }} "+refs/heads/$B:refs/remotes/o/b" && git archive o/b "$N.img" | tar -x
+          curl -sL -o m.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
+          python - "$N.img" "$O" <<'P'
+          import sys, torch, numpy as np
+          from PIL import Image, ImageFilter
+          from spandrel import ModelLoader
+          torch.set_num_threads(4)
+          m = ModelLoader().load_from_file('m.pth').model.eval()
+          im = Image.open(sys.argv[1]).convert('RGB'); W,H = im.size
+          x = torch.from_numpy(np.asarray(im).astype(np.float32)/255).permute(2,0,1)[None]
+          T=256; P=16; out=torch.zeros(1,3,H*4,W*4)
+          with torch.no_grad():
+              for y0 in range(0,H,T):
+                  for x0 in range(0,W,T):
+                      ya,xa=max(0,y0-P),max(0,x0-P); yb,xb=min(H,y0+T+P),min(W,x0+T+P)
+                      o=m(x[:,:,ya:yb,xa:xb])
+                      oy,ox=(y0-ya)*4,(x0-xa)*4; h,w=(min(H,y0+T)-y0)*4,(min(W,x0+T)-x0)*4
+                      out[:,:,y0*4:y0*4+h,x0*4:x0*4+w]=o[:,:,oy:oy+h,ox:ox+w]
+          a=(out[0].clamp(0,1).permute(1,2,0).numpy()*255).astype(np.uint8)
+          big=Image.fromarray(a) if sys.argv[2].endswith('4x') else Image.fromarray(a).resize((2560,1440),Image.LANCZOS)
+          big.save('/tmp/'+sys.argv[2]+'.jpg',quality=94)
+          print('ok',big.size)
+          P
+          mkdir -p ../o && mv /tmp/$O.jpg ../o/
+      - run: |
+          cd o && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm up
+          IFS=: read B N O <<< "${{ matrix.it }}"
+          for t in 1 2 3 4 5 6; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/up-${{ inputs.tag }}-$O && exit 0; sleep $((5+RANDOM%10)); done; exit 1

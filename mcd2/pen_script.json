@@ -1,0 +1,1925 @@
+{
+"key": "pen",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Inyección letal · última: 2026",
+"say": "Estados Unidos: pena de muerte. Y depende del estado: inyección letal, silla eléctrica, fusilamiento... o gas nitrógeno."
+},
+{
+"c": "CA",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Canadá: cadena perpetua. La abolió en 1976."
+},
+{
+"c": "MX",
+"st": "D",
+"val": 1,
+"v": "60 AÑOS",
+"vs": "60 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "México: sesenta años como máximo."
+},
+{
+"c": "GB",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Reino Unido: perpetua. Y en los peores casos, perpetua de verdad: hasta morir en la cárcel."
+},
+{
+"c": "IE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Irlanda: cárcel de por vida."
+},
+{
+"c": "FR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Francia: cadena perpetua. ¡Y la última ejecución fue con guillotina, en 1977!"
+},
+{
+"c": "ES",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "España: prisión permanente revisable, desde 2015."
+},
+{
+"c": "PT",
+"st": "E",
+"val": 1,
+"v": "25 AÑOS",
+"vs": "25 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Portugal: veinticinco años como máximo. Fue de los primeros países del mundo en abolir la pena de muerte, en 1867."
+},
+{
+"c": "AD",
+"st": "E",
+"val": 1,
+"v": "25 AÑOS",
+"vs": "25 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Andorra: veinticinco años como máximo."
+},
+{
+"c": "IT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Italia: perpetua."
+},
+{
+"c": "SM",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "San Marino: cadena perpetua."
+},
+{
+"c": "MT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Malta: perpetua."
+},
+{
+"c": "MC",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Mónaco: cárcel de por vida."
+},
+{
+"c": "CH",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Suiza: cadena perpetua."
+},
+{
+"c": "LI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Liechtenstein: de por vida."
+},
+{
+"c": "AT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Austria: perpetua."
+},
+{
+"c": "DE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Alemania: cadena perpetua. Aunque normalmente, a los quince años puedes pedir salir."
+},
+{
+"c": "LU",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Luxemburgo: perpetua."
+},
+{
+"c": "BE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Bélgica: cárcel de por vida."
+},
+{
+"c": "NL",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Países Bajos: cadena perpetua."
+},
+{
+"c": "DK",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Dinamarca: de por vida."
+},
+{
+"c": "NO",
+"st": "E",
+"val": 1,
+"v": "21 AÑOS",
+"vs": "21 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Noruega: veintiún años como máximo. ¡Ni por el peor atentado de su historia hubo más! Aunque se puede alargar si el preso sigue siendo peligroso."
+},
+{
+"c": "SE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Suecia: perpetua."
+},
+{
+"c": "FI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Finlandia: cadena perpetua."
+},
+{
+"c": "IS",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Islandia: perpetua. Aunque nunca nadie ha sido condenado a ella."
+},
+{
+"c": "PL",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Polonia: cárcel de por vida."
+},
+{
+"c": "CZ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Chequia: cadena perpetua."
+},
+{
+"c": "SK",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Eslovaquia: de por vida."
+},
+{
+"c": "HU",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Hungría: perpetua."
+},
+{
+"c": "SI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Eslovenia: cadena perpetua."
+},
+{
+"c": "HR",
+"st": "D",
+"val": 1,
+"v": "50 AÑOS",
+"vs": "50 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Croacia: cincuenta años como máximo."
+},
+{
+"c": "BA",
+"st": "D",
+"val": 1,
+"v": "45 AÑOS",
+"vs": "45 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Bosnia: cuarenta y cinco años como máximo."
+},
+{
+"c": "RS",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Serbia: perpetua."
+},
+{
+"c": "ME",
+"st": "D",
+"val": 1,
+"v": "40 AÑOS",
+"vs": "40 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Montenegro: cuarenta años como máximo."
+},
+{
+"c": "XK",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Kosovo: cárcel de por vida."
+},
+{
+"c": "AL",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Albania: cadena perpetua."
+},
+{
+"c": "MK",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Macedonia del Norte: de por vida."
+},
+{
+"c": "GR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Grecia: perpetua."
+},
+{
+"c": "BG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Bulgaria: cadena perpetua."
+},
+{
+"c": "RO",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Rumanía: perpetua."
+},
+{
+"c": "MD",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Moldavia: cárcel de por vida."
+},
+{
+"c": "UA",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Ucrania: cadena perpetua."
+},
+{
+"c": "BY",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2024",
+"say": "Bielorrusia: pena de muerte, fusilado. ¡El último país de Europa que todavía ejecuta!"
+},
+{
+"c": "LT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Lituania: de por vida."
+},
+{
+"c": "LV",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Letonia: perpetua."
+},
+{
+"c": "EE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Estonia: cadena perpetua."
+},
+{
+"c": "RU",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1996",
+"say": "Rusia: pena de muerte... pero no ejecuta desde 1996. Pero en la ley, sigue ahí."
+},
+{
+"c": "CY",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Chipre: perpetua."
+},
+{
+"c": "TR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Turquía: cárcel de por vida. La abolió en 2004 para acercarse a Europa."
+},
+{
+"c": "CO",
+"st": "D",
+"val": 1,
+"v": "60 AÑOS",
+"vs": "60 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Colombia: sesenta años como máximo. Y la cadena perpetua la tumbó su Corte Constitucional en 2021."
+},
+{
+"c": "VE",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Venezuela: treinta años como máximo."
+},
+{
+"c": "EC",
+"st": "D",
+"val": 1,
+"v": "40 AÑOS",
+"vs": "40 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Ecuador: cuarenta años como máximo."
+},
+{
+"c": "PE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Perú: cadena perpetua."
+},
+{
+"c": "BO",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Bolivia: treinta años como máximo."
+},
+{
+"c": "CL",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Chile: de por vida."
+},
+{
+"c": "AR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Argentina: perpetua."
+},
+{
+"c": "UY",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Uruguay: treinta años como máximo."
+},
+{
+"c": "PY",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Paraguay: treinta años como máximo."
+},
+{
+"c": "BR",
+"st": "D",
+"val": 1,
+"v": "40 AÑOS",
+"vs": "40 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Brasil: cuarenta años como máximo. La pena de muerte solo existe... en caso de guerra."
+},
+{
+"c": "GY",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1997",
+"say": "Guyana: existe la pena de muerte, aunque la última ejecución fue en 1997."
+},
+{
+"c": "SR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Surinam: cadena perpetua."
+},
+{
+"c": "PA",
+"st": "D",
+"val": 1,
+"v": "50 AÑOS",
+"vs": "50 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Panamá: cincuenta años como máximo."
+},
+{
+"c": "CR",
+"st": "D",
+"val": 1,
+"v": "50 AÑOS",
+"vs": "50 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Costa Rica: cincuenta años como máximo."
+},
+{
+"c": "NI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Nicaragua: perpetua."
+},
+{
+"c": "HN",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Honduras: cárcel de por vida."
+},
+{
+"c": "SV",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "El Salvador: cadena perpetua. Desde 2025, para asesinos, violadores y terroristas."
+},
+{
+"c": "GT",
+"st": "D",
+"val": 1,
+"v": "50 AÑOS",
+"vs": "50 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Guatemala: cincuenta años como máximo."
+},
+{
+"c": "BZ",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1985",
+"say": "Belice: pena de muerte en la ley... sin usarla desde 1985."
+},
+{
+"c": "CU",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2003",
+"say": "Cuba: pena de muerte... pero no ejecuta desde 2003."
+},
+{
+"c": "JM",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1988",
+"say": "Jamaica: existe la pena de muerte, aunque la última ejecución fue en 1988."
+},
+{
+"c": "HT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Haití: de por vida."
+},
+{
+"c": "DO",
+"st": "D",
+"val": 1,
+"v": "40 AÑOS",
+"vs": "40 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "República Dominicana: cuarenta años como máximo."
+},
+{
+"c": "BS",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2000",
+"say": "Bahamas: pena de muerte en la ley... sin usarla desde 2000."
+},
+{
+"c": "BB",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1984",
+"say": "Barbados: pena de muerte... pero no ejecuta desde 1984."
+},
+{
+"c": "TT",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1999",
+"say": "Trinidad y Tobago: existe la pena de muerte, aunque la última ejecución fue en 1999."
+},
+{
+"c": "GD",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1978",
+"say": "Granada: pena de muerte en la ley... sin usarla desde 1978."
+},
+{
+"c": "VC",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1995",
+"say": "San Vicente: pena de muerte... pero no ejecuta desde 1995."
+},
+{
+"c": "LC",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1995",
+"say": "Santa Lucía: existe la pena de muerte, aunque la última ejecución fue en 1995."
+},
+{
+"c": "DM",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1986",
+"say": "Dominica: pena de muerte en la ley... sin usarla desde 1986."
+},
+{
+"c": "AG",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1991",
+"say": "Antigua y Barbuda: pena de muerte... pero no ejecuta desde 1991."
+},
+{
+"c": "KN",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2008",
+"say": "San Cristóbal y Nieves: existe la pena de muerte, aunque la última ejecución fue en 2008."
+},
+{
+"c": "GE",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Georgia: perpetua."
+},
+{
+"c": "AM",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Armenia: cadena perpetua."
+},
+{
+"c": "AZ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Azerbaiyán: perpetua."
+},
+{
+"c": "KZ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Kazajistán: cárcel de por vida. La abolió en 2021."
+},
+{
+"c": "UZ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Uzbekistán: cadena perpetua."
+},
+{
+"c": "TM",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Turkmenistán: de por vida."
+},
+{
+"c": "KG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Kirguistán: perpetua."
+},
+{
+"c": "TJ",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2004",
+"say": "Tayikistán: pena de muerte en la ley... sin usarla desde 2004."
+},
+{
+"c": "AF",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2021",
+"say": "Afganistán: pena de muerte, fusilado. Desde que volvieron los talibanes, en público."
+},
+{
+"c": "IR",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2026",
+"say": "Irán: pena de muerte, en la horca. El país con más ejecuciones conocidas del mundo."
+},
+{
+"c": "IQ",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2026",
+"say": "Irak: pena de muerte, en la horca."
+},
+{
+"c": "SY",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2024",
+"say": "Siria: pena de muerte, en la horca."
+},
+{
+"c": "LB",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Líbano: cadena perpetua."
+},
+{
+"c": "IL",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1962",
+"say": "Israel: pena de muerte... pero no ejecuta desde 1962. El último ejecutado fue el nazi Adolf Eichmann."
+},
+{
+"c": "PS",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2005",
+"say": "Palestina: existe la pena de muerte, aunque la última ejecución fue en 2005."
+},
+{
+"c": "JO",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2026",
+"say": "Jordania: pena de muerte, en la horca."
+},
+{
+"c": "SA",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Decapitación · última: 2025",
+"say": "Arabia Saudí: pena de muerte, decapitado. ¡Aquí todavía se decapita con espada!"
+},
+{
+"c": "YE",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2025",
+"say": "Yemen: pena de muerte, fusilado."
+},
+{
+"c": "OM",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2024",
+"say": "Omán: pena de muerte, fusilado."
+},
+{
+"c": "AE",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2025",
+"say": "Emiratos Árabes: pena de muerte, fusilado."
+},
+{
+"c": "QA",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2020",
+"say": "Catar: pena de muerte, fusilado."
+},
+{
+"c": "BH",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2019",
+"say": "Baréin: pena de muerte, fusilado."
+},
+{
+"c": "KW",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2025",
+"say": "Kuwait: pena de muerte, en la horca."
+},
+{
+"c": "IN",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2020",
+"say": "India: pena de muerte, en la horca. Los últimos ahorcados fueron en 2020."
+},
+{
+"c": "PK",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2019",
+"say": "Pakistán: pena de muerte, en la horca."
+},
+{
+"c": "NP",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Nepal: perpetua."
+},
+{
+"c": "BT",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Bután: cárcel de por vida."
+},
+{
+"c": "BD",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2025",
+"say": "Bangladés: pena de muerte, en la horca."
+},
+{
+"c": "LK",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1976",
+"say": "Sri Lanka: pena de muerte en la ley... sin usarla desde 1976."
+},
+{
+"c": "MV",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1953",
+"say": "Maldivas: pena de muerte... pero no ejecuta desde 1953."
+},
+{
+"c": "MM",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2024",
+"say": "Myanmar: pena de muerte, en la horca."
+},
+{
+"c": "TH",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Inyección letal · última: 2018",
+"say": "Tailandia: pena de muerte, con inyección letal."
+},
+{
+"c": "LA",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1989",
+"say": "Laos: existe la pena de muerte, aunque la última ejecución fue en 1989."
+},
+{
+"c": "KH",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Camboya: cadena perpetua."
+},
+{
+"c": "VN",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Inyección letal · última: 2024",
+"say": "Vietnam: pena de muerte, con inyección letal. El país del sudeste asiático que más ejecuta."
+},
+{
+"c": "MY",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2017",
+"say": "Malasia: pena de muerte, en la horca."
+},
+{
+"c": "SG",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2025",
+"say": "Singapur: pena de muerte, en la horca. Aquí te pueden ahorcar por traficar con medio kilo de marihuana."
+},
+{
+"c": "ID",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2016",
+"say": "Indonesia: pena de muerte, fusilado. Con un pelotón de fusilamiento."
+},
+{
+"c": "BN",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1957",
+"say": "Brunéi: pena de muerte en la ley... sin usarla desde 1957."
+},
+{
+"c": "PH",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Filipinas: de por vida. La abolió en 2006."
+},
+{
+"c": "TL",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Timor Oriental: treinta años como máximo."
+},
+{
+"c": "CN",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Inyección letal · última: 2026",
+"say": "China: pena de muerte, con inyección letal. ¡El país que más ejecuta del mundo! Pero la cifra es secreto de Estado."
+},
+{
+"c": "MN",
+"st": "D",
+"val": 1,
+"v": "30 AÑOS",
+"vs": "30 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Mongolia: treinta años como máximo."
+},
+{
+"c": "KP",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2025",
+"say": "Corea del Norte: pena de muerte, fusilado. Y a veces, en público."
+},
+{
+"c": "KR",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1997",
+"say": "Corea del Sur: pena de muerte... pero no ejecuta desde 1997. Pero todavía tiene decenas de presos en el corredor de la muerte."
+},
+{
+"c": "JP",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2026",
+"say": "Japón: pena de muerte, en la horca. Y al preso se lo dicen el mismo día de la ejecución."
+},
+{
+"c": "TW",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2025",
+"say": "Taiwán: pena de muerte, fusilado. Con un solo disparo al corazón."
+},
+{
+"c": "AU",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Australia: perpetua. El último ahorcado fue en 1967."
+},
+{
+"c": "NZ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Nueva Zelanda: cadena perpetua."
+},
+{
+"c": "PG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Papúa Nueva Guinea: perpetua."
+},
+{
+"c": "SB",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Islas Salomón: cárcel de por vida."
+},
+{
+"c": "VU",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Vanuatu: cadena perpetua."
+},
+{
+"c": "FJ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Fiyi: de por vida."
+},
+{
+"c": "WS",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Samoa: perpetua."
+},
+{
+"c": "TO",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1982",
+"say": "Tonga: existe la pena de muerte, aunque la última ejecución fue en 1982."
+},
+{
+"c": "KI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Kiribati: cadena perpetua."
+},
+{
+"c": "TV",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Tuvalu: perpetua."
+},
+{
+"c": "NR",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Nauru: cárcel de por vida."
+},
+{
+"c": "MH",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Islas Marshall: cadena perpetua."
+},
+{
+"c": "FM",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Micronesia: de por vida."
+},
+{
+"c": "PW",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Palaos: perpetua."
+},
+{
+"c": "MA",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1993",
+"say": "Marruecos: pena de muerte en la ley... sin usarla desde 1993."
+},
+{
+"c": "DZ",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1993",
+"say": "Argelia: pena de muerte... pero no ejecuta desde 1993."
+},
+{
+"c": "TN",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1990",
+"say": "Túnez: existe la pena de muerte, aunque la última ejecución fue en 1990."
+},
+{
+"c": "LY",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2010",
+"say": "Libia: pena de muerte en la ley... sin usarla desde 2010."
+},
+{
+"c": "EG",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2024",
+"say": "Egipto: pena de muerte, en la horca. Uno de los que más ejecuta de África."
+},
+{
+"c": "SD",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2025",
+"say": "Sudán: pena de muerte, en la horca."
+},
+{
+"c": "SS",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2025",
+"say": "Sudán del Sur: pena de muerte, en la horca."
+},
+{
+"c": "ET",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2007",
+"say": "Etiopía: pena de muerte... pero no ejecuta desde 2007."
+},
+{
+"c": "ER",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1989",
+"say": "Eritrea: existe la pena de muerte, aunque la última ejecución fue en 1989."
+},
+{
+"c": "DJ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Yibuti: cadena perpetua."
+},
+{
+"c": "SO",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Fusilamiento · última: 2024",
+"say": "Somalia: pena de muerte, fusilado. E incluso por lapidación."
+},
+{
+"c": "KE",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1987",
+"say": "Kenia: pena de muerte en la ley... sin usarla desde 1987."
+},
+{
+"c": "UG",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2005",
+"say": "Uganda: pena de muerte... pero no ejecuta desde 2005."
+},
+{
+"c": "RW",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Ruanda: perpetua."
+},
+{
+"c": "BI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Burundi: cárcel de por vida."
+},
+{
+"c": "TZ",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1994",
+"say": "Tanzania: existe la pena de muerte, aunque la última ejecución fue en 1994."
+},
+{
+"c": "MZ",
+"st": "E",
+"val": 1,
+"v": "24 AÑOS",
+"vs": "24 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Mozambique: veinticuatro años como máximo."
+},
+{
+"c": "MW",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1992",
+"say": "Malaui: pena de muerte en la ley... sin usarla desde 1992."
+},
+{
+"c": "ZM",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Zambia: cadena perpetua."
+},
+{
+"c": "ZW",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Zimbabue: de por vida. La abolió en 2024."
+},
+{
+"c": "BW",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2021",
+"say": "Botsuana: pena de muerte, en la horca. El único del sur de África que sigue ejecutando."
+},
+{
+"c": "NA",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Namibia: perpetua."
+},
+{
+"c": "ZA",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Sudáfrica: cadena perpetua."
+},
+{
+"c": "LS",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1995",
+"say": "Lesoto: pena de muerte... pero no ejecuta desde 1995."
+},
+{
+"c": "SZ",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1983",
+"say": "Esuatini: existe la pena de muerte, aunque la última ejecución fue en 1983."
+},
+{
+"c": "MG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Madagascar: perpetua."
+},
+{
+"c": "MU",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Mauricio: cárcel de por vida."
+},
+{
+"c": "KM",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1997",
+"say": "Comoras: pena de muerte en la ley... sin usarla desde 1997."
+},
+{
+"c": "SC",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Seychelles: cadena perpetua."
+},
+{
+"c": "AO",
+"st": "D",
+"val": 1,
+"v": "35 AÑOS",
+"vs": "35 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Angola: treinta y cinco años como máximo."
+},
+{
+"c": "CD",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2003",
+"say": "República Democrática del Congo: pena de muerte... pero no ejecuta desde 2003."
+},
+{
+"c": "CG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Congo: de por vida."
+},
+{
+"c": "GA",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Gabón: perpetua."
+},
+{
+"c": "GQ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Guinea Ecuatorial: cadena perpetua."
+},
+{
+"c": "CM",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1997",
+"say": "Camerún: existe la pena de muerte, aunque la última ejecución fue en 1997."
+},
+{
+"c": "CF",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "República Centroafricana: perpetua."
+},
+{
+"c": "TD",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Chad: cárcel de por vida."
+},
+{
+"c": "NE",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1976",
+"say": "Níger: pena de muerte en la ley... sin usarla desde 1976."
+},
+{
+"c": "NG",
+"st": "A",
+"val": 4,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Horca · última: 2016",
+"say": "Nigeria: pena de muerte, en la horca."
+},
+{
+"c": "BJ",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Benín: cadena perpetua."
+},
+{
+"c": "TG",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Togo: de por vida."
+},
+{
+"c": "GH",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1993",
+"say": "Ghana: pena de muerte... pero no ejecuta desde 1993."
+},
+{
+"c": "CI",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Costa de Marfil: perpetua."
+},
+{
+"c": "BF",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Burkina Faso: cadena perpetua."
+},
+{
+"c": "ML",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1980",
+"say": "Malí: existe la pena de muerte, aunque la última ejecución fue en 1980."
+},
+{
+"c": "MR",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 1987",
+"say": "Mauritania: pena de muerte en la ley... sin usarla desde 1987."
+},
+{
+"c": "SN",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Senegal: perpetua."
+},
+{
+"c": "GM",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2012",
+"say": "Gambia: pena de muerte... pero no ejecuta desde 2012."
+},
+{
+"c": "GW",
+"st": "E",
+"val": 1,
+"v": "25 AÑOS",
+"vs": "25 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Guinea-Bisáu: veinticinco años como máximo."
+},
+{
+"c": "GN",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Guinea: cárcel de por vida."
+},
+{
+"c": "SL",
+"st": "C",
+"val": 2,
+"v": "PERPETUA",
+"vs": "PERPETUA",
+"sub": "Cadena perpetua",
+"say": "Sierra Leona: cadena perpetua."
+},
+{
+"c": "LR",
+"st": "B",
+"val": 3,
+"v": "MUERTE",
+"vs": "MUERTE",
+"sub": "Sin ejecuciones desde 2000",
+"say": "Liberia: existe la pena de muerte, aunque la última ejecución fue en 2000."
+},
+{
+"c": "CV",
+"st": "E",
+"val": 1,
+"v": "25 AÑOS",
+"vs": "25 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Cabo Verde: veinticinco años como máximo."
+},
+{
+"c": "ST",
+"st": "E",
+"val": 1,
+"v": "25 AÑOS",
+"vs": "25 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Santo Tomé: veinticinco años como máximo."
+},
+{
+"c": "VA",
+"st": "D",
+"val": 1,
+"v": "35 AÑOS",
+"vs": "35 AÑOS",
+"sub": "Sin cadena perpetua",
+"say": "Vaticano: treinta y cinco años como máximo. El papa Francisco eliminó hasta la cadena perpetua, en 2013."
+}
+],
+"T": {
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¿Pena máxima? Depende del estado... ¡en Texas, ni lo intentes!"
+],
+"NO": [
+"tJDFCHyviItsYF1qqToS",
+"Veintiún años como máximo. Y la cárcel tiene tele, cocina... y vistas al bosque."
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"Prisión permanente revisable, tío. Que suena a para siempre... pero se revisa."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Perpetua, che! Y acá perpetua es perpetua."
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"Sesenta años, güey. ¡Sales a tiempo para jubilarte!"
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"Aquí la horca. Y no te avisan hasta esa misma mañana."
+],
+"CN": [
+"XAV9ErNepIMDFPmlJ3pQ",
+"¿Cuántas ejecuciones? Lo siento... secreto de Estado."
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"Tenemos pena de muerte... pero la guardamos en un cajón desde 1996."
+],
+"BR": [
+"BECjFqjKpX1jVslC0trK",
+"Cuarenta años, y la pena de muerte solo si hay guerra. ¡Así que tranquilos!"
+],
+"FR": [
+"Pu9MMuPx0BqjFaVxHf8W",
+"La última ejecución aquí fue con guillotina... ¡en 1977!"
+],
+"VA": [
+"G0q9AYE8QsarSbMtaIEu",
+"Aquí ni pena de muerte ni perpetua. ¡El perdón es lo nuestro!"
+],
+"KP": [
+"DXmaqevHBKl3Emj5cBp1",
+"¿Pena máxima? Aquí no preguntamos. Siguiente."
+],
+"IR": [
+"TXoBVQ9S1J8PyUCOfL3s",
+"Somos de los que más ejecutan del mundo... y no lo escondemos."
+],
+"GB": [
+"erjfZbWOeOlXoejyglLN",
+"Abolida en 1965. Pero cuidado: aquí perpetua puede ser de verdad para siempre."
+]
+},
+"cfg": {
+"title": "LA PENA MÁXIMA EN CADA PAÍS",
+"icon": "gavel",
+"t1": "LA PENA MÁXIMA",
+"t2": "EN CADA PAÍS",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "E",
+"label": "25 AÑOS O MENOS",
+"short": "-25 AÑOS",
+"col": "#9b5de5",
+"cold": "#5e2ca5",
+"mood": "happy"
+},
+{
+"k": "D",
+"label": "MÁS DE 25 AÑOS",
+"short": "+25 AÑOS",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "happy"
+},
+{
+"k": "C",
+"label": "CADENA PERPETUA",
+"short": "PERPETUA",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "angry"
+},
+{
+"k": "B",
+"label": "PENA DE MUERTE (SIN USAR)",
+"short": "NO SE USA",
+"col": "#ff8c2e",
+"cold": "#b35a0c",
+"mood": "angry"
+},
+{
+"k": "A",
+"label": "PENA DE MUERTE",
+"short": "MUERTE",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "sad"
+}
+],
+"balls": [
+"NO",
+"VA",
+"US",
+"SA",
+"KP",
+"CN"
+],
+"ballMoods": [
+"happy",
+"happy",
+"angry",
+"angry",
+"angry",
+"sad"
+],
+"best": [
+"NO",
+"21 AÑOS",
+"COMO MÁXIMO"
+],
+"worst": [
+"SA",
+"DECAPITACIÓN",
+"CON ESPADA"
+],
+"ask": "¿Y EN TU PAÍS QUÉ TE PARECE? ¡COMENTA!",
+"head": "PENA MÁXIMA"
+},
+"intro": [
+"En Noruega, por el peor atentado de su historia, la pena máxima fue de veintiún años. En Arabia Saudí todavía decapitan con espada. Y en el Vaticano... ni siquiera existe la cadena perpetua. Hoy vemos la pena más dura que te pueden poner en cada uno de los ciento noventa y siete países.",
+"Morado: veinticinco años o menos.",
+"Verde: más de veinticinco años, pero sin perpetua.",
+"Amarillo: cadena perpetua.",
+"Naranja: pena de muerte... que ya no se usa.",
+"Y rojo: pena de muerte. ¡Vamos!"
+],
+"outro": [
+"¿Te parece justa la pena de tu país? ¡Comenta!"
+]
+}

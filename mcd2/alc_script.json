@@ -1,0 +1,1938 @@
+{
+"key": "alc",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "B",
+"val": 9.3,
+"v": "9,3 L",
+"vs": "9,3 L",
+"sub": "≈ 560 cervezas al año",
+"say": "Estados Unidos: unas quinientas sesenta cervezas al año. Un poco por debajo de la media de Europa."
+},
+{
+"c": "CA",
+"st": "B",
+"val": 10.0,
+"v": "10,0 L",
+"vs": "10,0 L",
+"sub": "≈ 610 cervezas al año",
+"say": "Canadá: unas seiscientas diez cervezas al año."
+},
+{
+"c": "MX",
+"st": "C",
+"val": 6.0,
+"v": "6,0 L",
+"vs": "6,0 L",
+"sub": "≈ 360 cervezas al año",
+"say": "México: unas trescientas sesenta cervezas al año. ¡Y aquí la cerveza es la reina!"
+},
+{
+"c": "GB",
+"st": "B",
+"val": 10.3,
+"v": "10,3 L",
+"vs": "10,3 L",
+"sub": "≈ 620 cervezas al año",
+"say": "Reino Unido: unas seiscientas veinte cervezas al año. El país de los pubs."
+},
+{
+"c": "IE",
+"st": "B",
+"val": 11.4,
+"v": "11,4 L",
+"vs": "11,4 L",
+"sub": "≈ 690 cervezas al año",
+"say": "Irlanda: unas seiscientas noventa cervezas al año. Y la fama no es mentira."
+},
+{
+"c": "FR",
+"st": "B",
+"val": 11.9,
+"v": "11,9 L",
+"vs": "11,9 L",
+"sub": "≈ 720 cervezas al año",
+"say": "Francia: unas setecientas veinte cervezas al año. Y casi la mitad, en vino."
+},
+{
+"c": "ES",
+"st": "B",
+"val": 11.2,
+"v": "11,2 L",
+"vs": "11,2 L",
+"sub": "≈ 680 cervezas al año",
+"say": "España: unas seiscientas ochenta cervezas al año. Más que Rusia... ¡aunque con tapas!"
+},
+{
+"c": "PT",
+"st": "B",
+"val": 10.8,
+"v": "10,8 L",
+"vs": "10,8 L",
+"sub": "≈ 650 cervezas al año",
+"say": "Portugal: unas seiscientas cincuenta cervezas al año."
+},
+{
+"c": "AD",
+"st": "B",
+"val": 11.5,
+"v": "11,5 L",
+"vs": "11,5 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Andorra: unas setecientas cervezas al año."
+},
+{
+"c": "IT",
+"st": "C",
+"val": 8.1,
+"v": "8,1 L",
+"vs": "8,1 L",
+"sub": "≈ 490 cervezas al año",
+"say": "Italia: unas cuatrocientas noventa cervezas al año. Mucho menos de lo que parece: aquí el vino va con la comida."
+},
+{
+"c": "SM",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "San Marino: sin datos."
+},
+{
+"c": "MT",
+"st": "B",
+"val": 9.5,
+"v": "9,5 L",
+"vs": "9,5 L",
+"sub": "≈ 580 cervezas al año",
+"say": "Malta: unas quinientas ochenta cervezas al año."
+},
+{
+"c": "MC",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Mónaco: sin datos."
+},
+{
+"c": "CH",
+"st": "B",
+"val": 9.6,
+"v": "9,6 L",
+"vs": "9,6 L",
+"sub": "≈ 580 cervezas al año",
+"say": "Suiza: unas quinientas ochenta cervezas al año."
+},
+{
+"c": "LI",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Liechtenstein: sin datos."
+},
+{
+"c": "AT",
+"st": "A",
+"val": 12.1,
+"v": "12,1 L",
+"vs": "12,1 L",
+"sub": "≈ 730 cervezas al año",
+"say": "Austria: unas setecientas treinta cervezas al año."
+},
+{
+"c": "DE",
+"st": "B",
+"val": 11.5,
+"v": "11,5 L",
+"vs": "11,5 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Alemania: unas setecientas cervezas al año. El país del Oktoberfest... y aun así, no está en el podio."
+},
+{
+"c": "LU",
+"st": "B",
+"val": 11.5,
+"v": "11,5 L",
+"vs": "11,5 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Luxemburgo: unas setecientas cervezas al año."
+},
+{
+"c": "BE",
+"st": "B",
+"val": 9.6,
+"v": "9,6 L",
+"vs": "9,6 L",
+"sub": "≈ 580 cervezas al año",
+"say": "Bélgica: unas quinientas ochenta cervezas al año."
+},
+{
+"c": "NL",
+"st": "C",
+"val": 8.8,
+"v": "8,8 L",
+"vs": "8,8 L",
+"sub": "≈ 530 cervezas al año",
+"say": "Países Bajos: unas quinientas treinta cervezas al año."
+},
+{
+"c": "DK",
+"st": "B",
+"val": 9.6,
+"v": "9,6 L",
+"vs": "9,6 L",
+"sub": "≈ 580 cervezas al año",
+"say": "Dinamarca: unas quinientas ochenta cervezas al año."
+},
+{
+"c": "NO",
+"st": "C",
+"val": 6.5,
+"v": "6,5 L",
+"vs": "6,5 L",
+"sub": "≈ 390 cervezas al año",
+"say": "Noruega: unas trescientas noventa cervezas al año. Aquí el alcohol solo se vende en tiendas del Estado."
+},
+{
+"c": "SE",
+"st": "B",
+"val": 9.3,
+"v": "9,3 L",
+"vs": "9,3 L",
+"sub": "≈ 560 cervezas al año",
+"say": "Suecia: unas quinientas sesenta cervezas al año. Y aquí también: las tiendas son del Estado."
+},
+{
+"c": "FI",
+"st": "C",
+"val": 8.8,
+"v": "8,8 L",
+"vs": "8,8 L",
+"sub": "≈ 530 cervezas al año",
+"say": "Finlandia: unas quinientas treinta cervezas al año."
+},
+{
+"c": "IS",
+"st": "C",
+"val": 8.2,
+"v": "8,2 L",
+"vs": "8,2 L",
+"sub": "≈ 500 cervezas al año",
+"say": "Islandia: unas quinientas cervezas al año. ¡La cerveza estuvo prohibida aquí hasta 1989!"
+},
+{
+"c": "PL",
+"st": "A",
+"val": 12.1,
+"v": "12,1 L",
+"vs": "12,1 L",
+"sub": "≈ 730 cervezas al año",
+"say": "Polonia: unas setecientas treinta cervezas al año."
+},
+{
+"c": "CZ",
+"st": "A",
+"val": 13.3,
+"v": "13,3 L",
+"vs": "13,3 L",
+"sub": "≈ 810 cervezas al año",
+"say": "Chequia: unas ochocientas diez cervezas al año. Y son los que más cerveza beben del planeta: ¡casi una al día por persona!"
+},
+{
+"c": "SK",
+"st": "B",
+"val": 10.9,
+"v": "10,9 L",
+"vs": "10,9 L",
+"sub": "≈ 660 cervezas al año",
+"say": "Eslovaquia: unas seiscientas sesenta cervezas al año."
+},
+{
+"c": "HU",
+"st": "B",
+"val": 11.6,
+"v": "11,6 L",
+"vs": "11,6 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Hungría: unas setecientas cervezas al año."
+},
+{
+"c": "SI",
+"st": "B",
+"val": 11.0,
+"v": "11,0 L",
+"vs": "11,0 L",
+"sub": "≈ 670 cervezas al año",
+"say": "Eslovenia: unas seiscientas setenta cervezas al año."
+},
+{
+"c": "HR",
+"st": "B",
+"val": 10.8,
+"v": "10,8 L",
+"vs": "10,8 L",
+"sub": "≈ 650 cervezas al año",
+"say": "Croacia: unas seiscientas cincuenta cervezas al año."
+},
+{
+"c": "BA",
+"st": "C",
+"val": 6.2,
+"v": "6,2 L",
+"vs": "6,2 L",
+"sub": "≈ 380 cervezas al año",
+"say": "Bosnia: unas trescientas ochenta cervezas al año."
+},
+{
+"c": "RS",
+"st": "C",
+"val": 7.7,
+"v": "7,7 L",
+"vs": "7,7 L",
+"sub": "≈ 470 cervezas al año",
+"say": "Serbia: unas cuatrocientas setenta cervezas al año."
+},
+{
+"c": "ME",
+"st": "B",
+"val": 10.5,
+"v": "10,5 L",
+"vs": "10,5 L",
+"sub": "≈ 640 cervezas al año",
+"say": "Montenegro: unas seiscientas cuarenta cervezas al año."
+},
+{
+"c": "XK",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Kosovo: sin datos."
+},
+{
+"c": "AL",
+"st": "C",
+"val": 5.1,
+"v": "5,1 L",
+"vs": "5,1 L",
+"sub": "≈ 310 cervezas al año",
+"say": "Albania: unas trescientas diez cervezas al año."
+},
+{
+"c": "MK",
+"st": "D",
+"val": 4.8,
+"v": "4,8 L",
+"vs": "4,8 L",
+"sub": "≈ 290 cervezas al año",
+"say": "Macedonia del Norte: unas doscientas noventa cervezas al año."
+},
+{
+"c": "GR",
+"st": "C",
+"val": 7.3,
+"v": "7,3 L",
+"vs": "7,3 L",
+"sub": "≈ 440 cervezas al año",
+"say": "Grecia: unas cuatrocientas cuarenta cervezas al año."
+},
+{
+"c": "BG",
+"st": "A",
+"val": 12.0,
+"v": "12,0 L",
+"vs": "12,0 L",
+"sub": "≈ 730 cervezas al año",
+"say": "Bulgaria: unas setecientas treinta cervezas al año."
+},
+{
+"c": "RO",
+"st": "A",
+"val": 16.9,
+"v": "16,9 L",
+"vs": "16,9 L",
+"sub": "≈ 1.020 cervezas al año",
+"say": "Rumanía: unas mil veinte cervezas al año. ¡El país que más bebe del mundo!"
+},
+{
+"c": "MD",
+"st": "B",
+"val": 11.1,
+"v": "11,1 L",
+"vs": "11,1 L",
+"sub": "≈ 670 cervezas al año",
+"say": "Moldavia: unas seiscientas setenta cervezas al año."
+},
+{
+"c": "UA",
+"st": "C",
+"val": 8.7,
+"v": "8,7 L",
+"vs": "8,7 L",
+"sub": "≈ 530 cervezas al año",
+"say": "Ucrania: unas quinientas treinta cervezas al año."
+},
+{
+"c": "BY",
+"st": "B",
+"val": 10.7,
+"v": "10,7 L",
+"vs": "10,7 L",
+"sub": "≈ 650 cervezas al año",
+"say": "Bielorrusia: unas seiscientas cincuenta cervezas al año."
+},
+{
+"c": "LT",
+"st": "B",
+"val": 11.8,
+"v": "11,8 L",
+"vs": "11,8 L",
+"sub": "≈ 720 cervezas al año",
+"say": "Lituania: unas setecientas veinte cervezas al año."
+},
+{
+"c": "LV",
+"st": "A",
+"val": 14.4,
+"v": "14,4 L",
+"vs": "14,4 L",
+"sub": "≈ 870 cervezas al año",
+"say": "Letonia: unas ochocientas setenta cervezas al año. El segundo del mundo."
+},
+{
+"c": "EE",
+"st": "A",
+"val": 12.9,
+"v": "12,9 L",
+"vs": "12,9 L",
+"sub": "≈ 780 cervezas al año",
+"say": "Estonia: unas setecientas ochenta cervezas al año."
+},
+{
+"c": "RU",
+"st": "B",
+"val": 10.4,
+"v": "10,4 L",
+"vs": "10,4 L",
+"sub": "≈ 630 cervezas al año",
+"say": "Rusia: unas seiscientas treinta cervezas al año. Y aunque no lo parezca, ¡bebe menos que hace veinte años!"
+},
+{
+"c": "CY",
+"st": "C",
+"val": 8.5,
+"v": "8,5 L",
+"vs": "8,5 L",
+"sub": "≈ 520 cervezas al año",
+"say": "Chipre: unas quinientas veinte cervezas al año."
+},
+{
+"c": "TR",
+"st": "D",
+"val": 1.9,
+"v": "1,9 L",
+"vs": "1,9 L",
+"sub": "≈ 120 cervezas al año",
+"say": "Turquía: unas ciento veinte cervezas al año. ¡Muy poco, para ser la tierra del raki!"
+},
+{
+"c": "CO",
+"st": "D",
+"val": 4.9,
+"v": "4,9 L",
+"vs": "4,9 L",
+"sub": "≈ 300 cervezas al año",
+"say": "Colombia: unas trescientas cervezas al año."
+},
+{
+"c": "VE",
+"st": "D",
+"val": 3.0,
+"v": "3,0 L",
+"vs": "3,0 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Venezuela: unas ciento ochenta cervezas al año."
+},
+{
+"c": "EC",
+"st": "D",
+"val": 3.3,
+"v": "3,3 L",
+"vs": "3,3 L",
+"sub": "≈ 200 cervezas al año",
+"say": "Ecuador: unas doscientas cervezas al año."
+},
+{
+"c": "PE",
+"st": "C",
+"val": 7.5,
+"v": "7,5 L",
+"vs": "7,5 L",
+"sub": "≈ 450 cervezas al año",
+"say": "Perú: unas cuatrocientas cincuenta cervezas al año."
+},
+{
+"c": "BO",
+"st": "D",
+"val": 4.1,
+"v": "4,1 L",
+"vs": "4,1 L",
+"sub": "≈ 250 cervezas al año",
+"say": "Bolivia: unas doscientas cincuenta cervezas al año."
+},
+{
+"c": "CL",
+"st": "C",
+"val": 6.8,
+"v": "6,8 L",
+"vs": "6,8 L",
+"sub": "≈ 410 cervezas al año",
+"say": "Chile: unas cuatrocientas diez cervezas al año."
+},
+{
+"c": "AR",
+"st": "C",
+"val": 8.0,
+"v": "8,0 L",
+"vs": "8,0 L",
+"sub": "≈ 480 cervezas al año",
+"say": "Argentina: unas cuatrocientas ochenta cervezas al año. Y el malbec, claro."
+},
+{
+"c": "UY",
+"st": "C",
+"val": 5.6,
+"v": "5,6 L",
+"vs": "5,6 L",
+"sub": "≈ 340 cervezas al año",
+"say": "Uruguay: unas trescientas cuarenta cervezas al año."
+},
+{
+"c": "PY",
+"st": "C",
+"val": 5.8,
+"v": "5,8 L",
+"vs": "5,8 L",
+"sub": "≈ 350 cervezas al año",
+"say": "Paraguay: unas trescientas cincuenta cervezas al año."
+},
+{
+"c": "BR",
+"st": "C",
+"val": 7.7,
+"v": "7,7 L",
+"vs": "7,7 L",
+"sub": "≈ 470 cervezas al año",
+"say": "Brasil: unas cuatrocientas setenta cervezas al año. Con la caipiriña por bandera."
+},
+{
+"c": "GY",
+"st": "C",
+"val": 5.4,
+"v": "5,4 L",
+"vs": "5,4 L",
+"sub": "≈ 330 cervezas al año",
+"say": "Guyana: unas trescientas treinta cervezas al año."
+},
+{
+"c": "SR",
+"st": "C",
+"val": 6.7,
+"v": "6,7 L",
+"vs": "6,7 L",
+"sub": "≈ 410 cervezas al año",
+"say": "Surinam: unas cuatrocientas diez cervezas al año."
+},
+{
+"c": "PA",
+"st": "C",
+"val": 6.7,
+"v": "6,7 L",
+"vs": "6,7 L",
+"sub": "≈ 410 cervezas al año",
+"say": "Panamá: unas cuatrocientas diez cervezas al año."
+},
+{
+"c": "CR",
+"st": "D",
+"val": 3.5,
+"v": "3,5 L",
+"vs": "3,5 L",
+"sub": "≈ 210 cervezas al año",
+"say": "Costa Rica: unas doscientas diez cervezas al año."
+},
+{
+"c": "NI",
+"st": "D",
+"val": 4.2,
+"v": "4,2 L",
+"vs": "4,2 L",
+"sub": "≈ 250 cervezas al año",
+"say": "Nicaragua: unas doscientas cincuenta cervezas al año."
+},
+{
+"c": "HN",
+"st": "D",
+"val": 3.2,
+"v": "3,2 L",
+"vs": "3,2 L",
+"sub": "≈ 190 cervezas al año",
+"say": "Honduras: unas ciento noventa cervezas al año."
+},
+{
+"c": "SV",
+"st": "D",
+"val": 3.3,
+"v": "3,3 L",
+"vs": "3,3 L",
+"sub": "≈ 200 cervezas al año",
+"say": "El Salvador: unas doscientas cervezas al año."
+},
+{
+"c": "GT",
+"st": "D",
+"val": 1.6,
+"v": "1,6 L",
+"vs": "1,6 L",
+"sub": "≈ 100 cervezas al año",
+"say": "Guatemala: unas cien cervezas al año."
+},
+{
+"c": "BZ",
+"st": "C",
+"val": 6.4,
+"v": "6,4 L",
+"vs": "6,4 L",
+"sub": "≈ 390 cervezas al año",
+"say": "Belice: unas trescientas noventa cervezas al año."
+},
+{
+"c": "CU",
+"st": "C",
+"val": 6.0,
+"v": "6,0 L",
+"vs": "6,0 L",
+"sub": "≈ 360 cervezas al año",
+"say": "Cuba: unas trescientas sesenta cervezas al año."
+},
+{
+"c": "JM",
+"st": "D",
+"val": 3.9,
+"v": "3,9 L",
+"vs": "3,9 L",
+"sub": "≈ 240 cervezas al año",
+"say": "Jamaica: unas doscientas cuarenta cervezas al año."
+},
+{
+"c": "HT",
+"st": "D",
+"val": 3.4,
+"v": "3,4 L",
+"vs": "3,4 L",
+"sub": "≈ 210 cervezas al año",
+"say": "Haití: unas doscientas diez cervezas al año."
+},
+{
+"c": "DO",
+"st": "C",
+"val": 6.9,
+"v": "6,9 L",
+"vs": "6,9 L",
+"sub": "≈ 420 cervezas al año",
+"say": "República Dominicana: unas cuatrocientas veinte cervezas al año."
+},
+{
+"c": "BS",
+"st": "B",
+"val": 9.8,
+"v": "9,8 L",
+"vs": "9,8 L",
+"sub": "≈ 590 cervezas al año",
+"say": "Bahamas: unas quinientas noventa cervezas al año."
+},
+{
+"c": "BB",
+"st": "B",
+"val": 10.5,
+"v": "10,5 L",
+"vs": "10,5 L",
+"sub": "≈ 640 cervezas al año",
+"say": "Barbados: unas seiscientas cuarenta cervezas al año."
+},
+{
+"c": "TT",
+"st": "C",
+"val": 6.1,
+"v": "6,1 L",
+"vs": "6,1 L",
+"sub": "≈ 370 cervezas al año",
+"say": "Trinidad y Tobago: unas trescientas setenta cervezas al año."
+},
+{
+"c": "GD",
+"st": "B",
+"val": 9.0,
+"v": "9,0 L",
+"vs": "9,0 L",
+"sub": "≈ 550 cervezas al año",
+"say": "Granada: unas quinientas cincuenta cervezas al año."
+},
+{
+"c": "VC",
+"st": "C",
+"val": 7.6,
+"v": "7,6 L",
+"vs": "7,6 L",
+"sub": "≈ 460 cervezas al año",
+"say": "San Vicente: unas cuatrocientas sesenta cervezas al año."
+},
+{
+"c": "LC",
+"st": "B",
+"val": 10.7,
+"v": "10,7 L",
+"vs": "10,7 L",
+"sub": "≈ 650 cervezas al año",
+"say": "Santa Lucía: unas seiscientas cincuenta cervezas al año."
+},
+{
+"c": "DM",
+"st": "C",
+"val": 6.8,
+"v": "6,8 L",
+"vs": "6,8 L",
+"sub": "≈ 410 cervezas al año",
+"say": "Dominica: unas cuatrocientas diez cervezas al año."
+},
+{
+"c": "AG",
+"st": "B",
+"val": 11.6,
+"v": "11,6 L",
+"vs": "11,6 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Antigua y Barbuda: unas setecientas cervezas al año."
+},
+{
+"c": "KN",
+"st": "B",
+"val": 9.2,
+"v": "9,2 L",
+"vs": "9,2 L",
+"sub": "≈ 560 cervezas al año",
+"say": "San Cristóbal y Nieves: unas quinientas sesenta cervezas al año."
+},
+{
+"c": "GE",
+"st": "A",
+"val": 14.3,
+"v": "14,3 L",
+"vs": "14,3 L",
+"sub": "≈ 870 cervezas al año",
+"say": "Georgia: unas ochocientas setenta cervezas al año. El país del vino más antiguo del mundo: ¡ocho mil años haciéndolo!"
+},
+{
+"c": "AM",
+"st": "C",
+"val": 5.0,
+"v": "5,0 L",
+"vs": "5,0 L",
+"sub": "≈ 300 cervezas al año",
+"say": "Armenia: unas trescientas cervezas al año."
+},
+{
+"c": "AZ",
+"st": "D",
+"val": 1.9,
+"v": "1,9 L",
+"vs": "1,9 L",
+"sub": "≈ 120 cervezas al año",
+"say": "Azerbaiyán: unas ciento veinte cervezas al año."
+},
+{
+"c": "KZ",
+"st": "D",
+"val": 4.6,
+"v": "4,6 L",
+"vs": "4,6 L",
+"sub": "≈ 280 cervezas al año",
+"say": "Kazajistán: unas doscientas ochenta cervezas al año."
+},
+{
+"c": "UZ",
+"st": "D",
+"val": 2.6,
+"v": "2,6 L",
+"vs": "2,6 L",
+"sub": "≈ 160 cervezas al año",
+"say": "Uzbekistán: unas ciento sesenta cervezas al año."
+},
+{
+"c": "TM",
+"st": "D",
+"val": 2.9,
+"v": "2,9 L",
+"vs": "2,9 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Turkmenistán: unas ciento ochenta cervezas al año."
+},
+{
+"c": "KG",
+"st": "D",
+"val": 4.9,
+"v": "4,9 L",
+"vs": "4,9 L",
+"sub": "≈ 300 cervezas al año",
+"say": "Kirguistán: unas trescientas cervezas al año."
+},
+{
+"c": "TJ",
+"st": "E",
+"val": 0.9,
+"v": "0,9 L",
+"vs": "0,9 L",
+"sub": "≈ 55 cervezas al año",
+"say": "Tayikistán: casi nada."
+},
+{
+"c": "AF",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Afganistán: casi nada. Totalmente prohibido con los talibanes."
+},
+{
+"c": "IR",
+"st": "E",
+"val": 0.7,
+"v": "0,7 L",
+"vs": "0,7 L",
+"sub": "≈ 42 cervezas al año",
+"say": "Irán: casi nada. Prohibido desde 1979... aunque algo se bebe a escondidas."
+},
+{
+"c": "IQ",
+"st": "E",
+"val": 0.2,
+"v": "0,2 L",
+"vs": "0,2 L",
+"sub": "≈ 12 cervezas al año",
+"say": "Irak: casi nada."
+},
+{
+"c": "SY",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Siria: casi nada."
+},
+{
+"c": "LB",
+"st": "D",
+"val": 1.5,
+"v": "1,5 L",
+"vs": "1,5 L",
+"sub": "≈ 90 cervezas al año",
+"say": "Líbano: unas noventa cervezas al año."
+},
+{
+"c": "IL",
+"st": "D",
+"val": 3.0,
+"v": "3,0 L",
+"vs": "3,0 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Israel: unas ciento ochenta cervezas al año."
+},
+{
+"c": "PS",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Palestina: sin datos."
+},
+{
+"c": "JO",
+"st": "E",
+"val": 0.3,
+"v": "0,3 L",
+"vs": "0,3 L",
+"sub": "≈ 18 cervezas al año",
+"say": "Jordania: casi nada."
+},
+{
+"c": "SA",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Arabia Saudí: prácticamente cero. Aquí está totalmente prohibido."
+},
+{
+"c": "YE",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Yemen: prácticamente cero. Prácticamente prohibido."
+},
+{
+"c": "OM",
+"st": "E",
+"val": 0.9,
+"v": "0,9 L",
+"vs": "0,9 L",
+"sub": "≈ 55 cervezas al año",
+"say": "Omán: casi nada."
+},
+{
+"c": "AE",
+"st": "D",
+"val": 2.5,
+"v": "2,5 L",
+"vs": "2,5 L",
+"sub": "≈ 150 cervezas al año",
+"say": "Emiratos Árabes: unas ciento cincuenta cervezas al año. Aquí sí se puede beber... pero en sitios con licencia."
+},
+{
+"c": "QA",
+"st": "D",
+"val": 1.2,
+"v": "1,2 L",
+"vs": "1,2 L",
+"sub": "≈ 70 cervezas al año",
+"say": "Catar: unas setenta cervezas al año. Solo en hoteles, ¡como en el Mundial!"
+},
+{
+"c": "BH",
+"st": "D",
+"val": 1.9,
+"v": "1,9 L",
+"vs": "1,9 L",
+"sub": "≈ 120 cervezas al año",
+"say": "Baréin: unas ciento veinte cervezas al año."
+},
+{
+"c": "KW",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Kuwait: prácticamente cero. Prohibido."
+},
+{
+"c": "IN",
+"st": "D",
+"val": 4.9,
+"v": "4,9 L",
+"vs": "4,9 L",
+"sub": "≈ 300 cervezas al año",
+"say": "India: unas trescientas cervezas al año. Y en algunos estados está totalmente prohibido."
+},
+{
+"c": "PK",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Pakistán: casi nada. Solo pueden beber los que no son musulmanes, y con permiso."
+},
+{
+"c": "NP",
+"st": "D",
+"val": 1.4,
+"v": "1,4 L",
+"vs": "1,4 L",
+"sub": "≈ 80 cervezas al año",
+"say": "Nepal: unas ochenta cervezas al año."
+},
+{
+"c": "BT",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Bután: casi nada. ¡El país de la felicidad... casi sin alcohol!"
+},
+{
+"c": "BD",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Bangladés: prácticamente cero. Muy restringido."
+},
+{
+"c": "LK",
+"st": "D",
+"val": 2.9,
+"v": "2,9 L",
+"vs": "2,9 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Sri Lanka: unas ciento ochenta cervezas al año."
+},
+{
+"c": "MV",
+"st": "D",
+"val": 1.7,
+"v": "1,7 L",
+"vs": "1,7 L",
+"sub": "≈ 100 cervezas al año",
+"say": "Maldivas: unas cien cervezas al año."
+},
+{
+"c": "MM",
+"st": "D",
+"val": 2.1,
+"v": "2,1 L",
+"vs": "2,1 L",
+"sub": "≈ 130 cervezas al año",
+"say": "Myanmar: unas ciento treinta cervezas al año."
+},
+{
+"c": "TH",
+"st": "C",
+"val": 7.9,
+"v": "7,9 L",
+"vs": "7,9 L",
+"sub": "≈ 480 cervezas al año",
+"say": "Tailandia: unas cuatrocientas ochenta cervezas al año."
+},
+{
+"c": "LA",
+"st": "B",
+"val": 11.6,
+"v": "11,6 L",
+"vs": "11,6 L",
+"sub": "≈ 700 cervezas al año",
+"say": "Laos: unas setecientas cervezas al año. El que más bebe de Asia."
+},
+{
+"c": "KH",
+"st": "C",
+"val": 8.5,
+"v": "8,5 L",
+"vs": "8,5 L",
+"sub": "≈ 520 cervezas al año",
+"say": "Camboya: unas quinientas veinte cervezas al año."
+},
+{
+"c": "VN",
+"st": "B",
+"val": 9.3,
+"v": "9,3 L",
+"vs": "9,3 L",
+"sub": "≈ 560 cervezas al año",
+"say": "Vietnam: unas quinientas sesenta cervezas al año."
+},
+{
+"c": "MY",
+"st": "E",
+"val": 0.9,
+"v": "0,9 L",
+"vs": "0,9 L",
+"sub": "≈ 55 cervezas al año",
+"say": "Malasia: casi nada."
+},
+{
+"c": "SG",
+"st": "D",
+"val": 2.0,
+"v": "2,0 L",
+"vs": "2,0 L",
+"sub": "≈ 120 cervezas al año",
+"say": "Singapur: unas ciento veinte cervezas al año."
+},
+{
+"c": "ID",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Indonesia: casi nada. El país musulmán más poblado del mundo."
+},
+{
+"c": "BN",
+"st": "E",
+"val": 0.8,
+"v": "0,8 L",
+"vs": "0,8 L",
+"sub": "≈ 48 cervezas al año",
+"say": "Brunéi: casi nada."
+},
+{
+"c": "PH",
+"st": "C",
+"val": 6.2,
+"v": "6,2 L",
+"vs": "6,2 L",
+"sub": "≈ 380 cervezas al año",
+"say": "Filipinas: unas trescientas ochenta cervezas al año."
+},
+{
+"c": "TL",
+"st": "E",
+"val": 0.3,
+"v": "0,3 L",
+"vs": "0,3 L",
+"sub": "≈ 18 cervezas al año",
+"say": "Timor Oriental: casi nada."
+},
+{
+"c": "CN",
+"st": "C",
+"val": 5.7,
+"v": "5,7 L",
+"vs": "5,7 L",
+"sub": "≈ 350 cervezas al año",
+"say": "China: unas trescientas cincuenta cervezas al año. Sobre todo, baijiu: un licor de más de cincuenta grados."
+},
+{
+"c": "MN",
+"st": "C",
+"val": 7.9,
+"v": "7,9 L",
+"vs": "7,9 L",
+"sub": "≈ 480 cervezas al año",
+"say": "Mongolia: unas cuatrocientas ochenta cervezas al año."
+},
+{
+"c": "KP",
+"st": "D",
+"val": 4.3,
+"v": "4,3 L",
+"vs": "4,3 L",
+"sub": "≈ 260 cervezas al año",
+"say": "Corea del Norte: unas doscientas sesenta cervezas al año."
+},
+{
+"c": "KR",
+"st": "C",
+"val": 8.2,
+"v": "8,2 L",
+"vs": "8,2 L",
+"sub": "≈ 500 cervezas al año",
+"say": "Corea del Sur: unas quinientas cervezas al año. ¡Y gran parte, en soju!"
+},
+{
+"c": "JP",
+"st": "C",
+"val": 6.6,
+"v": "6,6 L",
+"vs": "6,6 L",
+"sub": "≈ 400 cervezas al año",
+"say": "Japón: unas cuatrocientas cervezas al año. Y casi todo, cerveza y sake."
+},
+{
+"c": "TW",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Taiwán: sin datos de la OMS."
+},
+{
+"c": "AU",
+"st": "B",
+"val": 9.9,
+"v": "9,9 L",
+"vs": "9,9 L",
+"sub": "≈ 600 cervezas al año",
+"say": "Australia: unas seiscientas cervezas al año. ¡Y casi todo, cerveza!"
+},
+{
+"c": "NZ",
+"st": "B",
+"val": 9.6,
+"v": "9,6 L",
+"vs": "9,6 L",
+"sub": "≈ 580 cervezas al año",
+"say": "Nueva Zelanda: unas quinientas ochenta cervezas al año. Casi igual que Australia, claro."
+},
+{
+"c": "PG",
+"st": "D",
+"val": 1.7,
+"v": "1,7 L",
+"vs": "1,7 L",
+"sub": "≈ 100 cervezas al año",
+"say": "Papúa Nueva Guinea: unas cien cervezas al año."
+},
+{
+"c": "SB",
+"st": "D",
+"val": 1.7,
+"v": "1,7 L",
+"vs": "1,7 L",
+"sub": "≈ 100 cervezas al año",
+"say": "Islas Salomón: unas cien cervezas al año."
+},
+{
+"c": "VU",
+"st": "D",
+"val": 2.3,
+"v": "2,3 L",
+"vs": "2,3 L",
+"sub": "≈ 140 cervezas al año",
+"say": "Vanuatu: unas ciento cuarenta cervezas al año."
+},
+{
+"c": "FJ",
+"st": "D",
+"val": 3.7,
+"v": "3,7 L",
+"vs": "3,7 L",
+"sub": "≈ 220 cervezas al año",
+"say": "Fiyi: unas doscientas veinte cervezas al año."
+},
+{
+"c": "WS",
+"st": "D",
+"val": 2.6,
+"v": "2,6 L",
+"vs": "2,6 L",
+"sub": "≈ 160 cervezas al año",
+"say": "Samoa: unas ciento sesenta cervezas al año."
+},
+{
+"c": "TO",
+"st": "E",
+"val": 0.4,
+"v": "0,4 L",
+"vs": "0,4 L",
+"sub": "≈ 24 cervezas al año",
+"say": "Tonga: casi nada."
+},
+{
+"c": "KI",
+"st": "D",
+"val": 1.0,
+"v": "1,0 L",
+"vs": "1,0 L",
+"sub": "≈ 60 cervezas al año",
+"say": "Kiribati: unas sesenta cervezas al año."
+},
+{
+"c": "TV",
+"st": "D",
+"val": 1.2,
+"v": "1,2 L",
+"vs": "1,2 L",
+"sub": "≈ 70 cervezas al año",
+"say": "Tuvalu: unas setenta cervezas al año."
+},
+{
+"c": "NR",
+"st": "D",
+"val": 2.9,
+"v": "2,9 L",
+"vs": "2,9 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Nauru: unas ciento ochenta cervezas al año."
+},
+{
+"c": "MH",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Islas Marshall: sin datos."
+},
+{
+"c": "FM",
+"st": "D",
+"val": 2.2,
+"v": "2,2 L",
+"vs": "2,2 L",
+"sub": "≈ 130 cervezas al año",
+"say": "Micronesia: unas ciento treinta cervezas al año."
+},
+{
+"c": "PW",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Palaos: sin datos."
+},
+{
+"c": "MA",
+"st": "E",
+"val": 0.5,
+"v": "0,5 L",
+"vs": "0,5 L",
+"sub": "≈ 30 cervezas al año",
+"say": "Marruecos: casi nada."
+},
+{
+"c": "DZ",
+"st": "E",
+"val": 0.6,
+"v": "0,6 L",
+"vs": "0,6 L",
+"sub": "≈ 36 cervezas al año",
+"say": "Argelia: casi nada."
+},
+{
+"c": "TN",
+"st": "D",
+"val": 2.6,
+"v": "2,6 L",
+"vs": "2,6 L",
+"sub": "≈ 160 cervezas al año",
+"say": "Túnez: unas ciento sesenta cervezas al año."
+},
+{
+"c": "LY",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Libia: prácticamente cero. Prohibido."
+},
+{
+"c": "EG",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Egipto: casi nada. Casi nada, aunque las pirámides vieron nacer la cerveza."
+},
+{
+"c": "SD",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Sudán: prácticamente cero. Prohibido."
+},
+{
+"c": "SS",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Sudán del Sur: sin datos."
+},
+{
+"c": "ET",
+"st": "D",
+"val": 3.3,
+"v": "3,3 L",
+"vs": "3,3 L",
+"sub": "≈ 200 cervezas al año",
+"say": "Etiopía: unas doscientas cervezas al año."
+},
+{
+"c": "ER",
+"st": "D",
+"val": 1.3,
+"v": "1,3 L",
+"vs": "1,3 L",
+"sub": "≈ 80 cervezas al año",
+"say": "Eritrea: unas ochenta cervezas al año."
+},
+{
+"c": "DJ",
+"st": "E",
+"val": 0.4,
+"v": "0,4 L",
+"vs": "0,4 L",
+"sub": "≈ 24 cervezas al año",
+"say": "Yibuti: casi nada."
+},
+{
+"c": "SO",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Somalia: prácticamente cero. Prohibido."
+},
+{
+"c": "KE",
+"st": "D",
+"val": 2.9,
+"v": "2,9 L",
+"vs": "2,9 L",
+"sub": "≈ 180 cervezas al año",
+"say": "Kenia: unas ciento ochenta cervezas al año."
+},
+{
+"c": "UG",
+"st": "A",
+"val": 12.2,
+"v": "12,2 L",
+"vs": "12,2 L",
+"sub": "≈ 740 cervezas al año",
+"say": "Uganda: unas setecientas cuarenta cervezas al año. ¡Sorpresa! Uno de los que más beben de África."
+},
+{
+"c": "RW",
+"st": "D",
+"val": 1.8,
+"v": "1,8 L",
+"vs": "1,8 L",
+"sub": "≈ 110 cervezas al año",
+"say": "Ruanda: unas ciento diez cervezas al año."
+},
+{
+"c": "BI",
+"st": "D",
+"val": 4.1,
+"v": "4,1 L",
+"vs": "4,1 L",
+"sub": "≈ 250 cervezas al año",
+"say": "Burundi: unas doscientas cincuenta cervezas al año."
+},
+{
+"c": "TZ",
+"st": "B",
+"val": 10.4,
+"v": "10,4 L",
+"vs": "10,4 L",
+"sub": "≈ 630 cervezas al año",
+"say": "Tanzania: unas seiscientas treinta cervezas al año."
+},
+{
+"c": "MZ",
+"st": "D",
+"val": 2.1,
+"v": "2,1 L",
+"vs": "2,1 L",
+"sub": "≈ 130 cervezas al año",
+"say": "Mozambique: unas ciento treinta cervezas al año."
+},
+{
+"c": "MW",
+"st": "D",
+"val": 3.3,
+"v": "3,3 L",
+"vs": "3,3 L",
+"sub": "≈ 200 cervezas al año",
+"say": "Malaui: unas doscientas cervezas al año."
+},
+{
+"c": "ZM",
+"st": "D",
+"val": 3.8,
+"v": "3,8 L",
+"vs": "3,8 L",
+"sub": "≈ 230 cervezas al año",
+"say": "Zambia: unas doscientas treinta cervezas al año."
+},
+{
+"c": "ZW",
+"st": "D",
+"val": 3.7,
+"v": "3,7 L",
+"vs": "3,7 L",
+"sub": "≈ 220 cervezas al año",
+"say": "Zimbabue: unas doscientas veinte cervezas al año."
+},
+{
+"c": "BW",
+"st": "C",
+"val": 8.2,
+"v": "8,2 L",
+"vs": "8,2 L",
+"sub": "≈ 500 cervezas al año",
+"say": "Botsuana: unas quinientas cervezas al año."
+},
+{
+"c": "NA",
+"st": "C",
+"val": 5.9,
+"v": "5,9 L",
+"vs": "5,9 L",
+"sub": "≈ 360 cervezas al año",
+"say": "Namibia: unas trescientas sesenta cervezas al año."
+},
+{
+"c": "ZA",
+"st": "C",
+"val": 8.8,
+"v": "8,8 L",
+"vs": "8,8 L",
+"sub": "≈ 530 cervezas al año",
+"say": "Sudáfrica: unas quinientas treinta cervezas al año."
+},
+{
+"c": "LS",
+"st": "D",
+"val": 4.5,
+"v": "4,5 L",
+"vs": "4,5 L",
+"sub": "≈ 270 cervezas al año",
+"say": "Lesoto: unas doscientas setenta cervezas al año."
+},
+{
+"c": "SZ",
+"st": "C",
+"val": 8.2,
+"v": "8,2 L",
+"vs": "8,2 L",
+"sub": "≈ 500 cervezas al año",
+"say": "Esuatini: unas quinientas cervezas al año."
+},
+{
+"c": "MG",
+"st": "D",
+"val": 1.0,
+"v": "1,0 L",
+"vs": "1,0 L",
+"sub": "≈ 60 cervezas al año",
+"say": "Madagascar: unas sesenta cervezas al año."
+},
+{
+"c": "MU",
+"st": "C",
+"val": 7.8,
+"v": "7,8 L",
+"vs": "7,8 L",
+"sub": "≈ 470 cervezas al año",
+"say": "Mauricio: unas cuatrocientas setenta cervezas al año."
+},
+{
+"c": "KM",
+"st": "E",
+"val": 0.2,
+"v": "0,2 L",
+"vs": "0,2 L",
+"sub": "≈ 12 cervezas al año",
+"say": "Comoras: casi nada."
+},
+{
+"c": "SC",
+"st": "A",
+"val": 13.8,
+"v": "13,8 L",
+"vs": "13,8 L",
+"sub": "≈ 840 cervezas al año",
+"say": "Seychelles: unas ochocientas cuarenta cervezas al año. ¡El que más bebe de toda África! Unas islas paradisíacas... y muy fiesteras."
+},
+{
+"c": "AO",
+"st": "C",
+"val": 6.2,
+"v": "6,2 L",
+"vs": "6,2 L",
+"sub": "≈ 380 cervezas al año",
+"say": "Angola: unas trescientas ochenta cervezas al año."
+},
+{
+"c": "CD",
+"st": "D",
+"val": 2.1,
+"v": "2,1 L",
+"vs": "2,1 L",
+"sub": "≈ 130 cervezas al año",
+"say": "República Democrática del Congo: unas ciento treinta cervezas al año."
+},
+{
+"c": "CG",
+"st": "C",
+"val": 6.4,
+"v": "6,4 L",
+"vs": "6,4 L",
+"sub": "≈ 390 cervezas al año",
+"say": "Congo: unas trescientas noventa cervezas al año."
+},
+{
+"c": "GA",
+"st": "C",
+"val": 7.3,
+"v": "7,3 L",
+"vs": "7,3 L",
+"sub": "≈ 440 cervezas al año",
+"say": "Gabón: unas cuatrocientas cuarenta cervezas al año."
+},
+{
+"c": "GQ",
+"st": "C",
+"val": 7.0,
+"v": "7,0 L",
+"vs": "7,0 L",
+"sub": "≈ 420 cervezas al año",
+"say": "Guinea Ecuatorial: unas cuatrocientas veinte cervezas al año."
+},
+{
+"c": "CM",
+"st": "B",
+"val": 10.1,
+"v": "10,1 L",
+"vs": "10,1 L",
+"sub": "≈ 610 cervezas al año",
+"say": "Camerún: unas seiscientas diez cervezas al año."
+},
+{
+"c": "CF",
+"st": "D",
+"val": 1.9,
+"v": "1,9 L",
+"vs": "1,9 L",
+"sub": "≈ 120 cervezas al año",
+"say": "República Centroafricana: unas ciento veinte cervezas al año."
+},
+{
+"c": "TD",
+"st": "D",
+"val": 3.7,
+"v": "3,7 L",
+"vs": "3,7 L",
+"sub": "≈ 220 cervezas al año",
+"say": "Chad: unas doscientas veinte cervezas al año."
+},
+{
+"c": "NE",
+"st": "E",
+"val": 0.1,
+"v": "0,1 L",
+"vs": "0,1 L",
+"sub": "≈ 6 cervezas al año",
+"say": "Níger: casi nada."
+},
+{
+"c": "NG",
+"st": "D",
+"val": 4.2,
+"v": "4,2 L",
+"vs": "4,2 L",
+"sub": "≈ 250 cervezas al año",
+"say": "Nigeria: unas doscientas cincuenta cervezas al año. Y mucho, de vino de palma."
+},
+{
+"c": "BJ",
+"st": "C",
+"val": 8.4,
+"v": "8,4 L",
+"vs": "8,4 L",
+"sub": "≈ 510 cervezas al año",
+"say": "Benín: unas quinientas diez cervezas al año."
+},
+{
+"c": "TG",
+"st": "D",
+"val": 1.4,
+"v": "1,4 L",
+"vs": "1,4 L",
+"sub": "≈ 80 cervezas al año",
+"say": "Togo: unas ochenta cervezas al año."
+},
+{
+"c": "GH",
+"st": "D",
+"val": 4.6,
+"v": "4,6 L",
+"vs": "4,6 L",
+"sub": "≈ 280 cervezas al año",
+"say": "Ghana: unas doscientas ochenta cervezas al año."
+},
+{
+"c": "CI",
+"st": "D",
+"val": 2.8,
+"v": "2,8 L",
+"vs": "2,8 L",
+"sub": "≈ 170 cervezas al año",
+"say": "Costa de Marfil: unas ciento setenta cervezas al año."
+},
+{
+"c": "BF",
+"st": "B",
+"val": 9.8,
+"v": "9,8 L",
+"vs": "9,8 L",
+"sub": "≈ 590 cervezas al año",
+"say": "Burkina Faso: unas quinientas noventa cervezas al año."
+},
+{
+"c": "ML",
+"st": "D",
+"val": 4.3,
+"v": "4,3 L",
+"vs": "4,3 L",
+"sub": "≈ 260 cervezas al año",
+"say": "Malí: unas doscientas sesenta cervezas al año."
+},
+{
+"c": "MR",
+"st": "E",
+"val": 0.05,
+"v": "0 L",
+"vs": "0 L",
+"sub": "Menos de 0,1 litros",
+"say": "Mauritania: prácticamente cero. Prohibido."
+},
+{
+"c": "SN",
+"st": "E",
+"val": 0.4,
+"v": "0,4 L",
+"vs": "0,4 L",
+"sub": "≈ 24 cervezas al año",
+"say": "Senegal: casi nada."
+},
+{
+"c": "GM",
+"st": "D",
+"val": 1.2,
+"v": "1,2 L",
+"vs": "1,2 L",
+"sub": "≈ 70 cervezas al año",
+"say": "Gambia: unas setenta cervezas al año."
+},
+{
+"c": "GW",
+"st": "D",
+"val": 4.2,
+"v": "4,2 L",
+"vs": "4,2 L",
+"sub": "≈ 250 cervezas al año",
+"say": "Guinea-Bisáu: unas doscientas cincuenta cervezas al año."
+},
+{
+"c": "GN",
+"st": "E",
+"val": 0.4,
+"v": "0,4 L",
+"vs": "0,4 L",
+"sub": "≈ 24 cervezas al año",
+"say": "Guinea: casi nada."
+},
+{
+"c": "SL",
+"st": "E",
+"val": 0.2,
+"v": "0,2 L",
+"vs": "0,2 L",
+"sub": "≈ 12 cervezas al año",
+"say": "Sierra Leona: casi nada."
+},
+{
+"c": "LR",
+"st": "D",
+"val": 3.6,
+"v": "3,6 L",
+"vs": "3,6 L",
+"sub": "≈ 220 cervezas al año",
+"say": "Liberia: unas doscientas veinte cervezas al año."
+},
+{
+"c": "CV",
+"st": "D",
+"val": 2.8,
+"v": "2,8 L",
+"vs": "2,8 L",
+"sub": "≈ 170 cervezas al año",
+"say": "Cabo Verde: unas ciento setenta cervezas al año."
+},
+{
+"c": "ST",
+"st": "C",
+"val": 5.0,
+"v": "5,0 L",
+"vs": "5,0 L",
+"sub": "≈ 300 cervezas al año",
+"say": "Santo Tomé: unas trescientas cervezas al año."
+},
+{
+"c": "VA",
+"st": "X",
+"val": 0,
+"v": "SIN DATOS",
+"vs": "?",
+"sub": "Sin datos de la OMS",
+"say": "Vaticano: sin datos oficiales... aunque según algunos estudios, ¡es donde más vino se bebe por persona del mundo!"
+}
+],
+"T": {
+"RO": [
+"mgZYFBDKPJGhiZEAcf4X",
+"¡Somos los primeros del mundo! Vino, cerveza... y la tuica de la abuela."
+],
+"CZ": [
+"COD96vfwrPlMeaUXwauW",
+"Aquí la cerveza es más barata que el agua. ¡Y no es broma!"
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"¿Solo seiscientas treinta? ¡Pensaba que ganábamos nosotros!"
+],
+"FR": [
+"Pu9MMuPx0BqjFaVxHf8W",
+"Una copa de vino en cada comida. ¡Es cultura, no alcohol!"
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"Seiscientas ochenta cañas, tío. ¡Pero repartidas y con tapa!"
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"¡Trescientas sesenta chelas nomás, güey! Y bien frías."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Casi quinientas, che! Y todas con asado."
+],
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¡Y aquí no puedes beber hasta los veintiún años!"
+],
+"GB": [
+"erjfZbWOeOlXoejyglLN",
+"Seiscientas veinte pintas. Lo que viene siendo... un viernes en el pub."
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"Bebemos poco... ¡pero los viernes, con el jefe, mucho!"
+],
+"IR": [
+"TXoBVQ9S1J8PyUCOfL3s",
+"Aquí está prohibido. Oficialmente... no bebemos nada."
+],
+"IT": [
+"EUB39iBkSWvtMTIGWmNE",
+"¡Vino sí, pero con la pasta! Nunca solo."
+],
+"BR": [
+"BECjFqjKpX1jVslC0trK",
+"¡Casi quinientas! Y la mitad, en caipiriña."
+],
+"AU": [
+"dSX8MUEljgxrFygPwhF5",
+"¿Seiscientas? ¡Eso es una barbacoa, mate!"
+],
+"UG": [
+"3W7TIElBzp1JQ8BxQuXK",
+"¡Setecientas cuarenta! Somos de los que más beben de África... ¡y lo celebramos!"
+]
+},
+"cfg": {
+"title": "¿CUÁNTO ALCOHOL BEBE CADA PAÍS?",
+"icon": "beer",
+"t1": "¿CUÁNTO ALCOHOL",
+"t2": "BEBE CADA PAÍS?",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "A",
+"label": "MÁS DE 700 CERVEZAS",
+"short": "+700",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "happy"
+},
+{
+"k": "B",
+"label": "MÁS DE 500 CERVEZAS",
+"short": "+500",
+"col": "#ff8c2e",
+"cold": "#b35a0c",
+"mood": "happy"
+},
+{
+"k": "C",
+"label": "MÁS DE 300 CERVEZAS",
+"short": "+300",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "happy"
+},
+{
+"k": "D",
+"label": "MENOS DE 300",
+"short": "-300",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "angry"
+},
+{
+"k": "E",
+"label": "CASI NADA",
+"short": "-1 L",
+"col": "#9b5de5",
+"cold": "#5e2ca5",
+"mood": "sad"
+},
+{
+"k": "X",
+"label": "SIN DATOS",
+"short": "SIN DATOS",
+"col": "#8f86a8",
+"cold": "#5c5475",
+"mood": "sad"
+}
+],
+"balls": [
+"RO",
+"CZ",
+"RU",
+"FR",
+"SA",
+"IR"
+],
+"ballMoods": [
+"happy",
+"happy",
+"happy",
+"happy",
+"sad",
+"sad"
+],
+"best": [
+"RO",
+"16,9 LITROS",
+"+1.000 CERVEZAS"
+],
+"worst": [
+"SA",
+"0 LITROS",
+"PROHIBIDO"
+],
+"ask": "¿Y EN TU PAÍS CUÁNTO SE BEBE? ¡COMENTA!",
+"head": "ALCOHOL"
+},
+"intro": [
+"En Rumanía se bebe el equivalente a más de mil cervezas por persona al año. En Arabia Saudí... prácticamente cero, porque está prohibido. Hoy vemos cuánto alcohol bebe de verdad cada uno de los ciento noventa y siete países.",
+"Para que se entienda, lo pasamos a cervezas.",
+"Rojo: más de setecientas al año.",
+"Naranja: más de quinientas.",
+"Amarillo: más de trescientas.",
+"Verde: menos de trescientas.",
+"Y morado: casi nada. ¡Vamos!"
+],
+"outro": [
+"¿Y en tu país, cuánto se bebe? ¡Comenta!"
+]
+}

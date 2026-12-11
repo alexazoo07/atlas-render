@@ -1,0 +1,22 @@
+name: dl
+run-name: dl ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {required: true}
+      list: {required: true}
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir o
+          while IFS=' ' read -r name u; do
+            [ -z "$u" ] && continue
+            curl -sfL -A "Mozilla/5.0" -o "o/$name.img" "$u" && echo "OK $name $(stat -c %s o/$name.img) $(file -b o/$name.img|cut -c1-50)" || echo "FAIL $name"
+          done < "${{ inputs.list }}"
+          cd o && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm img
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/img-${{ inputs.tag }}

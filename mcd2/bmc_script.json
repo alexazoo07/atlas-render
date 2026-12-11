@@ -1,0 +1,2022 @@
+{
+"key": "bmc",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "D",
+"val": 0.86,
+"v": "52 MIN",
+"vs": "52 MIN",
+"sub": "6,22 $ · 6,22 $",
+"say": "Estados Unidos: seis dólares con veintidós... cincuenta y dos minutos de trabajo. ¡Y aquí nació el Big Mac, en 1967!"
+},
+{
+"c": "CA",
+"st": "E",
+"val": 0.488,
+"v": "29 MIN",
+"vs": "29 MIN",
+"sub": "8,17 dólares · 5,81 $",
+"say": "Canadá: ocho dólares canadienses con diecisiete... veintinueve minutos de trabajo. Y aquí McDonald's inventó el McLobster."
+},
+{
+"c": "MX",
+"st": "C",
+"val": 2.09,
+"v": "2,1 H",
+"vs": "2,1 H",
+"sub": "109 pesos · 6,27 $",
+"say": "México: ciento nueve pesos mexicanos... dos horas de trabajo. Y eso que el sueldo mínimo ha subido muchísimo."
+},
+{
+"c": "GB",
+"st": "E",
+"val": 0.439,
+"v": "26 MIN",
+"vs": "26 MIN",
+"sub": "5,49 £ · 7,40 $",
+"say": "Reino Unido: cinco libras con cuarenta y nueve... veintiséis minutos de trabajo. Y con un sueldo mínimo de los más altos."
+},
+{
+"c": "IE",
+"st": "E",
+"val": 0.453,
+"v": "27 MIN",
+"vs": "27 MIN",
+"sub": "6,4 € · 7,42 $ · precio aprox.",
+"say": "Irlanda: seis euros con cuarenta... veintisiete minutos de trabajo."
+},
+{
+"c": "FR",
+"st": "D",
+"val": 0.623,
+"v": "37 MIN",
+"vs": "37 MIN",
+"sub": "6,54 € · 7,59 $ · precio aprox.",
+"say": "Francia: seis euros con cincuenta y cuatro... treinta y siete minutos de trabajo. Y con el menú, más de nueve euros."
+},
+{
+"c": "ES",
+"st": "D",
+"val": 0.647,
+"v": "39 MIN",
+"vs": "39 MIN",
+"sub": "5,15 € · 5,97 $ · precio aprox.",
+"say": "España: cinco euros con quince... treinta y nueve minutos de trabajo. De los Big Mac más baratos de Europa occidental."
+},
+{
+"c": "PT",
+"st": "C",
+"val": 1.119,
+"v": "1,1 H",
+"vs": "1,1 H",
+"sub": "5,4 € · 6,26 $ · precio aprox.",
+"say": "Portugal: cinco euros con cuarenta... una hora de trabajo."
+},
+{
+"c": "AD",
+"st": "D",
+"val": 0.81,
+"v": "49 MIN",
+"vs": "49 MIN",
+"sub": "6 € · 6,96 $ · precio aprox.",
+"say": "Andorra: seis euros... cuarenta y nueve minutos de trabajo."
+},
+{
+"c": "IT",
+"st": "D",
+"val": 0.669,
+"v": "40 MIN",
+"vs": "40 MIN",
+"sub": "6 € · 6,96 $ · sueldo aprox.",
+"say": "Italia: seis euros... cuarenta minutos de trabajo. Aquí no hay sueldo mínimo: lo fijan los convenios."
+},
+{
+"c": "SM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2019",
+"say": "San Marino: se fue en 2019."
+},
+{
+"c": "MT",
+"st": "C",
+"val": 1.298,
+"v": "1,3 H",
+"vs": "1,3 H",
+"sub": "4,95 € · 5,74 $ · precio aprox.",
+"say": "Malta: cuatro euros con noventa y cinco... una hora y cuarto de trabajo."
+},
+{
+"c": "MC",
+"st": "D",
+"val": 0.589,
+"v": "35 MIN",
+"vs": "35 MIN",
+"sub": "6,5 € · 7,54 $ · precio aprox.",
+"say": "Mónaco: seis euros con cincuenta... treinta y cinco minutos de trabajo."
+},
+{
+"c": "CH",
+"st": "E",
+"val": 0.301,
+"v": "18 MIN",
+"vs": "18 MIN",
+"sub": "7,3 francos · 9,04 $ · sueldo aprox.",
+"say": "Suiza: siete francos suizos con treinta... dieciocho minutos de trabajo. ¡El Big Mac más caro del mundo! Pero con el sueldo mínimo de Ginebra, se paga en un momento."
+},
+{
+"c": "LI",
+"st": "E",
+"val": 0.362,
+"v": "22 MIN",
+"vs": "22 MIN",
+"sub": "7,3 francos · 9,05 $ · sueldo aprox.",
+"say": "Liechtenstein: siete francos suizos con treinta... veintidós minutos de trabajo."
+},
+{
+"c": "AT",
+"st": "D",
+"val": 0.56,
+"v": "34 MIN",
+"vs": "34 MIN",
+"sub": "5,6 € · 6,50 $ · sueldo aprox.",
+"say": "Austria: cinco euros con sesenta... treinta y cuatro minutos de trabajo."
+},
+{
+"c": "DE",
+"st": "D",
+"val": 0.504,
+"v": "30 MIN",
+"vs": "30 MIN",
+"sub": "6,99 € · 8,11 $ · precio aprox.",
+"say": "Alemania: seis euros con noventa y nueve... treinta minutos de trabajo. Aunque aquí bajaron el IVA de la comida en 2026."
+},
+{
+"c": "LU",
+"st": "E",
+"val": 0.38,
+"v": "23 MIN",
+"vs": "23 MIN",
+"sub": "5,95 € · 6,90 $ · precio aprox.",
+"say": "Luxemburgo: cinco euros con noventa y cinco... veintitrés minutos de trabajo. Con el sueldo mínimo más alto del planeta."
+},
+{
+"c": "BE",
+"st": "E",
+"val": 0.464,
+"v": "28 MIN",
+"vs": "28 MIN",
+"sub": "5,65 € · 6,55 $ · precio aprox.",
+"say": "Bélgica: cinco euros con sesenta y cinco... veintiocho minutos de trabajo."
+},
+{
+"c": "NL",
+"st": "E",
+"val": 0.411,
+"v": "25 MIN",
+"vs": "25 MIN",
+"sub": "6,03 € · 6,99 $ · precio aprox.",
+"say": "Países Bajos: seis euros con tres... veinticinco minutos de trabajo."
+},
+{
+"c": "DK",
+"st": "E",
+"val": 0.352,
+"v": "21 MIN",
+"vs": "21 MIN",
+"sub": "46 coronas · 7,04 $ · sueldo aprox.",
+"say": "Dinamarca: cuarenta y seis coronas danesas... veintiún minutos de trabajo. Sin sueldo mínimo... pero con sueldos altísimos."
+},
+{
+"c": "NO",
+"st": "E",
+"val": 0.403,
+"v": "24 MIN",
+"vs": "24 MIN",
+"sub": "78 coronas · 8,05 $ · sueldo aprox.",
+"say": "Noruega: setenta y ocho coronas noruegas... veinticuatro minutos de trabajo. ¡Ocho dólares! Pero allí los sueldos también son de los más altos."
+},
+{
+"c": "SE",
+"st": "E",
+"val": 0.477,
+"v": "29 MIN",
+"vs": "29 MIN",
+"sub": "69 coronas · 7,16 $ · sueldo aprox.",
+"say": "Suecia: sesenta y nueve coronas suecas... veintinueve minutos de trabajo. Aquí no hay sueldo mínimo: también por convenio."
+},
+{
+"c": "FI",
+"st": "D",
+"val": 0.576,
+"v": "35 MIN",
+"vs": "35 MIN",
+"sub": "6,45 € · 7,48 $ · sueldo aprox.",
+"say": "Finlandia: seis euros con cuarenta y cinco... treinta y cinco minutos de trabajo."
+},
+{
+"c": "IS",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2009",
+"say": "Islandia: se fue en 2009... y el último Big Mac sigue expuesto en una vitrina, ¡sin pudrirse!"
+},
+{
+"c": "PL",
+"st": "D",
+"val": 0.866,
+"v": "52 MIN",
+"vs": "52 MIN",
+"sub": "23,5 eslotis · 6,22 $",
+"say": "Polonia: veintitrés eslotis con cincuenta... cincuenta y dos minutos de trabajo."
+},
+{
+"c": "CZ",
+"st": "D",
+"val": 0.863,
+"v": "52 MIN",
+"vs": "52 MIN",
+"sub": "115 coronas · 5,43 $",
+"say": "Chequia: ciento quince coronas checas... cincuenta y dos minutos de trabajo."
+},
+{
+"c": "SK",
+"st": "C",
+"val": 1.222,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "4,8 € · 5,57 $ · precio aprox.",
+"say": "Eslovaquia: cuatro euros con ochenta... una hora y cuarto de trabajo."
+},
+{
+"c": "HU",
+"st": "C",
+"val": 1.2,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "1.660 florines · 5,30 $",
+"say": "Hungría: mil seiscientos sesenta florines... una hora y cuarto de trabajo.",
+"big": [
+"1.660",
+"FLORINES"
+]
+},
+{
+"c": "SI",
+"st": "D",
+"val": 0.651,
+"v": "39 MIN",
+"vs": "39 MIN",
+"sub": "4,4 € · 5,10 $ · precio aprox.",
+"say": "Eslovenia: cuatro euros con cuarenta... treinta y nueve minutos de trabajo."
+},
+{
+"c": "HR",
+"st": "C",
+"val": 1.05,
+"v": "1,0 H",
+"vs": "1,0 H",
+"sub": "4,7 € · 5,45 $ · precio aprox.",
+"say": "Croacia: cuatro euros con setenta... una hora de trabajo."
+},
+{
+"c": "BA",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2022",
+"say": "Bosnia: se fue en 2022."
+},
+{
+"c": "RS",
+"st": "B",
+"val": 3.323,
+"v": "3,3 H",
+"vs": "3,3 H",
+"sub": "580 dinares · 5,77 $ · precio aprox.",
+"say": "Serbia: quinientos ochenta dinares... tres horas y cuarto de trabajo."
+},
+{
+"c": "ME",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2007",
+"say": "Montenegro: se fue en 2007."
+},
+{
+"c": "XK",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Kosovo: no hay."
+},
+{
+"c": "AL",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Albania: no hay. Uno de los pocos de Europa."
+},
+{
+"c": "MK",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2013",
+"say": "Macedonia del Norte: se fue en 2013."
+},
+{
+"c": "GR",
+"st": "D",
+"val": 0.85,
+"v": "51 MIN",
+"vs": "51 MIN",
+"sub": "4,9 € · 5,68 $ · precio aprox.",
+"say": "Grecia: cuatro euros con noventa... cincuenta y un minutos de trabajo."
+},
+{
+"c": "BG",
+"st": "C",
+"val": 1.607,
+"v": "1,6 H",
+"vs": "1,6 H",
+"sub": "5,45 € · 6,32 $ · precio aprox.",
+"say": "Bulgaria: cinco euros con cuarenta y cinco... una hora y media de trabajo."
+},
+{
+"c": "RO",
+"st": "D",
+"val": 0.759,
+"v": "46 MIN",
+"vs": "46 MIN",
+"sub": "18,35 lei · 4,01 $",
+"say": "Rumanía: dieciocho lei con treinta y cinco... cuarenta y seis minutos de trabajo."
+},
+{
+"c": "MD",
+"st": "B",
+"val": 3.559,
+"v": "3,6 H",
+"vs": "3,6 H",
+"sub": "80 lei · 4,56 $",
+"say": "Moldavia: ochenta lei... tres horas y media de trabajo."
+},
+{
+"c": "UA",
+"st": "C",
+"val": 2.834,
+"v": "2,8 H",
+"vs": "2,8 H",
+"sub": "149 grivnas · 3,34 $",
+"say": "Ucrania: ciento cuarenta y nueve grivnas... casi tres horas de trabajo. Y siguen abiertos a pesar de la guerra."
+},
+{
+"c": "BY",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2022",
+"say": "Bielorrusia: se fue en 2022, junto con Rusia."
+},
+{
+"c": "LT",
+"st": "D",
+"val": 0.688,
+"v": "41 MIN",
+"vs": "41 MIN",
+"sub": "4,45 € · 5,16 $ · precio aprox.",
+"say": "Lituania: cuatro euros con cuarenta y cinco... cuarenta y un minutos de trabajo."
+},
+{
+"c": "LV",
+"st": "D",
+"val": 0.783,
+"v": "47 MIN",
+"vs": "47 MIN",
+"sub": "3,95 € · 4,58 $ · precio aprox.",
+"say": "Letonia: tres euros con noventa y cinco... cuarenta y siete minutos de trabajo."
+},
+{
+"c": "EE",
+"st": "C",
+"val": 1.155,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "4,7 € · 5,45 $ · precio aprox.",
+"say": "Estonia: cuatro euros con setenta... una hora y cuarto de trabajo."
+},
+{
+"c": "RU",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2022",
+"say": "Rusia: se fue en 2022. Ahora tienen una copia: \"Vkusno i tochka\", que significa \"rico y punto\"."
+},
+{
+"c": "CY",
+"st": "D",
+"val": 0.867,
+"v": "52 MIN",
+"vs": "52 MIN",
+"sub": "5 € · 5,80 $ · precio aprox.",
+"say": "Chipre: cinco euros... cincuenta y dos minutos de trabajo."
+},
+{
+"c": "TR",
+"st": "C",
+"val": 1.996,
+"v": "2,0 H",
+"vs": "2,0 H",
+"sub": "325 liras · 6,91 $",
+"say": "Turquía: trescientas veinticinco liras turcas... dos horas de trabajo. Y el precio sube cada pocos meses por la inflación."
+},
+{
+"c": "CO",
+"st": "B",
+"val": 3.963,
+"v": "4,0 H",
+"vs": "4,0 H",
+"sub": "25.900 pesos · 8,00 $",
+"say": "Colombia: veinticinco mil novecientos pesos colombianos... cuatro horas de trabajo. ¡De los Big Mac más caros del mundo en dólares!",
+"big": [
+"25.900",
+"PESOS COLOMBIANOS"
+]
+},
+{
+"c": "VE",
+"st": "A",
+"val": 1562.467,
+"v": "9 MESES",
+"vs": "9 MESES",
+"sub": "3.267 bolívares · 4,51 $",
+"say": "Venezuela: tres mil doscientos sesenta y siete bolívares... ¡Con el sueldo mínimo oficial harían falta nueve meses! Aunque con los bonos, la gente cobra bastante más.",
+"big": [
+"3.267",
+"BOLÍVARES"
+]
+},
+{
+"c": "EC",
+"st": "C",
+"val": 1.798,
+"v": "1,8 H",
+"vs": "1,8 H",
+"sub": "5 $ · 5,00 $ · precio aprox.",
+"say": "Ecuador: cinco dólares... casi dos horas de trabajo. En dólares, porque allí usan el dólar."
+},
+{
+"c": "PE",
+"st": "C",
+"val": 2.721,
+"v": "2,7 H",
+"vs": "2,7 H",
+"sub": "16,9 soles · 4,99 $",
+"say": "Perú: dieciséis soles con noventa... casi tres horas de trabajo."
+},
+{
+"c": "BO",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2002",
+"say": "Bolivia: se fue en 2002. Los bolivianos prefirieron sus salteñas."
+},
+{
+"c": "CL",
+"st": "C",
+"val": 1.695,
+"v": "1,7 H",
+"vs": "1,7 H",
+"sub": "4.990 pesos · 5,41 $",
+"say": "Chile: cuatro mil novecientos noventa pesos chilenos... casi dos horas de trabajo.",
+"big": [
+"4.990",
+"PESOS CHILENOS"
+]
+},
+{
+"c": "AR",
+"st": "B",
+"val": 3.723,
+"v": "3,7 H",
+"vs": "3,7 H",
+"sub": "8.700 pesos · 5,91 $",
+"say": "Argentina: ocho mil setecientos pesos argentinos... casi cuatro horas de trabajo. Con tanta inflación, aquí los precios cambian casi cada mes.",
+"big": [
+"8.700",
+"PESOS ARGENTINOS"
+]
+},
+{
+"c": "UY",
+"st": "B",
+"val": 3.056,
+"v": "3,1 H",
+"vs": "3,1 H",
+"sub": "359 pesos · 8,94 $",
+"say": "Uruguay: trescientos cincuenta y nueve pesos uruguayos... tres horas de trabajo. ¡El más caro de Sudamérica!"
+},
+{
+"c": "PY",
+"st": "C",
+"val": 2.046,
+"v": "2,0 H",
+"vs": "2,0 H",
+"sub": "30.000 guaraníes · 4,29 $ · precio aprox.",
+"say": "Paraguay: treinta mil guaraníes... dos horas de trabajo.",
+"big": [
+"30.000",
+"GUARANÍES"
+]
+},
+{
+"c": "BR",
+"st": "C",
+"val": 2.597,
+"v": "2,6 H",
+"vs": "2,6 H",
+"sub": "23,9 reales · 4,71 $",
+"say": "Brasil: veintitrés reales con noventa... dos horas y media de trabajo. Y ojo, que el menú completo cuesta casi el doble."
+},
+{
+"c": "GY",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Guyana: tampoco."
+},
+{
+"c": "SR",
+"st": "C",
+"val": 2.069,
+"v": "2,1 H",
+"vs": "2,1 H",
+"sub": "220 dólares · 5,95 $ · precio aprox.",
+"say": "Surinam: doscientos veinte dólares surinameses... dos horas de trabajo."
+},
+{
+"c": "PA",
+"st": "C",
+"val": 1.238,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "5,5 $ · 5,50 $ · precio aprox.",
+"say": "Panamá: cinco dólares con cincuenta... una hora y cuarto de trabajo. En dólares, como en Ecuador."
+},
+{
+"c": "CR",
+"st": "C",
+"val": 2.011,
+"v": "2,0 H",
+"vs": "2,0 H",
+"sub": "3.150 colones · 7,00 $",
+"say": "Costa Rica: tres mil ciento cincuenta colones... dos horas de trabajo.",
+"big": [
+"3.150",
+"COLONES"
+]
+},
+{
+"c": "NI",
+"st": "B",
+"val": 5.71,
+"v": "5,7 H",
+"vs": "5,7 H",
+"sub": "187 córdobas · 5,11 $",
+"say": "Nicaragua: ciento ochenta y siete córdobas... casi seis horas de trabajo. De los más caros de Centroamérica para su sueldo."
+},
+{
+"c": "HN",
+"st": "C",
+"val": 2.228,
+"v": "2,2 H",
+"vs": "2,2 H",
+"sub": "139 lempiras · 5,19 $",
+"say": "Honduras: ciento treinta y nueve lempiras... dos horas y cuarto de trabajo."
+},
+{
+"c": "SV",
+"st": "C",
+"val": 2.124,
+"v": "2,1 H",
+"vs": "2,1 H",
+"sub": "5 $ · 5,00 $ · precio aprox.",
+"say": "El Salvador: cinco dólares... dos horas de trabajo. También en dólares."
+},
+{
+"c": "GT",
+"st": "C",
+"val": 1.611,
+"v": "1,6 H",
+"vs": "1,6 H",
+"sub": "34 quetzales · 4,46 $",
+"say": "Guatemala: treinta y cuatro quetzales... una hora y media de trabajo."
+},
+{
+"c": "BZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Belice: aquí no hay."
+},
+{
+"c": "CU",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Solo en la base de Guantánamo",
+"say": "Cuba: solo hay uno... ¡en la base americana de Guantánamo!"
+},
+{
+"c": "JM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2005",
+"say": "Jamaica: se fue en 2005."
+},
+{
+"c": "HT",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Haití: sin Big Mac."
+},
+{
+"c": "DO",
+"st": "C",
+"val": 2.935,
+"v": "2,9 H",
+"vs": "2,9 H",
+"sub": "320 pesos · 5,08 $ · precio aprox.",
+"say": "República Dominicana: trescientos veinte pesos dominicanos... tres horas de trabajo."
+},
+{
+"c": "BS",
+"st": "C",
+"val": 1.241,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "6,5 $ · 6,50 $ · precio aprox.",
+"say": "Bahamas: seis dólares con cincuenta... una hora y cuarto de trabajo."
+},
+{
+"c": "BB",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 1990",
+"say": "Barbados: se fue en 1990."
+},
+{
+"c": "TT",
+"st": "C",
+"val": 2.663,
+"v": "2,7 H",
+"vs": "2,7 H",
+"sub": "40 dólares · 5,90 $ · precio aprox.",
+"say": "Trinidad y Tobago: cuarenta dólares de Trinidad... casi tres horas de trabajo."
+},
+{
+"c": "GD",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Granada: tampoco."
+},
+{
+"c": "VC",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "San Vicente: aquí no hay."
+},
+{
+"c": "LC",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Santa Lucía: no hay McDonald's."
+},
+{
+"c": "DM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Dominica: ni un McDonald's."
+},
+{
+"c": "AG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Antigua y Barbuda: sin Big Mac."
+},
+{
+"c": "KN",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "San Cristóbal y Nieves: nada."
+},
+{
+"c": "GE",
+"st": "A",
+"val": 146.276,
+"v": "146 H",
+"vs": "146 H",
+"sub": "15,95 laris · 5,91 $ · precio aprox.",
+"say": "Georgia: quince laris con noventa y cinco... ciento cuarenta y seis horas de trabajo. ¡El sueldo mínimo legal es de veinte laris al mes... y no se ha tocado desde 1999!"
+},
+{
+"c": "AM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Armenia: no hay."
+},
+{
+"c": "AZ",
+"st": "B",
+"val": 3.641,
+"v": "3,6 H",
+"vs": "3,6 H",
+"sub": "7,25 manats · 4,26 $",
+"say": "Azerbaiyán: siete manats con veinticinco... casi cuatro horas de trabajo."
+},
+{
+"c": "KZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2023",
+"say": "Kazajistán: se fue en 2023."
+},
+{
+"c": "UZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Uzbekistán: no hay... aunque lleva años prometiéndolo."
+},
+{
+"c": "TM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Turkmenistán: ni un McDonald's."
+},
+{
+"c": "KG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Kirguistán: sin Big Mac."
+},
+{
+"c": "TJ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Tayikistán: nada."
+},
+{
+"c": "AF",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Afganistán: nada."
+},
+{
+"c": "IR",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Irán: no hay. Pero tienen una copia: \"Mash Donald's\"."
+},
+{
+"c": "IQ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Irak: no hay... aunque hay muchos con nombre parecido."
+},
+{
+"c": "SY",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Siria: ni un McDonald's."
+},
+{
+"c": "LB",
+"st": "B",
+"val": 4.645,
+"v": "4,6 H",
+"vs": "4,6 H",
+"sub": "480.000 libras · 5,36 $",
+"say": "Líbano: cuatrocientas ochenta mil libras libanesas... casi cinco horas de trabajo. ¡Por una hamburguesa! Con la crisis, la libra ya casi no vale nada.",
+"big": [
+"480.000",
+"LIBRAS LIBANESAS"
+]
+},
+{
+"c": "IL",
+"st": "D",
+"val": 0.666,
+"v": "40 MIN",
+"vs": "40 MIN",
+"sub": "23 séqueles · 7,67 $",
+"say": "Israel: veintitrés séqueles... cuarenta minutos de trabajo. Con McDonald's kosher, que cierran en sábado."
+},
+{
+"c": "PS",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Palestina: sin Big Mac."
+},
+{
+"c": "JO",
+"st": "C",
+"val": 1.355,
+"v": "1,4 H",
+"vs": "1,4 H",
+"sub": "2,5 dinares · 3,53 $",
+"say": "Jordania: dos dinares con cincuenta... una hora y cuarto de trabajo."
+},
+{
+"c": "SA",
+"st": "D",
+"val": 0.822,
+"v": "49 MIN",
+"vs": "49 MIN",
+"sub": "19 riyales · 5,06 $",
+"say": "Arabia Saudí: diecinueve riyales... cuarenta y nueve minutos de trabajo."
+},
+{
+"c": "YE",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Yemen: nada."
+},
+{
+"c": "OM",
+"st": "C",
+"val": 1.163,
+"v": "1,2 H",
+"vs": "1,2 H",
+"sub": "1,53 riales · 3,97 $",
+"say": "Omán: un rial con cincuenta y tres... una hora y cuarto de trabajo."
+},
+{
+"c": "AE",
+"st": "B",
+"val": 3.233,
+"v": "3,2 H",
+"vs": "3,2 H",
+"sub": "19 dírhams · 5,17 $ · sueldo aprox.",
+"say": "Emiratos Árabes: diecinueve dírhams... tres horas y cuarto de trabajo. Aquí no hay sueldo mínimo: contamos lo que cobran los que menos ganan."
+},
+{
+"c": "QA",
+"st": "B",
+"val": 3.127,
+"v": "3,1 H",
+"vs": "3,1 H",
+"sub": "18 riyales · 4,94 $",
+"say": "Catar: dieciocho riyales... tres horas y cuarto de trabajo. Y es uno de los países más ricos del mundo."
+},
+{
+"c": "BH",
+"st": "C",
+"val": 2.984,
+"v": "3,0 H",
+"vs": "3,0 H",
+"sub": "1,8 dinares · 4,77 $ · sueldo aprox.",
+"say": "Baréin: un dinar con ochenta... tres horas de trabajo."
+},
+{
+"c": "KW",
+"st": "B",
+"val": 3.63,
+"v": "3,6 H",
+"vs": "3,6 H",
+"sub": "1,4 dinares · 4,52 $",
+"say": "Kuwait: un dinar con cuarenta... casi cuatro horas de trabajo."
+},
+{
+"c": "IN",
+"st": "B",
+"val": 7.734,
+"v": "7,7 H",
+"vs": "7,7 H",
+"sub": "236,25 rupias · 2,45 $",
+"say": "India: doscientas treinta y seis rupias con veinticinco... casi ocho horas de trabajo. Pero aquí no es de ternera: es el Maharaja Mac, de pollo."
+},
+{
+"c": "PK",
+"st": "B",
+"val": 5.064,
+"v": "5,1 H",
+"vs": "5,1 H",
+"sub": "1.080 rupias · 3,89 $",
+"say": "Pakistán: mil ochenta rupias... cinco horas de trabajo. ¡Medio día de trabajo por una hamburguesa!",
+"big": [
+"1.080",
+"RUPIAS"
+]
+},
+{
+"c": "NP",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Nepal: no hay."
+},
+{
+"c": "BT",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Bután: aquí no hay."
+},
+{
+"c": "BD",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Bangladés: ni uno, en un país de ciento setenta millones."
+},
+{
+"c": "LK",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Se fue en 2024",
+"say": "Sri Lanka: se fue en 2024."
+},
+{
+"c": "MV",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Maldivas: sin Big Mac."
+},
+{
+"c": "MM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Myanmar: no hay."
+},
+{
+"c": "TH",
+"st": "C",
+"val": 2.751,
+"v": "2,8 H",
+"vs": "2,8 H",
+"sub": "135 bats · 4,02 $",
+"say": "Tailandia: ciento treinta y cinco bats... casi tres horas de trabajo. Aquí el Ronald McDonald saluda con las manos juntas."
+},
+{
+"c": "LA",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Laos: no hay."
+},
+{
+"c": "KH",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Camboya: no hay. Aquí ganó Burger King."
+},
+{
+"c": "VN",
+"st": "C",
+"val": 2.191,
+"v": "2,2 H",
+"vs": "2,2 H",
+"sub": "76.000 dongs · 2,89 $",
+"say": "Vietnam: setenta y seis mil dongs... dos horas y cuarto de trabajo. ¡Aquí todos son millonarios... en dongs!",
+"big": [
+"76.000",
+"DONGS"
+]
+},
+{
+"c": "MY",
+"st": "C",
+"val": 1.841,
+"v": "1,8 H",
+"vs": "1,8 H",
+"sub": "14,55 ringgits · 3,57 $",
+"say": "Malasia: catorce ringgits con cincuenta y cinco... casi dos horas de trabajo. Aquí lo llaman \"Mekdi\"."
+},
+{
+"c": "SG",
+"st": "D",
+"val": 0.722,
+"v": "43 MIN",
+"vs": "43 MIN",
+"sub": "7,45 dólares · 5,77 $ · sueldo aprox.",
+"say": "Singapur: siete dólares de Singapur con cuarenta y cinco... cuarenta y tres minutos de trabajo. Aquí no hay sueldo mínimo general."
+},
+{
+"c": "ID",
+"st": "B",
+"val": 3.41,
+"v": "3,4 H",
+"vs": "3,4 H",
+"sub": "43.000 rupias · 2,38 $",
+"say": "Indonesia: cuarenta y tres mil rupias... tres horas y media de trabajo. ¡Y aun así es de los más baratos del mundo: dos dólares y medio!",
+"big": [
+"43.000",
+"RUPIAS"
+]
+},
+{
+"c": "BN",
+"st": "C",
+"val": 1.938,
+"v": "1,9 H",
+"vs": "1,9 H",
+"sub": "5,5 dólares · 4,26 $ · sueldo aprox.",
+"say": "Brunéi: cinco dólares de Brunéi con cincuenta... dos horas de trabajo."
+},
+{
+"c": "PH",
+"st": "C",
+"val": 1.43,
+"v": "1,4 H",
+"vs": "1,4 H",
+"sub": "169 pesos · 2,74 $",
+"say": "Filipinas: ciento sesenta y nueve pesos filipinos... una hora y media de trabajo. Aquí el rey no es McDonald's... ¡es Jollibee!"
+},
+{
+"c": "TL",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Timor Oriental: no hay McDonald's."
+},
+{
+"c": "CN",
+"st": "B",
+"val": 3.042,
+"v": "3,0 H",
+"vs": "3,0 H",
+"sub": "26,5 yuanes · 3,91 $",
+"say": "China: veintiséis yuanes con cincuenta... tres horas de trabajo. Aquí McDonald's se llama \"Arcos Dorados\"."
+},
+{
+"c": "MN",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Mongolia: no hay. Pero sí KFC."
+},
+{
+"c": "KP",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Corea del Norte: nada. Aquí ni hamburguesas americanas, ni nada."
+},
+{
+"c": "KR",
+"st": "E",
+"val": 0.38,
+"v": "23 MIN",
+"vs": "23 MIN",
+"sub": "5.700 wones · 3,84 $",
+"say": "Corea del Sur: cinco mil setecientos wones... veintitrés minutos de trabajo. Con uno de los sueldos mínimos más altos de Asia.",
+"big": [
+"5.700",
+"WONES"
+]
+},
+{
+"c": "JP",
+"st": "E",
+"val": 0.477,
+"v": "29 MIN",
+"vs": "29 MIN",
+"sub": "500 yenes · 3,08 $",
+"say": "Japón: quinientos yenes... veintinueve minutos de trabajo. Uno de los Big Mac más baratos de los países ricos.",
+"big": [
+"500",
+"YENES"
+]
+},
+{
+"c": "TW",
+"st": "E",
+"val": 0.463,
+"v": "28 MIN",
+"vs": "28 MIN",
+"sub": "78 dólares · 2,42 $",
+"say": "Taiwán: setenta y ocho dólares taiwaneses... veintiocho minutos de trabajo. ¡El Big Mac más barato del mundo en dólares!"
+},
+{
+"c": "AU",
+"st": "E",
+"val": 0.381,
+"v": "23 MIN",
+"vs": "23 MIN",
+"sub": "8,5 dólares · 5,95 $",
+"say": "Australia: ocho dólares australianos con cincuenta... veintitrés minutos de trabajo. ¡Y con uno de los sueldos mínimos más altos del mundo!"
+},
+{
+"c": "NZ",
+"st": "E",
+"val": 0.371,
+"v": "22 MIN",
+"vs": "22 MIN",
+"sub": "8,8 dólares · 5,14 $",
+"say": "Nueva Zelanda: ocho dólares neozelandeses con ochenta... veintidós minutos de trabajo. ¡De los que menos tiempo necesitan del mundo!"
+},
+{
+"c": "PG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Papúa Nueva Guinea: nada."
+},
+{
+"c": "SB",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Islas Salomón: tampoco."
+},
+{
+"c": "VU",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Vanuatu: aquí no hay."
+},
+{
+"c": "FJ",
+"st": "C",
+"val": 2.3,
+"v": "2,3 H",
+"vs": "2,3 H",
+"sub": "12 dólares · 5,33 $ · precio aprox.",
+"say": "Fiyi: doce dólares fiyianos... dos horas y cuarto de trabajo."
+},
+{
+"c": "WS",
+"st": "B",
+"val": 6.207,
+"v": "6,2 H",
+"vs": "6,2 H",
+"sub": "15 talas · 5,51 $ · precio aprox.",
+"say": "Samoa: quince talas... seis horas y cuarto de trabajo. En medio del Pacífico, todo llega en barco."
+},
+{
+"c": "TO",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Tonga: no hay McDonald's."
+},
+{
+"c": "KI",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Kiribati: ni un McDonald's."
+},
+{
+"c": "TV",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Tuvalu: sin Big Mac."
+},
+{
+"c": "NR",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Nauru: nada."
+},
+{
+"c": "MH",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Islas Marshall: tampoco."
+},
+{
+"c": "FM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Micronesia: aquí no hay."
+},
+{
+"c": "PW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Palaos: no hay McDonald's."
+},
+{
+"c": "MA",
+"st": "C",
+"val": 2.783,
+"v": "2,8 H",
+"vs": "2,8 H",
+"sub": "51 dírhams · 5,60 $ · precio aprox.",
+"say": "Marruecos: cincuenta y un dírhams... casi tres horas de trabajo. Uno de los pocos McDonald's de África."
+},
+{
+"c": "DZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Argelia: no hay. Y es el país más grande de África."
+},
+{
+"c": "TN",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Túnez: no hay."
+},
+{
+"c": "LY",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Libia: nada."
+},
+{
+"c": "EG",
+"st": "B",
+"val": 3.553,
+"v": "3,6 H",
+"vs": "3,6 H",
+"sub": "145 libras · 2,87 $",
+"say": "Egipto: ciento cuarenta y cinco libras egipcias... tres horas y media de trabajo. Y la libra egipcia no para de caer."
+},
+{
+"c": "SD",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Sudán: tampoco."
+},
+{
+"c": "SS",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Sudán del Sur: aquí no hay."
+},
+{
+"c": "ET",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Etiopía: ni uno, en un país de más de cien millones."
+},
+{
+"c": "ER",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Eritrea: ni un McDonald's."
+},
+{
+"c": "DJ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Yibuti: sin Big Mac."
+},
+{
+"c": "SO",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Somalia: nada."
+},
+{
+"c": "KE",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Kenia: ni uno. Aquí manda KFC."
+},
+{
+"c": "UG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Uganda: no hay. Otra vez gana KFC."
+},
+{
+"c": "RW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Ruanda: no hay McDonald's."
+},
+{
+"c": "BI",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Burundi: ni un McDonald's."
+},
+{
+"c": "TZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Tanzania: ni uno, en un país de casi setenta millones."
+},
+{
+"c": "MZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Mozambique: nada."
+},
+{
+"c": "MW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Malaui: tampoco."
+},
+{
+"c": "ZM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Zambia: aquí no hay."
+},
+{
+"c": "ZW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Zimbabue: no hay McDonald's."
+},
+{
+"c": "BW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Botsuana: ni un McDonald's."
+},
+{
+"c": "NA",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Namibia: no hay. Pero también tiene KFC."
+},
+{
+"c": "ZA",
+"st": "C",
+"val": 1.702,
+"v": "1,7 H",
+"vs": "1,7 H",
+"sub": "56,9 rands · 3,49 $",
+"say": "Sudáfrica: cincuenta y seis rands con noventa... casi dos horas de trabajo. El país de África con más McDonald's."
+},
+{
+"c": "LS",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Lesoto: nada."
+},
+{
+"c": "SZ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Esuatini: tampoco."
+},
+{
+"c": "MG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Madagascar: aquí no hay."
+},
+{
+"c": "MU",
+"st": "B",
+"val": 3.523,
+"v": "3,5 H",
+"vs": "3,5 H",
+"sub": "230 rupias · 5,00 $ · precio aprox.",
+"say": "Mauricio: doscientas treinta rupias... tres horas y media de trabajo."
+},
+{
+"c": "KM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Comoras: no hay McDonald's."
+},
+{
+"c": "SC",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Seychelles: ni un McDonald's."
+},
+{
+"c": "AO",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Angola: no hay. Pero sí KFC."
+},
+{
+"c": "CD",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "República Democrática del Congo: ni uno, en un país de más de cien millones."
+},
+{
+"c": "CG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Congo: tampoco."
+},
+{
+"c": "GA",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Gabón: aquí no hay."
+},
+{
+"c": "GQ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Guinea Ecuatorial: no hay McDonald's."
+},
+{
+"c": "CM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Camerún: ni un McDonald's."
+},
+{
+"c": "CF",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "República Centroafricana: sin Big Mac."
+},
+{
+"c": "TD",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Chad: nada."
+},
+{
+"c": "NE",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Níger: tampoco."
+},
+{
+"c": "NG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Nigeria: ¡doscientos millones de personas y ni un McDonald's!"
+},
+{
+"c": "BJ",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Benín: no hay McDonald's."
+},
+{
+"c": "TG",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Togo: ni un McDonald's."
+},
+{
+"c": "GH",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Ghana: tampoco. También gana KFC."
+},
+{
+"c": "CI",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Costa de Marfil: no hay. Pero sí Burger King."
+},
+{
+"c": "BF",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Burkina Faso: tampoco."
+},
+{
+"c": "ML",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Malí: aquí no hay."
+},
+{
+"c": "MR",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Mauritania: no hay McDonald's."
+},
+{
+"c": "SN",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Senegal: ni un McDonald's."
+},
+{
+"c": "GM",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Gambia: sin Big Mac."
+},
+{
+"c": "GW",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Guinea-Bisáu: nada."
+},
+{
+"c": "GN",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Guinea: tampoco."
+},
+{
+"c": "SL",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Sierra Leona: aquí no hay."
+},
+{
+"c": "LR",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Liberia: no hay McDonald's."
+},
+{
+"c": "CV",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Cabo Verde: ni un McDonald's."
+},
+{
+"c": "ST",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Santo Tomé: sin Big Mac."
+},
+{
+"c": "VA",
+"st": "X",
+"val": 0,
+"v": "NO HAY",
+"vs": "NO HAY",
+"sub": "Sin restaurantes",
+"say": "Vaticano: no hay... ¡pero hay uno a pocos metros de la plaza de San Pedro!"
+}
+],
+"T": {
+"CH": [
+"COD96vfwrPlMeaUXwauW",
+"¡Tenemos el Big Mac más caro del planeta! Pero aquí se paga con menos de veinte minutos de trabajo."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Ocho mil setecientos pesos, che! Acá para comprarte una hamburguesa necesitás un fajo de billetes."
+],
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¡Aquí nació el Big Mac! Y aun así, los australianos lo pagan más rápido que nosotros."
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"¡Dos horas de chamba por una hamburguesa, güey! Mejor me echo unos tacos al pastor."
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"¡Treinta y nueve minutos, tío! Y eso que aquí el Big Mac es de los más baratos de Europa."
+],
+"IN": [
+"pnoafjwb2T2zx4YYE60H",
+"¡Aquí no hay Big Mac de ternera! Lo hacemos de pollo... ¡el Maharaja Mac!"
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"¡Quinientos yenes! Barato, rápido... ¡y te lo sirven con una reverencia!"
+],
+"AU": [
+"dSX8MUEljgxrFygPwhF5",
+"¡Veintitrés minutos de trabajo, mate! Aquí lo llamamos Macca's."
+],
+"BR": [
+"BECjFqjKpX1jVslC0trK",
+"¡Veintitrés reales con noventa! Más de dos horas y media... ¡prefiero una picanha!"
+],
+"GB": [
+"erjfZbWOeOlXoejyglLN",
+"Siete dólares y cuarenta... pero lo pagamos en veintiséis minutos. ¡Brilliant!"
+],
+"FR": [
+"Pu9MMuPx0BqjFaVxHf8W",
+"¡Aquí no es Big Mac... es \"le Big Mac\"! Y en París, ¡más caro!"
+],
+"IT": [
+"EUB39iBkSWvtMTIGWmNE",
+"¿Big Mac? ¡En el país de la pizza, mejor una margarita!"
+],
+"CN": [
+"XAV9ErNepIMDFPmlJ3pQ",
+"¡Veintiséis yuanes y medio! Y en China, a McDonald's lo llamamos \"Arcos Dorados\"."
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"McDonald's se fue en 2022... ¡pero ahora tenemos \"rico y punto\"!"
+],
+"IR": [
+"TXoBVQ9S1J8PyUCOfL3s",
+"¿McDonald's? Aquí tenemos \"Mash Donald's\". ¡Casi igual... pero no!"
+],
+"NG": [
+"3W7TIElBzp1JQ8BxQuXK",
+"¡Somos doscientos millones y ni un McDonald's! Aquí el rey es el arroz jollof."
+],
+"IS": [
+"jTAlT4VvvXlYNDrxqpNQ",
+"¡Nuestro último Big Mac es de 2009... y sigue en una vitrina, sin pudrirse!"
+],
+"KP": [
+"DXmaqevHBKl3Emj5cBp1",
+"¿McDonald's? Aquí tenemos \"pan doble con carne\". Siguiente."
+],
+"CU": [
+"P5oKQC0uccAVbhCpX8GX",
+"¿Un Big Mac en Cuba? ¡Solo en Guantánamo, asere... y allí no entra nadie!"
+],
+"VA": [
+"G0q9AYE8QsarSbMtaIEu",
+"En el Vaticano no hay McDonald's... ¡pero a cien metros de San Pedro, sí!"
+],
+"CA": [
+"N2lVS1w4EtoT3dr4eOWO",
+"¡Media hora de trabajo! Y aquí tenemos el McLobster, ¡con langosta!"
+],
+"JM": [
+"TT7tPlYlWLvcEiOfrtEK",
+"McDonald's se fue en 2005... ¡nuestro pollo jerk le ganó la batalla!"
+],
+"RS": [
+"mgZYFBDKPJGhiZEAcf4X",
+"¡Quinientos ochenta dinares! Más de tres horas... ¡mejor una pljeskavica!"
+]
+},
+"cfg": {
+"title": "¿CUÁNTO TRABAJAS POR UN BIG MAC?",
+"icon": "burger",
+"t1": "¿CUÁNTO TRABAJAS",
+"t2": "POR UN BIG MAC?",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "E",
+"label": "MENOS DE 30 MINUTOS",
+"short": "-30 MIN",
+"col": "#9b5de5",
+"cold": "#5e2ca5",
+"mood": "happy"
+},
+{
+"k": "D",
+"label": "DE 30 MINUTOS A 1 HORA",
+"short": "-1 H",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "happy"
+},
+{
+"k": "C",
+"label": "DE 1 A 3 HORAS",
+"short": "1–3 H",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "happy"
+},
+{
+"k": "B",
+"label": "DE 3 A 8 HORAS",
+"short": "3–8 H",
+"col": "#ff8c2e",
+"cold": "#b35a0c",
+"mood": "angry"
+},
+{
+"k": "A",
+"label": "MÁS DE UN DÍA",
+"short": "+1 DÍA",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "sad"
+},
+{
+"k": "X",
+"label": "NO HAY McDONALD'S",
+"short": "NO HAY",
+"col": "#8f86a8",
+"cold": "#5c5475",
+"mood": "sad"
+}
+],
+"balls": [
+"CH",
+"US",
+"AR",
+"LB",
+"VE",
+"NG"
+],
+"ballMoods": [
+"happy",
+"happy",
+"angry",
+"sad",
+"sad",
+"sad"
+],
+"best": [
+"CH",
+"18 MINUTOS",
+"DE TRABAJO"
+],
+"worst": [
+"VE",
+"9 MESES",
+"CON EL MÍNIMO"
+],
+"ask": "¿CUÁNTO CUESTA EN TU PAÍS? ¡COMENTA!",
+"head": "BIG MAC"
+},
+"intro": [
+"El Big Mac más caro del mundo está en Suiza... y aun así, allí se paga con menos de veinte minutos de trabajo. En Venezuela, con el sueldo mínimo, harían falta... ¡nueve meses! Hoy revisamos los ciento noventa y siete países: lo que cuesta un Big Mac en su moneda, y cuánto tienes que trabajar para comprarlo.",
+"Morado: menos de media hora.",
+"Verde: menos de una hora.",
+"Amarillo: de una a tres horas.",
+"Naranja: de tres a ocho horas.",
+"Rojo: ¡más de un día!",
+"Y gris... ¡no hay McDonald's! ¡Vamos!"
+],
+"outro": [
+"¿Cuánto cuesta un Big Mac en tu ciudad? ¡Comenta!"
+]
+}

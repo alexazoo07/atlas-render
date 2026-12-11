@@ -1,0 +1,39 @@
+name: whisper
+run-name: whisper ${{ inputs.src }}
+on:
+  workflow_dispatch:
+    inputs:
+      src: {description: 'branch with lines.json + w/*.mp3', required: true}
+jobs:
+  tx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q faster-whisper numpy
+      - run: |
+          mkdir s && cd s && git init -q && git fetch -q --depth 1 https://github.com/${{ github.repository }} "+refs/heads/${{ inputs.src }}:refs/remotes/o/b" && git checkout -q o/b
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          python - <<'P'
+          import json, subprocess, numpy as np
+          from faster_whisper import WhisperModel
+          m = WhisperModel('small.en', device='cpu', compute_type='int8')
+          L = json.load(open('lines.json')); out = []
+          for l in L:
+              segs, _ = m.transcribe(l['f'], word_timestamps=True, vad_filter=False)
+              words = [w for s in segs for w in (s.words or [])]
+              txt = ' '.join(w.word.strip() for w in words)
+              a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', l['f'], '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+              fr = 160; rms = np.sqrt(np.convolve(a ** 2, np.ones(fr) / fr, 'same'))[::fr]
+              thr = max(0.02, rms.max() * 0.08); voiced = rms > thr
+              cov = np.zeros_like(voiced)
+              for w in words: cov[int(w.start * 100):int(w.end * 100) + 3] = True
+              unc = float((voiced & ~cov).sum()) / 100
+              out.append(dict(l, heard=txt, uncovered=round(unc, 2), dur=round(len(a) / 16000, 2)))
+          json.dump(out, open('/tmp/tx.json', 'w'), indent=1)
+          P
+          mkdir -p ../o && cp /tmp/tx.json ../o/
+      - run: |
+          cd o && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm tx
+          git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} out:${{ inputs.src }}-out
+    permissions: {contents: write}

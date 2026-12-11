@@ -1,0 +1,26 @@
+name: fetchurls
+run-name: fetchurls ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {required: true}
+      list: {required: true}
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir o; i=0
+          while IFS= read -r u; do
+            [ -z "$u" ] && continue; n=$(printf %02d $i); i=$((i+1))
+            for suf in "=s0" "=s2048" "=s1600-rw" ""; do
+              curl -sfL -A "Mozilla/5.0" -o "o/$n.img" "$u$suf" && [ $(stat -c %s o/$n.img) -gt 20000 ] && { echo "OK $n $suf $(stat -c %s o/$n.img) $(file -b o/$n.img | cut -c1-60)"; break; }
+              rm -f o/$n.img
+            done
+            [ -f o/$n.img ] || echo "FAIL $n"
+          done < "${{ inputs.list }}"
+          cd o && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm img
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/img-${{ inputs.tag }}

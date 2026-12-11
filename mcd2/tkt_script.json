@@ -1,0 +1,1953 @@
+{
+"key": "tkt",
+"narr": "w495jEjc73YEWOkc3VLu",
+"C": [
+{
+"c": "US",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Apagón en 2025 · empresa nueva en 2026",
+"say": "Estados Unidos: lo prohibió... ¡y volvió! En enero de 2025 se apagó unas horas. Ahora lo controla una empresa americana."
+},
+{
+"c": "CA",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Canadá: prohibido en los móviles del gobierno."
+},
+{
+"c": "MX",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "México: se puede usar."
+},
+{
+"c": "GB",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Reino Unido: fuera de los móviles del gobierno."
+},
+{
+"c": "IE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Irlanda: sí."
+},
+{
+"c": "FR",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Francia: prohibido en los móviles del gobierno."
+},
+{
+"c": "ES",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "España: sin problema."
+},
+{
+"c": "PT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Portugal: adelante."
+},
+{
+"c": "AD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Andorra: se puede usar."
+},
+{
+"c": "IT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Italia: sí."
+},
+{
+"c": "SM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "San Marino: sin problema."
+},
+{
+"c": "MT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Malta: adelante."
+},
+{
+"c": "MC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Mónaco: se puede usar."
+},
+{
+"c": "CH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Suiza: sí."
+},
+{
+"c": "LI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Liechtenstein: sin problema."
+},
+{
+"c": "AT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Austria: adelante."
+},
+{
+"c": "DE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Alemania: se puede usar."
+},
+{
+"c": "LU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Luxemburgo: sí."
+},
+{
+"c": "BE",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Bélgica: fuera de los móviles del gobierno. Desde 2023."
+},
+{
+"c": "NL",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Países Bajos: prohibido en los móviles del gobierno. Los funcionarios, sin TikTok."
+},
+{
+"c": "DK",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Dinamarca: fuera de los móviles del gobierno. Y quiere prohibir las redes a los menores de quince."
+},
+{
+"c": "NO",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Noruega: prohibido en los móviles del gobierno. Y quiere subir la edad mínima para las redes a quince."
+},
+{
+"c": "SE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Suecia: sin problema."
+},
+{
+"c": "FI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Finlandia: adelante."
+},
+{
+"c": "IS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Islandia: se puede usar."
+},
+{
+"c": "PL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Polonia: sí."
+},
+{
+"c": "CZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Chequia: sin problema."
+},
+{
+"c": "SK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Eslovaquia: adelante."
+},
+{
+"c": "HU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Hungría: se puede usar."
+},
+{
+"c": "SI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Eslovenia: sí."
+},
+{
+"c": "HR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Croacia: sin problema."
+},
+{
+"c": "BA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bosnia: adelante."
+},
+{
+"c": "RS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Serbia: se puede usar."
+},
+{
+"c": "ME",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Montenegro: sí."
+},
+{
+"c": "XK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Kosovo: sin problema."
+},
+{
+"c": "AL",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Bloqueado 2025 – 2026",
+"say": "Albania: lo prohibió... y volvió. Un año entero sin TikTok, hasta 2026."
+},
+{
+"c": "MK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Macedonia del Norte: adelante."
+},
+{
+"c": "GR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Grecia: se puede usar."
+},
+{
+"c": "BG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bulgaria: sí."
+},
+{
+"c": "RO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Rumanía: sin problema."
+},
+{
+"c": "MD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Moldavia: adelante."
+},
+{
+"c": "UA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Ucrania: se puede usar."
+},
+{
+"c": "BY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bielorrusia: sí. Aunque con mucha censura."
+},
+{
+"c": "LT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Lituania: sin problema."
+},
+{
+"c": "LV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Letonia: adelante."
+},
+{
+"c": "EE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Estonia: se puede usar."
+},
+{
+"c": "RU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Sin vídeos nuevos de fuera desde 2022",
+"say": "Rusia: sí."
+},
+{
+"c": "CY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Chipre: sin problema."
+},
+{
+"c": "TR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Turquía: adelante."
+},
+{
+"c": "CO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Colombia: se puede usar."
+},
+{
+"c": "VE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Venezuela: sí."
+},
+{
+"c": "EC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Ecuador: sin problema."
+},
+{
+"c": "PE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Perú: adelante."
+},
+{
+"c": "BO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bolivia: se puede usar."
+},
+{
+"c": "CL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Chile: sí."
+},
+{
+"c": "AR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Argentina: sin problema."
+},
+{
+"c": "UY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Uruguay: adelante."
+},
+{
+"c": "PY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Paraguay: se puede usar."
+},
+{
+"c": "BR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Brasil: sí. Uno de los países que más lo usa del mundo."
+},
+{
+"c": "GY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Guyana: sin problema."
+},
+{
+"c": "SR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Surinam: adelante."
+},
+{
+"c": "PA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Panamá: se puede usar."
+},
+{
+"c": "CR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Costa Rica: sí."
+},
+{
+"c": "NI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Nicaragua: sin problema."
+},
+{
+"c": "HN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Honduras: adelante."
+},
+{
+"c": "SV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "El Salvador: se puede usar."
+},
+{
+"c": "GT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Guatemala: sí."
+},
+{
+"c": "BZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Belice: sin problema."
+},
+{
+"c": "CU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Cuba: adelante."
+},
+{
+"c": "JM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Jamaica: se puede usar."
+},
+{
+"c": "HT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Haití: sí."
+},
+{
+"c": "DO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "República Dominicana: sin problema."
+},
+{
+"c": "BS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bahamas: adelante."
+},
+{
+"c": "BB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Barbados: se puede usar."
+},
+{
+"c": "TT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Trinidad y Tobago: sí."
+},
+{
+"c": "GD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Granada: sin problema."
+},
+{
+"c": "VC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "San Vicente: adelante."
+},
+{
+"c": "LC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Santa Lucía: se puede usar."
+},
+{
+"c": "DM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Dominica: sí."
+},
+{
+"c": "AG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Antigua y Barbuda: sin problema."
+},
+{
+"c": "KN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "San Cristóbal y Nieves: adelante."
+},
+{
+"c": "GE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Georgia: se puede usar."
+},
+{
+"c": "AM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Armenia: sí."
+},
+{
+"c": "AZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Azerbaiyán: sin problema."
+},
+{
+"c": "KZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Kazajistán: adelante."
+},
+{
+"c": "UZ",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Bloqueado desde 2021",
+"say": "Uzbekistán: ¡prohibido! Desde 2021, por su ley de datos personales."
+},
+{
+"c": "TM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Turkmenistán: se puede usar. Aunque aquí internet está muy vigilado."
+},
+{
+"c": "KG",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Prohibido desde 2024",
+"say": "Kirguistán: ¡prohibido! Desde 2024: dicen que es malo para los niños."
+},
+{
+"c": "TJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Tayikistán: sí."
+},
+{
+"c": "AF",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Prohibido desde 2022",
+"say": "Afganistán: ¡prohibido! Desde 2022: los talibanes dicen que corrompe a los jóvenes."
+},
+{
+"c": "IR",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Bloqueado en todo el país",
+"say": "Irán: ¡prohibido! Bloqueado, como casi todas las redes sociales."
+},
+{
+"c": "IQ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Irak: sin problema."
+},
+{
+"c": "SY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Siria: adelante."
+},
+{
+"c": "LB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Líbano: se puede usar."
+},
+{
+"c": "IL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Israel: sí."
+},
+{
+"c": "PS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Palestina: sin problema."
+},
+{
+"c": "JO",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Bloqueado desde 2022",
+"say": "Jordania: ¡prohibido! Desde 2022, tras unas protestas."
+},
+{
+"c": "SA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Arabia Saudí: adelante."
+},
+{
+"c": "YE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Yemen: se puede usar."
+},
+{
+"c": "OM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Omán: sí."
+},
+{
+"c": "AE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Emiratos Árabes: sin problema."
+},
+{
+"c": "QA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Catar: adelante."
+},
+{
+"c": "BH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Baréin: se puede usar."
+},
+{
+"c": "KW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Kuwait: sí."
+},
+{
+"c": "IN",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Prohibido desde 2020",
+"say": "India: ¡prohibido! Desde 2020. Tenía más de doscientos millones de usuarios... y se quedaron sin él de un día para otro."
+},
+{
+"c": "PK",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Bloqueado varias veces",
+"say": "Pakistán: lo prohibió... y volvió. ¡Y no una vez... varias!"
+},
+{
+"c": "NP",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Bloqueado 2023 – 2024",
+"say": "Nepal: lo prohibió... y volvió. Nueve meses sin TikTok, hasta 2024."
+},
+{
+"c": "BT",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bután: sin problema."
+},
+{
+"c": "BD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Bangladés: adelante. Aunque ha tenido cortes de internet."
+},
+{
+"c": "LK",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Sri Lanka: se puede usar."
+},
+{
+"c": "MV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Maldivas: sí."
+},
+{
+"c": "MM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Myanmar: sin problema. Aunque con internet muy controlado."
+},
+{
+"c": "TH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Tailandia: adelante."
+},
+{
+"c": "LA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Laos: se puede usar."
+},
+{
+"c": "KH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Camboya: sí."
+},
+{
+"c": "VN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Vietnam: sin problema."
+},
+{
+"c": "MY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Malasia: adelante."
+},
+{
+"c": "SG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Singapur: se puede usar."
+},
+{
+"c": "ID",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Bloqueado una semana en 2018",
+"say": "Indonesia: lo prohibió... y volvió. Una semana, en 2018."
+},
+{
+"c": "BN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Brunéi: sí."
+},
+{
+"c": "PH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Filipinas: sin problema."
+},
+{
+"c": "TL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Timor Oriental: adelante."
+},
+{
+"c": "CN",
+"st": "E",
+"val": 0,
+"v": "DOUYIN",
+"vs": "NO",
+"sub": "Douyin, del mismo dueño",
+"say": "China: tiene su propio TikTok: Douyin. Del mismo dueño... pero con otras normas."
+},
+{
+"c": "MN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Mongolia: se puede usar."
+},
+{
+"c": "KP",
+"st": "X",
+"val": 0,
+"v": "SIN RED",
+"vs": "NO",
+"sub": "Sin internet para la población",
+"say": "Corea del Norte: sin internet. Aquí ni TikTok ni nada."
+},
+{
+"c": "KR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Corea del Sur: sí."
+},
+{
+"c": "JP",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Japón: sin problema."
+},
+{
+"c": "TW",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Taiwán: fuera de los móviles del gobierno. Y en todo el sector público."
+},
+{
+"c": "AU",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido a menores de 16 desde 2025",
+"say": "Australia: prohibido en los móviles del gobierno."
+},
+{
+"c": "NZ",
+"st": "B",
+"val": 0,
+"v": "GOBIERNO",
+"vs": "MEDIO",
+"sub": "Prohibido en móviles del gobierno",
+"say": "Nueva Zelanda: prohibido en los móviles del Parlamento."
+},
+{
+"c": "PG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Papúa Nueva Guinea: adelante."
+},
+{
+"c": "SB",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Islas Salomón: se puede usar."
+},
+{
+"c": "VU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Vanuatu: sí."
+},
+{
+"c": "FJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Fiyi: sin problema."
+},
+{
+"c": "WS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Samoa: adelante."
+},
+{
+"c": "TO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Tonga: se puede usar."
+},
+{
+"c": "KI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Kiribati: se puede usar."
+},
+{
+"c": "TV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Tuvalu: sin problema."
+},
+{
+"c": "NR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Nauru: adelante."
+},
+{
+"c": "MH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Islas Marshall: se puede usar."
+},
+{
+"c": "FM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Micronesia: sí."
+},
+{
+"c": "PW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Palaos: sin problema."
+},
+{
+"c": "MA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Marruecos: adelante."
+},
+{
+"c": "DZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Argelia: se puede usar."
+},
+{
+"c": "TN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Túnez: sí."
+},
+{
+"c": "LY",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Libia: sin problema."
+},
+{
+"c": "EG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Egipto: adelante."
+},
+{
+"c": "SD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Sudán: se puede usar."
+},
+{
+"c": "SS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Sudán del Sur: sí."
+},
+{
+"c": "ET",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Etiopía: sin problema. Aunque con cortes de internet en algunas regiones."
+},
+{
+"c": "ER",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Eritrea: adelante."
+},
+{
+"c": "DJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Yibuti: se puede usar."
+},
+{
+"c": "SO",
+"st": "A",
+"val": 0,
+"v": "PROHIBIDO",
+"vs": "NO",
+"sub": "Prohibido desde 2023",
+"say": "Somalia: ¡prohibido! Desde 2023."
+},
+{
+"c": "KE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Kenia: sí."
+},
+{
+"c": "UG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Uganda: sin problema."
+},
+{
+"c": "RW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Ruanda: adelante."
+},
+{
+"c": "BI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Burundi: se puede usar."
+},
+{
+"c": "TZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Tanzania: sí."
+},
+{
+"c": "MZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Mozambique: sin problema."
+},
+{
+"c": "MW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Malaui: adelante."
+},
+{
+"c": "ZM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Zambia: se puede usar."
+},
+{
+"c": "ZW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Zimbabue: sí."
+},
+{
+"c": "BW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Botsuana: sin problema."
+},
+{
+"c": "NA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Namibia: adelante."
+},
+{
+"c": "ZA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Sudáfrica: se puede usar."
+},
+{
+"c": "LS",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Lesoto: sí."
+},
+{
+"c": "SZ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Esuatini: sin problema."
+},
+{
+"c": "MG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Madagascar: adelante."
+},
+{
+"c": "MU",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Mauricio: se puede usar."
+},
+{
+"c": "KM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Comoras: sí."
+},
+{
+"c": "SC",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Seychelles: sin problema."
+},
+{
+"c": "AO",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Angola: adelante."
+},
+{
+"c": "CD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "República Democrática del Congo: se puede usar."
+},
+{
+"c": "CG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Congo: sí."
+},
+{
+"c": "GA",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Redes suspendidas en 2026",
+"say": "Gabón: lo prohibió... y volvió. Ocho meses sin redes sociales, en 2026."
+},
+{
+"c": "GQ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Guinea Ecuatorial: sin problema."
+},
+{
+"c": "CM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Camerún: adelante."
+},
+{
+"c": "CF",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "República Centroafricana: se puede usar."
+},
+{
+"c": "TD",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Chad: sí."
+},
+{
+"c": "NE",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Níger: sin problema."
+},
+{
+"c": "NG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Nigeria: adelante."
+},
+{
+"c": "BJ",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Benín: se puede usar."
+},
+{
+"c": "TG",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Togo: sí."
+},
+{
+"c": "GH",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Ghana: sin problema."
+},
+{
+"c": "CI",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Costa de Marfil: adelante."
+},
+{
+"c": "BF",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Burkina Faso: se puede usar."
+},
+{
+"c": "ML",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Malí: sí."
+},
+{
+"c": "MR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Mauritania: sin problema."
+},
+{
+"c": "SN",
+"st": "C",
+"val": 0,
+"v": "VOLVIÓ",
+"vs": "SÍ",
+"sub": "Suspendido en 2023",
+"say": "Senegal: lo prohibió... y volvió. En 2023, en plenas protestas."
+},
+{
+"c": "GM",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Gambia: adelante."
+},
+{
+"c": "GW",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Guinea-Bisáu: se puede usar."
+},
+{
+"c": "GN",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Guinea: sí."
+},
+{
+"c": "SL",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Sierra Leona: sin problema."
+},
+{
+"c": "LR",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Liberia: adelante."
+},
+{
+"c": "CV",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Cabo Verde: se puede usar."
+},
+{
+"c": "ST",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Santo Tomé: sí."
+},
+{
+"c": "VA",
+"st": "D",
+"val": 0,
+"v": "SÍ",
+"vs": "SÍ",
+"sub": "Disponible",
+"say": "Vaticano: sin problema."
+}
+],
+"T": {
+"US": [
+"PbdeBaBBJTgZkIRcTU1J",
+"¡Estuvimos a punto de quedarnos sin TikTok! Ahora lo controlan empresas americanas... y aquí seguimos bailando."
+],
+"MX": [
+"qKiF0EEU7wtRm1G2mLMh",
+"¡Aquí TikTok es religión, güey! Hasta las recetas de la abuela salen de ahí."
+],
+"ES": [
+"d5UAjYhvzEX3wkRfxPTM",
+"¡Se puede usar, tío! Pero el gobierno quiere quitárselo a los menores de dieciséis."
+],
+"IN": [
+"pnoafjwb2T2zx4YYE60H",
+"¡Teníamos más de doscientos millones de usuarios... y nos lo quitaron en una noche! Ahora estamos todos en Reels y Shorts."
+],
+"CN": [
+"XAV9ErNepIMDFPmlJ3pQ",
+"Aquí no hay TikTok... ¡tenemos Douyin! Y los niños, máximo cuarenta minutos al día."
+],
+"KP": [
+"DXmaqevHBKl3Emj5cBp1",
+"¿TikTok? Aquí el único vídeo que se ve es el del líder. Siguiente."
+],
+"BR": [
+"BECjFqjKpX1jVslC0trK",
+"¡Aquí se baila todo el día! Brasil es de los países que más TikTok usa del mundo."
+],
+"AU": [
+"dSX8MUEljgxrFygPwhF5",
+"Los mayores podemos usarlo, mate... ¡pero desde 2025 los menores de dieciséis no!"
+],
+"FR": [
+"Pu9MMuPx0BqjFaVxHf8W",
+"Aquí se puede usar... pero Francia quiere prohibir las redes a los menores de quince."
+],
+"GB": [
+"erjfZbWOeOlXoejyglLN",
+"Se puede usar... pero en los móviles del gobierno, prohibido desde 2023."
+],
+"AR": [
+"D09EpJbk4um1HKSpeTSc",
+"¡Se puede usar, che! Y acá los que más bailan son los abuelos."
+],
+"RU": [
+"XCV7OOxwKwPMAdSwpD4R",
+"Se puede usar... pero desde 2022 solo vemos vídeos viejos de fuera."
+],
+"IT": [
+"EUB39iBkSWvtMTIGWmNE",
+"¡Se puede usar! Pero si tu nonna se entera de cuántas horas lo usas..."
+],
+"DE": [
+"COD96vfwrPlMeaUXwauW",
+"Se puede usar. Pero aquí lo vigilan con lupa. Todo muy alemán."
+],
+"NG": [
+"3W7TIElBzp1JQ8BxQuXK",
+"¡Aquí TikTok va a tope! Y nuestros bailes se hacen virales en todo el mundo."
+],
+"IR": [
+"TXoBVQ9S1J8PyUCOfL3s",
+"Aquí está bloqueado... pero media juventud lo usa con VPN."
+],
+"JP": [
+"1naQcvaoaQTXNd36WqlD",
+"Se puede usar... ¡y aquí los bailes de TikTok salen hasta en la tele!"
+],
+"CA": [
+"N2lVS1w4EtoT3dr4eOWO",
+"Se puede usar... pero en los móviles del gobierno, ¡nada de bailes!"
+],
+"VA": [
+"G0q9AYE8QsarSbMtaIEu",
+"¿TikTok en el Vaticano? Se puede... ¡pero aquí el baile más movido es el del incienso!"
+]
+},
+"cfg": {
+"title": "¿DÓNDE ESTÁ PROHIBIDO TIKTOK?",
+"icon": "phone",
+"t1": "¿DÓNDE ESTÁ",
+"t2": "PROHIBIDO TIKTOK?",
+"badge": "197 PAÍSES",
+"cats": [
+{
+"k": "D",
+"label": "SE PUEDE USAR",
+"short": "SÍ",
+"col": "#2fbf63",
+"cold": "#17803d",
+"mood": "happy"
+},
+{
+"k": "B",
+"label": "PROHIBIDO EN EL GOBIERNO",
+"short": "GOBIERNO",
+"col": "#ff8c2e",
+"cold": "#b35a0c",
+"mood": "angry"
+},
+{
+"k": "C",
+"label": "LO PROHIBIÓ... Y VOLVIÓ",
+"short": "VOLVIÓ",
+"col": "#ffd23f",
+"cold": "#b38e00",
+"mood": "happy"
+},
+{
+"k": "E",
+"label": "TIENE SU PROPIO TIKTOK",
+"short": "DOUYIN",
+"col": "#9b5de5",
+"cold": "#5e2ca5",
+"mood": "happy"
+},
+{
+"k": "X",
+"label": "SIN INTERNET",
+"short": "SIN RED",
+"col": "#8f86a8",
+"cold": "#5c5475",
+"mood": "sad"
+},
+{
+"k": "A",
+"label": "PROHIBIDO",
+"short": "PROHIBIDO",
+"col": "#ee4646",
+"cold": "#a51f1f",
+"mood": "sad"
+}
+],
+"balls": [
+"US",
+"BR",
+"MX",
+"IN",
+"CN",
+"AF"
+],
+"ballMoods": [
+"happy",
+"happy",
+"happy",
+"sad",
+"happy",
+"angry"
+],
+"best": [
+"BR",
+"DE LOS QUE MÁS",
+"LO USAN"
+],
+"worst": [
+"IN",
+"PROHIBIDO",
+"DESDE 2020"
+],
+"ask": "¿CUÁNTAS HORAS USAS TIKTOK? ¡COMENTA!",
+"head": "TIKTOK"
+},
+"intro": [
+"India, el país con más usuarios de TikTok del mundo, lo prohibió de un día para otro... y Estados Unidos estuvo a punto de hacer lo mismo. Hoy revisamos los ciento noventa y siete países, uno por uno.",
+"Verde: se puede usar.",
+"Naranja: prohibido en los móviles del gobierno.",
+"Amarillo: lo prohibió... y volvió.",
+"Morado: tiene su propio TikTok.",
+"Y rojo... ¡prohibido! ¡Vamos!"
+],
+"outro": [
+"¿Cuántas horas al día usas TikTok? ¡Comenta!"
+]
+}

@@ -1,0 +1,55 @@
+name: blender
+run-name: blender ${{ inputs.shot }} (${{ inputs.tag }})
+on:
+  workflow_dispatch:
+    inputs:
+      shot: {required: true}
+      frames: {required: true}
+      jobs: {default: '10'}
+      tag: {required: true}
+      w: {default: '1920'}
+      h: {default: '1080'}
+      spp: {default: '16'}
+      only: {default: ''}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - id: p
+        run: python3 -c "import json; print('matrix=' + json.dumps(list(range(int('${{ inputs.jobs }}')))))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: lava3d}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q bpy==5.3.1 && sudo apt-get install -y -qq ffmpeg libsm6 libxi6 libxkbcommon0 libgl1 >/dev/null 2>&1 || true
+      - name: render
+        env: {I: '${{ matrix.i }}', N: '${{ inputs.jobs }}', TOTAL: '${{ inputs.frames }}'}
+        run: |
+          set -e
+          cd lava3d
+          PER=$(( (TOTAL + N - 1) / N )); S=$(( 1 + I * PER )); E=$(( S + PER - 1 )); [ $E -gt $TOTAL ] && E=$TOTAL
+          echo "range $S-$E"
+          python3 render.py ${{ inputs.shot }} $S $E ${{ inputs.w }} ${{ inputs.h }} ${{ inputs.spp }} ../frames "${{ inputs.only }}" 2>&1 | grep -E "^done|Error|Traceback" || true
+          mkdir -p ../out
+          if [ -n "${{ inputs.only }}" ]; then cp ../frames/*.png ../out/; else
+            ffmpeg -v error -y -framerate 30 -start_number $S -i ../frames/f%04d.png -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p ../out/seg.mp4
+            echo "$S $E" > ../out/range.txt; fi
+          ls -la ../out
+      - name: push
+        run: |
+          cd out && git init -q -b out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "3d ${{ matrix.i }}"
+          for t in 1 2 3 4 5 6 7 8; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/out3d-${{ inputs.tag }}-${{ matrix.i }} && exit 0; sleep $(( 5 + RANDOM % 20 )); done; exit 1
