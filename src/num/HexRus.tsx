@@ -303,7 +303,7 @@ const HUD: React.FC<{t: number}> = ({t}) => {
         })}
       </div>
       {/* siguen */}
-      {cur && (
+      {cur && i + 1 < C.length && (
         <div style={{position: 'absolute', right: 26 + -(1 - show) * 500, bottom: 30, display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(20,33,61,0.9)', border: '3px solid rgba(255,255,255,0.4)', borderRadius: 16, padding: '8px 12px'}}>
           <span style={{fontFamily: F1, fontSize: 20, color: '#c7d2ea'}}>SIGUEN</span>
           {C.slice(i + 1, i + 5).map((c) => <Flag key={c.c} c={c.c} w={52} style={{border: '2px solid #fff'}} />)}
@@ -359,7 +359,7 @@ const NoCabe: React.FC<{t: number}> = ({t}) => {
       <div style={{display: 'inline-block', background: '#fff', border: `7px solid ${INK}`, borderRadius: 26, padding: '12px 36px', boxShadow: '0 12px 0 rgba(0,0,0,0.4)'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center'}}>
           <Flag c={c.c} w={80} />
-          <span style={{fontFamily: F1, fontSize: 70, color: '#ee4646', lineHeight: 1}}>{name} NO CABE</span>
+          <span style={{fontFamily: F1, fontSize: name.length > 9 ? 56 : 70, color: '#ee4646', lineHeight: 1, whiteSpace: 'nowrap'}}>{name} NO CABE</span>
         </div>
         <div style={{fontFamily: F1, fontSize: 34, color: INK, marginTop: 6}}>SOLO QUEDA UN {String(c.freep).replace('.', ',')} % LIBRE</div>
       </div>
