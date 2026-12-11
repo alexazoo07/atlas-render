@@ -4,7 +4,7 @@ import {Short, shFrames, SH} from './sh/Short';
 import {BrandLogo, BrandBanner} from './mcd/Brand';
 import {McMap, MC_FRAMES, McThumb} from './mcd/McMap';
 import {NumMap, NumThumb, numFrames} from './num/NumMap';
-import {HexRus, rusFrames} from './num/HexRus';
+import {HexRus, RusThumb, rusFrames} from './num/HexRus';
 import {Miya8, V8_FRAMES} from './Miya8/Video8';
 import {Tort3, TORT3_FRAMES} from './Tort/Video3';
 import {Tort7, TORT7_FRAMES} from './Tort/Video7';
@@ -112,6 +112,7 @@ export const RootHW: React.FC = () => (
     <Composition id="FutTorneo3" component={Torneo3} durationInFrames={(futT3 as any).total} fps={30} width={1920} height={1080} />
     <Composition id="BrandLogo" component={BrandLogo} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="BrandBanner" component={BrandBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
+    {[0, 1, 2].map((n) => <Composition key={"rt" + n} id={`NumThumb-rus${n}`} component={RusThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{n}} />)}
     <Composition id="Num-rus" component={HexRus as any} durationInFrames={rusFrames} fps={30} width={1920} height={1080} />
     {['alt', 'sue', 'sol', 'los', 'mil', 'last', 'riv', 'ally', 'nav', 'rbx', 'sbx', 'tbl', 'tkt', 'iai', 'bmc', 'pen', 'alc'].map((v) => <Composition key={v} id={`Num-${v}`} component={NumMap as any} durationInFrames={numFrames(v)} fps={30} width={1920} height={1080} defaultProps={{v}} />)}
     {['alt', 'sue', 'sol', 'los', 'mil', 'last', 'riv', 'ally', 'nav', 'rbx', 'sbx', 'tbl', 'tkt', 'iai', 'bmc', 'pen', 'alc'].flatMap((v) => (v.length > 3 || ['sol','los','mil','riv','nav','rbx','sbx','tbl','tkt','iai','bmc','pen','alc'].includes(v) ? [0, 1, 2, 3] : [0, 1, 2]).map((n) => <Composition key={v + n} id={`NumThumb-${v}${n}`} component={NumThumb as any} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{v, n}} />))}

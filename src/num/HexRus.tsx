@@ -169,8 +169,13 @@ const MapCanvas: React.FC<{t: number; f: number}> = ({t, f}) => {
       if (t < D.hex_t) mood = 'curious';
       if (cur && !cur.fit && t >= cur.td && t < cur.t1) mood = 'angry';
       if (FIN.es && t >= FIN.es.td && t < FIN.es.t1) mood = 'angry';
-      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10;
-      drawFace(ctx, fx, fy, 54 * (s / SC), mood, open, t, 11); ctx.restore();
+      // se esconde mientras un país que no cabe flota encima (si no, se juntan dos caras)
+      let hide = 0;
+      const nf = (a: number, b: number) => Math.min(clamp((t - a) / 0.25), clamp((b - t) / 0.25));
+      if (cur && !cur.fit && t < FIN.t0) hide = Math.max(hide, nf(cur.t0 + 0.2, cur.t1));
+      if (FIN.es) hide = Math.max(hide, nf(FIN.es.t0 + 0.2, FIN.es.t1));
+      if (hide < 1) { ctx.save(); ctx.globalAlpha = 1 - hide; ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10;
+        drawFace(ctx, fx, fy, 54 * (s / SC) * (1 - 0.5 * hide), mood, open, t, 11); ctx.restore(); }
     }
     // país que entra volando
     const flying = (c: any, kind: 'row' | 'es') => {
@@ -494,6 +499,54 @@ export const HexRus: React.FC = () => {
       <BigNum t={t} />
       <Bubble t={t} />
       <Answer t={t} />
+    </AbsoluteFill>
+  );
+};
+
+// ================= MINIATURAS (2560x1440) =================
+const TBall: React.FC<{c: string; size: number; mood: Mood; ring?: string}> = ({c, size, mood, ring = '#fff'}) => (
+  <div style={{position: 'relative', width: size, height: size}}>
+    <Flag c={c} w={size} round style={{border: `${size * 0.06}px solid ${INK}`, boxShadow: `0 0 0 ${size * 0.04}px ${ring}, 0 ${size * 0.08}px 0 rgba(0,0,0,0.45)`}} />
+    <FaceSvg size={size} mood={mood} t={0.6} />
+  </div>
+);
+const Big: React.FC<{children: any; size: number; color?: string; stroke?: string}> = ({children, size, color = '#fff', stroke = INK}) => (
+  <div style={{fontFamily: F1, fontSize: size, color, lineHeight: 0.95, WebkitTextStroke: `${size * 0.075}px ${stroke}`, paintOrder: 'stroke fill', textShadow: `0 ${size * 0.08}px 0 ${stroke}`, whiteSpace: 'nowrap'} as any}>{children}</div>
+);
+export const RusThumb: React.FC<{n: number}> = ({n}) => {
+  const tt = n === 1 ? C.find((c) => c.c === 'CA').td + 0.4 : FIN.ans - 0.25;
+  const [, force] = useState(0);
+  useLayoutEffect(() => { if (!READY) { const id = setInterval(() => { if (READY) { force((x) => x + 1); clearInterval(id); } }, 50); return () => clearInterval(id); } }, []);
+  return (
+    <AbsoluteFill style={{background: '#0d3f73', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${4 / 3})`, transformOrigin: '0 0'}}>
+        <div style={{position: 'absolute', inset: 0, transform: 'scale(1.18) translate(-40px, 40px)', transformOrigin: '50% 50%'}}><MapCanvas t={tt} f={Math.round(tt * 30)} /></div>
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,20,48,0.75) 0%, rgba(8,20,48,0) 34%, rgba(8,20,48,0) 70%, rgba(8,20,48,0.6) 100%)'}} />
+        {n === 0 && (<>
+          <div style={{position: 'absolute', top: 40, width: '100%', textAlign: 'center'}}><Big size={120}>¿CUÁNTOS PAÍSES</Big><Big size={120} color="#ffd23f">CABEN EN RUSIA?</Big></div>
+          <div style={{position: 'absolute', left: 60, bottom: 50, transform: 'rotate(-5deg)'}}><Big size={260} color="#2fbf63">¿?</Big></div>
+          <div style={{position: 'absolute', right: 70, bottom: 60, display: 'flex', alignItems: 'center', gap: 20}}>
+            <TBall c="ES" size={210} mood="sad" ring="#ee4646" />
+            <div style={{fontFamily: F1, fontSize: 64, color: '#fff', background: '#ee4646', border: `7px solid ${INK}`, borderRadius: 22, padding: '6px 26px', transform: 'rotate(4deg)'}}>NO CABE</div>
+          </div>
+        </>)}
+        {n === 1 && (<>
+          <div style={{position: 'absolute', top: 40, width: '100%', textAlign: 'center'}}><Big size={130}>¿TU PAÍS CABE</Big><Big size={130} color="#ffd23f">EN RUSIA?</Big></div>
+          <div style={{position: 'absolute', left: 70, bottom: 60, display: 'flex', alignItems: 'center', gap: 20}}>
+            <TBall c="US" size={190} mood="happy" ring="#2fbf63" /><Big size={110} color="#2fbf63">×1,8</Big>
+          </div>
+          <div style={{position: 'absolute', right: 70, bottom: 60, display: 'flex', alignItems: 'center', gap: 20}}>
+            <div style={{fontFamily: F1, fontSize: 70, color: '#fff', background: '#ee4646', border: `7px solid ${INK}`, borderRadius: 22, padding: '6px 26px', transform: 'rotate(-4deg)'}}>NO CABE</div>
+            <TBall c="CA" size={190} mood="angry" ring="#ee4646" />
+          </div>
+        </>)}
+        {n === 2 && (<>
+          <div style={{position: 'absolute', top: 60, width: '100%', textAlign: 'center'}}><Big size={110}>¿CUÁNTAS VECES CABE EL VATICANO?</Big></div>
+          <div style={{position: 'absolute', top: 360, width: '100%', textAlign: 'center', transform: 'rotate(-4deg)'}}><Big size={250} color="#ffd23f">38.859.650</Big></div>
+          <div style={{position: 'absolute', left: 80, bottom: 60}}><TBall c="VA" size={220} mood="happy" ring="#9b5de5" /></div>
+          <div style={{position: 'absolute', right: 80, bottom: 70}}><TBall c="RU" size={220} mood="curious" ring="#ffd23f" /></div>
+        </>)}
+      </div>
     </AbsoluteFill>
   );
 };
