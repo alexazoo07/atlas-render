@@ -1,0 +1,23 @@
+node_modules/
+build/
+out/
+*.wav
+# copias locales del toolkit (cp -r toolkit/* .) y artefactos
+__pycache__/
+build-hw/
+out/
+/audio/
+/data/
+/aud_hw.py
+/warlib.py
+/wlib2.py
+/dir_hormuz.py
+/dir_latam.py
+/dir_usa3.py
+build-*/
+mcd2/voice/
+mcd2/__pycache__/
+war/__pycache__/
+shorts/__pycache__/
+public/sh/music/
+public/sh/*/bg_*.jpg
